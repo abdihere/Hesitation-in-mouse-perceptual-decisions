@@ -1,7 +1,8 @@
 # Exact versions are frozen after the first full run with:
 #   pip freeze > environment/requirements.lock.txt
-ONE-api==3.5.2
-numpy>=2.1,<2.4
+# ONE-api 3.6.2 or later is required on Python 3.14 (earlier versions cannot match datasets there).
+ONE-api>=3.6.2
+numpy>=2.1
 pandas>=2.2
 scipy>=1.14
 statsmodels>=0.14

@@ -18,7 +18,7 @@ The IBL database can release new revisions of a session's files; a checksum mism
 
 ## Software environment
 
-`environment/requirements.txt` lists the packages and minimum versions. After the first full real run, the exact versions are frozen with `pip freeze > environment/requirements.lock.txt`, and notebook 01 records Python, NumPy, pandas and ONE versions in `results/data/environment.json`.
+`environment/requirements.txt` lists the packages and minimum versions. ONE 3.6.2 or later is required on Python 3.14: Python 3.14 changed how filename wildcards are translated to regular expressions, and earlier ONE versions then find no datasets when loading an object (notebook 01 checks this and stops with the fix). The pipeline has been tested on Python 3.13 and 3.14 with pandas 3. After the first full real run, the exact versions are frozen with `pip freeze > environment/requirements.lock.txt`, and notebook 01 records Python, NumPy, pandas and ONE versions in `results/data/environment.json`.
 
 ## How to reproduce
 
