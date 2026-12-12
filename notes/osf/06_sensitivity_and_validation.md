@@ -10,8 +10,8 @@ A failed critical check stops the notebook. Results are written to `results/data
 | Stimulus side defined | ≥ 99.9 % of trials | yes |
 | Block priors | only 0.2, 0.5, 0.8 | yes |
 | Feedback agrees with choice and stimulus side | ≥ 99 % of go trials | yes |
-| Wheel turns the way the choice says | ≥ 90 % of go trials, either sign convention | yes |
-| All sessions extracted | 221 of 221 | no; failures listed |
+| Wheel turns the way the choice says | ≥ 90 % agreement in ≥ 99 % of sessions, either sign, checked per session | yes |
+| All sessions extracted | all sessions in `sessions.csv` | no; failures listed |
 | Latency longer at 0 % than at 100 % contrast | median comparison | no; a failure is looked into before going on |
 
 The feedback and wheel-direction checks confirm that each trial's labels and wheel trace belong together: if they came from different trials, both would fall towards 50 %. Parts B and C also depend on trial order, which the one-row-per-trial check and the use of the `alf` trial index protect.

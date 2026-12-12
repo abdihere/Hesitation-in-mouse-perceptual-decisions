@@ -21,7 +21,7 @@ In the International Brain Laboratory (IBL) task, a head-fixed mouse reports whi
 
 ## Data
 
-- **Sessions:** 221 sessions from 95 mice: the sessions of the Neuromatch IBL tutorial dataset, a subset of the IBL Brain-Wide Map Neuropixels recordings.
+- **Sessions:** every session of the IBL Brain-Wide Map data release (ONE tag `Brainwidemap`): 459 Neuropixels sessions from 139 mice.
 - **Phase 1:** `alf` trials and wheel objects from the IBL public database (ONE API); sex from the IBL subject records.
 - **Sharing:** no IBL data are redistributed; the repository keeps checksums of the derived files.
 

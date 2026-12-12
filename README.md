@@ -7,7 +7,7 @@ Behavioural and neural analysis of hesitation and uncertainty in the Internation
 | **1 · Behaviour** | How does uncertainty show up within a trial (hesitation, errors) and across trials (how outcomes shape the next choice)? | trials and wheel traces | pipeline ready; real run pending |
 | **2 · Neural** | How do these signals relate to neural activity? | Neuropixels recordings of the same sessions | planned |
 
-Phase 2 uses the same sessions as phase 1: all of them come from the IBL Brain-Wide Map Neuropixels recordings.
+Phase 2 uses the same sessions as phase 1: all of them are IBL Brain-Wide Map Neuropixels recordings.
 
 ## Phase 1: uncertainty within and across trials
 
@@ -36,7 +36,7 @@ Part A tests whether hesitation carries information about the current choice; Pa
 
 ## Data
 
-- **Sessions:** the 221 sessions (95 mice) of the Neuromatch IBL tutorial dataset, a subset of the IBL Brain-Wide Map Neuropixels sessions. The list is fixed in `results/data/sessions.csv` after the first run.
+- **Sessions:** every session of the IBL Brain-Wide Map data release (ONE tag `Brainwidemap`): 459 Neuropixels sessions from 139 mice. The list is fixed in `results/data/sessions.csv` after the first run.
 - **Trials and wheel:** the `alf/_ibl_trials.*` and `alf/_ibl_wheel.*` objects of each session, from the IBL public database through the ONE API.
 - **Sex of each mouse:** the IBL subject records.
 

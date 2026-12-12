@@ -4,8 +4,7 @@
 
 | Dataset | What the study uses | Access |
 |---|---|---|
-| IBL public database (`openalyx.internationalbrainlab.org`) | `alf` trials and wheel objects of 221 sessions; subject records (sex) | public, through the ONE API with the public read-only account |
-| Neuromatch IBL tutorial dataset (`sample_data/Neuromatch/data_stimOn.zip` on the IBL public S3 bucket) | the session list only (`sessions.pqt`), on the first run | public |
+| IBL Brain-Wide Map data release (ONE tag `Brainwidemap`) on the IBL public database (`openalyx.internationalbrainlab.org`) | the session list; `alf` trials and wheel objects of every session; subject records (sex) | public, through the ONE API with the public read-only account |
 
 ## Checksums
 
