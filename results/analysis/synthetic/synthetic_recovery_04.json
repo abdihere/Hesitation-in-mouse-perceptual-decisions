@@ -1,0 +1,9 @@
+{
+  "B2_found_planted": true,
+  "B2_found_null": true,
+  "C1_win_planted_above_1": true,
+  "C1_loss_planted_above_1": true,
+  "C1_win_null_covers_1": true,
+  "C1_loss_null_covers_1": true,
+  "passed": true
+}

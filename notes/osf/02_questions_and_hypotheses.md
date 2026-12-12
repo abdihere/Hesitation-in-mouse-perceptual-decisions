@@ -1,30 +1,36 @@
 # Research questions and hypotheses
 
-## Primary questions
+All tests are two-sided. Where the literature predicts a direction, it is given, and the result is described as matching it or not.
 
-**H1 — Association.** On trials with the same contrast strength, prior strength and prior–stimulus incongruence, and within mice, is a higher hesitation score associated with higher odds of an error?
+## Part A · Hesitation and errors (notebook 03)
 
-- *Test:* binomial GLM with mouse fixed effects and mouse-clustered standard errors (*Analysis plan*).
-- *Reported as:* odds ratio per 1 SD of the score, 95 % interval, clustered p-value.
-- *Supported if* the 95 % interval lies above 1. An interval below 1 is reported as an association in the opposite direction. An interval that includes 1 is reported as no detectable association, together with the range of odds ratios the interval excludes.
+**A1 — Association.** On trials with the same contrast strength, prior strength and prior–stimulus incongruence, and within mice, is a higher hesitation score associated with higher odds of an error?
+*Reported as* the odds ratio per 1 SD of the score with its 95 % mouse-clustered interval. *Supported if* the interval lies above 1. An interval including 1 is reported as no detectable association, with the range of odds ratios the interval excludes.
 
-**H2 — Prediction in new mice.** Does adding the score to the task variables improve the discrimination of errors from correct choices in mice held out from fitting?
+**A2 — Prediction in new mice.** Does adding the score to the task variables improve the discrimination of errors from correct choices in mice held out from fitting?
+*Reported as* the pooled out-of-fold AUC of both classifiers, their difference and a 95 % interval from resampling mice. *Supported if* the interval of the difference lies above 0.
 
-- *Test:* five-fold cross-validation with mice as groups; logistic classifiers with and without the score.
-- *Reported as:* pooled out-of-fold AUC for both classifiers, their difference, and a 95 % interval from resampling mice.
-- *Supported if* the interval of the AUC difference lies above 0.
+## Part B · Outcome history (notebook 04)
 
-## Sensitivity questions
+Win-stay (WS) is the probability of repeating a choice after a reward; lose-shift (LS) the probability of changing it after no reward. Except for B1, every test controls for the stimulus and block prior of the current trial and for each mouse's side bias (*Analysis plan*).
 
-| Label | Question |
-|---|---|
-| S1 | Does the answer hold when contrast enters as five categories and the effect of incongruence may differ by contrast? |
-| S2 | Which components carry any association: latency, wheel reversals, excess path, or their combination? |
-| S3 | Does removing the 2 s upper limit on latency change the answer? |
-| S4 | How large is the association before adjustment, i.e. how much of it the task variables explain? |
+| Test | Question | Expected direction |
+|---|---|---|
+| **B1** | Is WS higher than LS across mice? | WS > LS (Kalhan et al., 2026) |
+| **B2** | Does a higher contrast on the previous trial change win-staying? | more WS if certainty supports staying (Kalhan et al., 2026); less WS if rewards teach most after difficult choices (Lak et al., 2020) |
+| **B3** | Does a higher contrast on the previous trial change lose-shifting? | less LS after certain losses (Kalhan et al., 2026) |
+| **B4** | Does reward history before the previous trial predict WS and LS beyond previous contrast? | more WS and less LS when reward history is high (Kalhan et al., 2026) |
+| **B5** | Does the previous contrast effect differ between biased and unbiased blocks? | stronger in biased (more predictable) blocks |
+| **B6** | Does the reward-history effect differ between biased and unbiased blocks? | stronger in the unbiased (less predictable) block |
+| **B7** | Does sex change the contrast effect on WS or the reward-history effect on LS? | none given |
 
-Sensitivity results are reported in full but do not change the answer to H1 and H2.
+B2–B7 form one family for multiple-comparison correction (Holm). B1 is descriptive.
 
-## What the study does not claim
+## Part C · The link (notebook 04)
 
-A positive result would show that hesitation carries error-related information beyond the task variables; it would not show that mice compute or represent confidence. A null result would show that this score is not a usable proxy here; it would not show that mice lack confidence-related computations.
+**C1 — Hesitation and the next choice.** With previous contrast and reward history held constant, does the hesitation score of the previous trial change win-staying and lose-shifting?
+*If hesitation reflects uncertainty*, its effect should have the opposite sign to the previous-contrast effect in the same model: a hesitant trial should act like a low-contrast one. C1 after wins and after losses form one Holm family.
+
+## What phase 1 does not claim
+
+A link between hesitation and errors or between hesitation and the use of outcomes would show that hesitation carries uncertainty-related information in behaviour; it would not show that mice compute or represent confidence. The absence of such links would show that this score is not a usable proxy here, not that mice lack confidence-related computations.

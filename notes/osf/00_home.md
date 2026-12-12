@@ -4,27 +4,25 @@
 
 ## The project
 
-In the International Brain Laboratory (IBL) task, a head-fixed mouse reports which side a visual grating appeared on by turning a wheel. Before committing, a mouse may start late, reverse the wheel or take a longer path than needed. The project studies this hesitation in two phases: first in behaviour, then in the neural recordings of the same sessions.
+In the International Brain Laboratory (IBL) task, a head-fixed mouse reports which side a visual grating appeared on by turning a wheel. The project studies how uncertainty shows up in this behaviour, first in behaviour alone (phase 1) and then in the neural recordings of the same sessions (phase 2).
 
 | Phase | Question | Status |
 |---|---|---|
-| **1 · Behaviour** | Does a movement-based hesitation score predict incorrect choices beyond the task variables, in the fitted mice and in held-out mice? | pipeline ready |
-| **2 · Neural** | How does hesitation relate to neural activity in the same sessions? | planned |
+| **1 · Behaviour** | How does uncertainty show up within a trial and across trials? | pipeline ready |
+| **2 · Neural** | How do these signals relate to neural activity in the same sessions? | planned |
 
-## Phase 1 questions
+## Phase 1 in three parts
 
-|        | Question                                                                                                              | Role        |
-| ------ | --------------------------------------------------------------------------------------------------------------------- | ----------- |
-| **H1** | Is the hesitation score associated with the odds of an error after adjusting for contrast, prior strength and prior–stimulus incongruence? | primary     |
-| **H2** | Does the score improve mouse-held-out error prediction over the task variables alone?                                   | primary     |
-| **S1–S4** | Does the answer change with categorical contrast, with single components, without the latency cap, or without adjustment? | sensitivity |
-
-The score is a behavioural proxy; phase 1 does not treat it as a measure of confidence.
+| Part | Question | Tests |
+|---|---|---|
+| **A · Hesitation and errors** | Does a movement-based hesitation score predict errors beyond contrast and the block prior, also in held-out mice? | A1, A2 (primary); S1–S4 |
+| **B · Outcome history** | Do mice weight wins more than losses (win-stay vs lose-shift), and how do the previous trial's contrast, the recent reward rate, the block and sex change this? | B1–B7; SB-a, SB-b |
+| **C · The link** | Does a hesitant previous trial change win-stay and lose-shift the way a low-contrast previous trial does? | C1 |
 
 ## Data
 
 - **Sessions:** 221 sessions from 95 mice: the sessions of the Neuromatch IBL tutorial dataset, a subset of the IBL Brain-Wide Map Neuropixels recordings.
-- **Phase 1:** `alf` trials and wheel objects from the IBL public database (ONE API).
+- **Phase 1:** `alf` trials and wheel objects from the IBL public database (ONE API); sex from the IBL subject records.
 - **Sharing:** no IBL data are redistributed; the repository keeps checksums of the derived files.
 
 ## Pages
@@ -32,7 +30,7 @@ The score is a behavioural proxy; phase 1 does not treat it as a measure of conf
 1. Background and rationale
 2. Research questions and hypotheses
 3. Data
-4. Hesitation measures
+4. Measures
 5. Analysis plan
 6. Sensitivity and validation
 7. Contingencies, existing data and deviations

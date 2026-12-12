@@ -12,15 +12,21 @@
 
 **eid.** The IBL's unique identifier of a session.
 
+**Evidence towards repeating.** The signed contrast on the current trial, positive when the stimulus is on the side chosen on the previous trial.
+
 **Excess path.** How much longer the wheel path is than the net displacement between stimulus onset and response, on a log scale.
 
 **Go trial.** A trial with a choice of −1 or +1.
 
 **Hesitation score.** Mean of the within-session latency rank and the mean of the two wheel-feature ranks.
 
+**Holm correction.** A step-down adjustment of p-values that controls the family-wise error rate over a set of tests.
+
 **Incongruent trial.** A trial in a biased block where the stimulus appears on the less likely side.
 
 **Latency.** Time from stimulus onset to the first wheel movement (`RT` in the code).
+
+**Lose-shift (LS).** Changing the choice after an unrewarded trial; as a rate, P(shift | loss).
 
 **Mouse-held-out.** Evaluated only on mice whose trials were not used to fit the model.
 
@@ -30,4 +36,8 @@
 
 **Probe insertion.** One Neuropixels probe in one session; a session can have more than one, which is why tables keyed by insertion repeat sessions.
 
+**Reward history.** A running, exponentially weighted average of past rewards in the session; here taken before the outcome of the previous trial.
+
 **Wheel reversal.** A change of direction in the smoothed wheel trace, counting only steps above a trial-specific size threshold.
+
+**Win-stay (WS).** Repeating the choice after a rewarded trial; as a rate, P(stay | win).
