@@ -1,0 +1,7 @@
+{
+  "planted_or_ci_above_1": true,
+  "planted_auc_diff_ci_above_0": true,
+  "null_or_ci_covers_1": true,
+  "null_auc_diff_ci_covers_0": true,
+  "passed": true
+}

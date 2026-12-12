@@ -1,0 +1,33 @@
+# Glossary
+
+**alf.** The IBL's file convention for processed data; `alf/_ibl_trials.*` holds one value per trial, `alf/_ibl_wheel.*` the wheel trace of a session.
+
+**AUC.** Area under the receiver operating characteristic curve: the probability that a randomly chosen error trial gets a higher predicted error probability than a randomly chosen correct trial. 0.5 is chance.
+
+**Block prior.** `probabilityLeft`, the probability that the stimulus appears on the left in the current block: 0.5 in the first, unbiased block, then 0.2 or 0.8.
+
+**Choice.** −1 is a counter-clockwise wheel turn, which moves a right-hand stimulus to the centre; +1 is clockwise; 0 is no response (no-go).
+
+**Contrast strength.** Contrast of the grating on the stimulus side: 0, 0.0625, 0.125, 0.25 or 1.
+
+**eid.** The IBL's unique identifier of a session.
+
+**Excess path.** How much longer the wheel path is than the net displacement between stimulus onset and response, on a log scale.
+
+**Go trial.** A trial with a choice of −1 or +1.
+
+**Hesitation score.** Mean of the within-session latency rank and the mean of the two wheel-feature ranks.
+
+**Incongruent trial.** A trial in a biased block where the stimulus appears on the less likely side.
+
+**Latency.** Time from stimulus onset to the first wheel movement (`RT` in the code).
+
+**Mouse-held-out.** Evaluated only on mice whose trials were not used to fit the model.
+
+**ONE.** Open Neurophysiology Environment, the IBL's interface for searching and loading its data.
+
+**Prior strength.** \|P(left) − 0.5\| × 2: 0 in the unbiased block, 0.6 in biased blocks.
+
+**Probe insertion.** One Neuropixels probe in one session; a session can have more than one, which is why tables keyed by insertion repeat sessions.
+
+**Wheel reversal.** A change of direction in the smoothed wheel trace, counting only steps above a trial-specific size threshold.
