@@ -12,13 +12,13 @@ All data come from the IBL public database (`openalyx.internationalbrainlab.org`
 
 ## Sessions
 
-The sample is every session of the IBL Brain-Wide Map data release, identified by its ONE tag `Brainwidemap`: 459 Neuropixels sessions from 139 mice in 12 laboratories (699 probe insertions). Notebook 01 loads the index of the release and takes its sessions, one row per session. The list is written once to `results/data/sessions.csv` and read from there in every later run, so later changes to the release cannot change the sample unnoticed.
+The sample is every session in the index of the IBL Brain-Wide Map data release, identified by its ONE tag `Brainwidemap`. The release page describes 459 Neuropixels sessions from 139 mice in 12 laboratories (699 probe insertions); the index listed 480 sessions from 143 mice when the list was built in December 2026. Notebook 01 takes every session in the index, one row per session; sessions whose trial or wheel data cannot be found are left out and listed with the reason in `extraction_failures.csv`. The list is written once to `results/data/sessions.csv` and read from there in every later run, so later changes to the release cannot change the sample unnoticed.
 
 These are recording sessions of trained mice, mostly in the biased-block phase of the task. Results apply to this population, not to mice in training.
 
 ## Trial table
 
-Notebook 01 builds one row per trial from the `alf` objects of each session, so every field of a row and the wheel trace used for it belong to the same trial, and rows keep their order within the session. Derived columns:
+Notebook 01 builds one row per trial from the `alf` objects of each session. The trials and wheel objects are usually in the `alf` collection and in some sessions in a task collection (`alf/task_00`, …); the notebook finds which collection holds them, prefers `alf`, and records the choice per session in `sessions.csv`. Every field of a row and the wheel trace used for it belong to the same trial, and rows keep their order within the session. Derived columns:
 
 | Column | Definition |
 |---|---|
@@ -38,7 +38,7 @@ The numbers excluded are in `results/data/key_numbers.csv` and the `facts_03.jso
 
 ## Download
 
-Notebook 01 loads the index of the release once (`one.load_cache(tag="Brainwidemap")`), so that looking up each session's files does not need a database request; the public server limits how many requests a client can make. A session missing from the index is looked up in the database instead. Data files are then downloaded per session, with a short pause between sessions. If the first five sessions all fail, the notebook stops and prints the first error, because that points to a setup problem rather than to single sessions.
+Notebook 01 loads the index of the release once (`one.load_cache(tag="Brainwidemap")`), so that looking up each session's files does not need a database request; the public server limits how many requests a client can make. A session missing from the index is looked up in the database instead. Data files are then downloaded per session, with a short pause between sessions. Five sessions spread over the list (different mice) are tried first; if all of them fail, the notebook stops and prints their errors, because that points to a setup problem rather than to single sessions.
 
 
 ## Wheel polarity

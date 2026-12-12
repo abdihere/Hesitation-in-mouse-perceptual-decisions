@@ -36,7 +36,7 @@ Part A tests whether hesitation carries information about the current choice; Pa
 
 ## Data
 
-- **Sessions:** every session of the IBL Brain-Wide Map data release (ONE tag `Brainwidemap`): 459 Neuropixels sessions from 139 mice. The list is fixed in `results/data/sessions.csv` after the first run.
+- **Sessions:** every session in the index of the IBL Brain-Wide Map data release (ONE tag `Brainwidemap`): 480 sessions from 143 mice in December 2026 (the release page describes 459 sessions from 139 mice). Sessions without usable trial or wheel data are left out and listed. The list is fixed in `results/data/sessions.csv` after the first run.
 - **Trials and wheel:** the `alf/_ibl_trials.*` and `alf/_ibl_wheel.*` objects of each session, from the IBL public database through the ONE API.
 - **Sex of each mouse:** the IBL subject records.
 
