@@ -68,7 +68,7 @@ Phase 1 uses notebooks 01–05; phase 2 notebooks will continue the numbering.
     pip install -r environment/requirements.txt
     ```
 2. Run notebooks 03 and 04 in synthetic mode (the default) and confirm both recovery checks pass.
-3. Run notebooks 01 and 02 from the `notebooks/` folder. Notebook 01 needs internet access to the IBL public database and stops if a critical check fails.
+3. Run notebooks 01 and 02 from the `notebooks/` folder. Notebook 01 needs internet access and a free account on the IBL public database ([sign up](https://openalyx.internationalbrainlab.org/signup)); set `IBL_USERNAME`, and ONE asks for the password once and then caches a login token. The notebook stops if a critical check fails.
 4. Set `MODE = "real"` in notebooks 03, 04 and 05 and run them in order.
 5. To confirm a rerun used the same data:
     ```

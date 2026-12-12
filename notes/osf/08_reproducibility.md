@@ -4,7 +4,7 @@
 
 | Dataset | What the study uses | Access |
 |---|---|---|
-| IBL Brain-Wide Map data release (ONE tag `Brainwidemap`) on the IBL public database (`openalyx.internationalbrainlab.org`) | the session list; `alf` trials and wheel objects of every session; subject records (sex) | public, through the ONE API with the public read-only account |
+| IBL Brain-Wide Map data release (ONE tag `Brainwidemap`) on the IBL public database (`openalyx.internationalbrainlab.org`) | the session list; `alf` trials and wheel objects of every session; subject records (sex) | public, through the ONE API; needs a free personal account ([sign up](https://openalyx.internationalbrainlab.org/signup), by email or ORCiD) |
 
 ## Checksums
 
@@ -22,7 +22,7 @@ The IBL database can release new revisions of a session's files; a checksum mism
 
 ## How to reproduce
 
-1. Install the requirements.
+1. Install the requirements, and create a free account on the IBL public database. Set `IBL_USERNAME` (environment variable or the setting in notebook 01); on the first run ONE asks for the password, or for ORCiD accounts the API token from the database's `/me` page, and caches a login token.
 2. Run notebooks 03 and 04 in synthetic mode and check `synthetic_recovery.json` and `synthetic_recovery_04.json` in `results/analysis/synthetic/`.
 3. Run notebooks 01 and 02 (internet access needed for 01).
 4. Set `MODE = "real"` in notebooks 03, 04 and 05 and run them in order.
