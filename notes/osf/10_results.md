@@ -21,7 +21,7 @@ Of the go trials, 71.8 % had a latency of 0.05–2 s (the primary window). The r
 
 ## Part A · Hesitation and errors
 
-**Analysis set.** 213,361 trials from 463 sessions and 139 mice; error rate 14.67 %. The latency window removed 83,908 go trials, and missing wheel features 16 more. No session fell below 50 trials.
+**Analysis set.** 213,361 trials from 463 sessions and 139 mice; error rate 14.67 %. The latency window removed 83,908 go trials, and missing wheel features 16 more. No session fell below 50 trials. The mean hesitation score (a within-session rank, 0–1) was 0.488 on correct trials and 0.576 on error trials.
 
 **A1 (supported).** With contrast strength, prior strength and prior–stimulus incongruence held constant and within mice, 1 SD more hesitation was associated with higher odds of an error: OR 1.276, 95 % CI 1.219–1.337, p < 0.001.
 
@@ -53,26 +53,46 @@ With the three component ranks in one model (S2d), excess path carried most of t
 | B3 | previous contrast → shifting after a loss | 0.672 | 0.635–0.711 | < 0.001 | less LS after certain losses | as expected |
 | B4 | reward history → staying after a win | 1.112 | 1.090–1.135 | < 0.001 | more WS | as expected |
 | B4 | reward history → shifting after a loss | 1.231 | 1.186–1.277 | < 0.001 | less LS | opposite: more LS |
-| B5 | block × previous contrast, after wins | 1.009 | 0.974–1.045 | 1.00 | stronger in biased blocks | not reliable |
-| B5 | block × previous contrast, after losses | 1.153 | 0.988–1.345 | 0.28 | stronger in biased blocks | not reliable |
+| B5 | block × previous contrast, after wins | 1.009 | 0.974–1.045 | 1.000 | stronger in biased blocks | not reliable |
+| B5 | block × previous contrast, after losses | 1.153 | 0.988–1.345 | 0.280 | stronger in biased blocks | not reliable |
 | B6 | block × reward history, after wins | 1.187 | 1.140–1.236 | < 0.001 | stronger in the unbiased block | opposite: stronger in biased blocks |
 | B6 | block × reward history, after losses | 1.160 | 1.082–1.245 | < 0.001 | stronger in the unbiased block | opposite: stronger in biased blocks |
-| B7 | sex × previous contrast, after wins | 1.001 | 0.966–1.037 | 1.00 | none given | not reliable |
-| B7 | sex × reward history, after losses | 1.042 | 0.967–1.124 | 0.85 | none given | not reliable |
+| B7 | sex × previous contrast, after wins | 1.001 | 0.966–1.037 | 1.000 | none given | not reliable |
+| B7 | sex × reward history, after losses | 1.042 | 0.967–1.124 | 0.846 | none given | not reliable |
 
 In the B4 models the previous-contrast effects were OR 0.907 (wins) and 0.687 (losses). Previous contrast and reward history were nearly uncorrelated (r = −0.03 after wins, −0.06 after losses). The unbiased block occurs only at the start of each session, so B5 and B6 compare early with later parts of the session as well as unbiased with biased blocks (*Known limits*).
 
+**Sensitivity.** Neither the previous-contrast effects nor the reward-history effects depend on these choices:
+
+| Model | Change | OR | 95 % CI |
+|---|---|---|---|
+| SB-a, B2 | previous contrast → staying after a win; mouse intercepts only, no current-trial controls | 0.933 | 0.923–0.943 |
+| SB-a, B3 | previous contrast → shifting after a loss; same | 0.784 | 0.752–0.817 |
+| SB-b, B4 | reward history → staying after a win, learning rate 0.1 | 1.103 | 1.076–1.131 |
+| SB-b, B4 | reward history → shifting after a loss, learning rate 0.1 | 1.292 | 1.236–1.350 |
+| SB-b, B4 | reward history → staying after a win, learning rate 0.5 | 1.101 | 1.081–1.121 |
+| SB-b, B4 | reward history → shifting after a loss, learning rate 0.5 | 1.194 | 1.155–1.234 |
+
+Without the current-trial controls the B2 and B3 effects keep their direction and are somewhat weaker (adjusted: 0.906 and 0.672). The reward-history effects keep their direction at both learning rates.
+
 ## Part C · The link
 
-**Analysis set.** 212,836 pairs whose previous trial has a hesitation score.
+**Analysis set.** 212,836 pairs whose previous trial has a hesitation score: 181,678 after wins and 31,158 after losses. In the models after losses, 10 pairs in mouse × side groups without outcome variation were dropped (31,148 analysed); none were dropped after wins.
 
 | Test | OR of previous hesitation | 95 % CI | Holm p | OR of previous contrast, same model | Signs opposite, as the confidence account predicts? |
 |---|---|---|---|---|---|
-| C1 after wins (staying) | 0.817 | 0.795–0.839 | < 0.001 | 0.853 | no |
-| C1 after losses (shifting) | 1.071 | 1.035–1.109 | < 0.001 | 0.596 | yes |
+| C1 after wins (staying) | 0.817 | 0.795–0.839 | < 0.001 | 0.853 (0.838–0.869) | no |
+| C1 after losses (shifting) | 1.071 | 1.035–1.109 | < 0.001 | 0.596 (0.541–0.657) | yes |
 
 After a loss, a hesitant previous trial was followed by more shifting, as a low-contrast previous trial is. This matches the prediction. After a win, a hesitant previous trial was followed by less staying, as a high-contrast previous trial is. This is opposite to the prediction.
 
-## Not yet on this page
+**C-components.** The three component ranks of the previous trial entered together, in place of the score:
 
-The SB-a and SB-b sensitivity models and the C-component models (each component rank of the previous trial, joint Wald test) are in `facts_04.json` (keys `sensitivity` and `part_c.C_components_win` / `C_components_loss`). The mean scores of correct and error trials are in `facts_03.json` (`analysis_set`).
+| Previous-trial component | After wins (staying): OR | 95 % CI | After losses (shifting): OR | 95 % CI |
+|---|---|---|---|---|
+| latency rank | 0.898 | 0.876–0.920 | 1.018 | 0.984–1.053 |
+| reversal rank | 0.964 | 0.931–0.997 | 1.014 | 0.955–1.076 |
+| excess-path rank | 0.871 | 0.841–0.901 | 1.065 | 1.001–1.134 |
+| joint Wald test | χ²(3) = 270.7, p < 0.001 | | χ²(3) = 23.8, p < 0.001 | |
+
+After wins, all three components point the same way as the score, with latency and excess path carrying most of it. After losses only excess path has an interval excluding 1, and only just.

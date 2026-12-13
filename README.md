@@ -26,8 +26,8 @@ Part A tests whether hesitation carries information about the current choice; Pa
 463 sessions from 139 mice, 298,450 trials. Full results, with every test against its expected direction, are in [Results of phase 1](notes/osf/10_results.md).
 
 - **Part A.** With contrast, the block prior and prior–stimulus incongruence held constant, 1 SD more hesitation raised the odds of an error (OR 1.28, 95 % CI 1.22–1.34; 213,361 trials). Adding the score improved error prediction in held-out mice (AUC 0.782 → 0.790, difference +0.008, 95 % CI +0.005 to +0.011). All sensitivity models agree; excess path carries most of the association.
-- **Part B.** Win-stay (0.70) exceeded lose-shift (0.42). With the current trial controlled, a reward after a high-contrast trial led to less staying (OR 0.91), in the direction reported by Lak et al. (2020). A loss after a high-contrast trial led to less shifting (OR 0.67). A higher reward history led to more staying after wins and more shifting after losses. The reward-history effects were stronger in biased blocks. Block × contrast and sex effects were not reliable.
-- **Part C.** A hesitant previous trial was followed by more shifting after a loss (OR 1.07), as a low-contrast trial is, and by less staying after a win (OR 0.82), as a high-contrast trial is.
+- **Part B.** Win-stay (0.70) exceeded lose-shift (0.42). With the current trial controlled, a reward after a high-contrast trial led to less staying (OR 0.91), in the direction reported by Lak et al. (2020). A loss after a high-contrast trial led to less shifting (OR 0.67). A higher reward history led to more staying after wins and more shifting after losses. The reward-history effects were stronger in biased blocks. Block × contrast and sex effects were not reliable. The contrast and reward-history effects hold without the current-trial controls and at other learning rates.
+- **Part C.** A hesitant previous trial was followed by more shifting after a loss (OR 1.07), as a low-contrast trial is, and by less staying after a win (OR 0.82), as a high-contrast trial is. After wins all three components contribute; after losses mainly excess path.
 
 ## Study notes
 
