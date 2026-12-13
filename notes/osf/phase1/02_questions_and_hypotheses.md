@@ -1,6 +1,6 @@
-# Research questions and hypotheses
+# Questions and hypotheses
 
-All tests are two-sided. Where the literature predicts a direction, it is given, and the result is described as matching it or not.
+The questions, expected directions and decision rules below were written before the real data were analysed. All tests are two-sided. Where the literature predicts a direction, it is given, and the result is described as matching it or not. The answers are in [Results: Part A](06_results_part_a.md) and [Results: Parts B and C](07_results_parts_b_c.md).
 
 ## Part A · Hesitation and errors (notebook 03)
 
@@ -12,7 +12,7 @@ All tests are two-sided. Where the literature predicts a direction, it is given,
 
 ## Part B · Outcome history (notebook 04)
 
-Win-stay (WS) is the probability of repeating a choice after a reward; lose-shift (LS) the probability of changing it after no reward. Except for B1, every test controls for the stimulus and block prior of the current trial and for each mouse's side bias (*Analysis plan*).
+Win-stay (WS) is the probability of repeating a choice after a reward; lose-shift (LS) the probability of changing it after no reward. Except for B1, every test controls for the stimulus and block prior of the current trial and for each mouse's side bias ([Analysis](05_analysis.md)).
 
 | Test | Question | Expected direction |
 |---|---|---|
@@ -34,3 +34,9 @@ B2–B7 form one family for multiple-comparison correction (Holm). B1 is descrip
 ## What phase 1 does not claim
 
 A link between hesitation and errors or between hesitation and the use of outcomes would show that hesitation carries uncertainty-related information in behaviour; it would not show that mice compute or represent confidence. The absence of such links would show that this score is not a usable proxy here, not that mice lack confidence-related computations.
+
+## References
+
+Kalhan, S., Magnard, R., Zhang, Z., Cheng, Y., & Janak, P. H. (2026). Uncertainty and reward histories have distinct effects on decisions after wins and losses. _Scientific Reports, 16_, 6795. https://doi.org/10.1038/s41598-026-37554-3
+
+Lak, A., Hueske, E., Hirokawa, J., Masset, P., Ott, T., Urai, A. E., Donner, T. H., Carandini, M., Tonegawa, S., Uchida, N., & Kepecs, A. (2020). Reinforcement biases subsequent perceptual decisions when confidence is low, a widespread behavioral phenomenon. _eLife, 9_, e49834. https://doi.org/10.7554/eLife.49834

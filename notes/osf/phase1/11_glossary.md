@@ -6,6 +6,8 @@
 
 **Block prior.** `probabilityLeft`, the probability that the stimulus appears on the left in the current block: 0.5 in the first, unbiased block, then 0.2 or 0.8.
 
+**Clustered standard errors.** Standard errors that allow trials of the same mouse to be correlated; computed from the model's score contributions summed within each mouse.
+
 **Choice.** −1 is a counter-clockwise wheel turn, which moves a right-hand stimulus to the centre; +1 is clockwise; 0 is no response (no-go).
 
 **Contrast strength.** Contrast of the grating on the stimulus side: 0, 0.0625, 0.125, 0.25 or 1.
@@ -30,13 +32,19 @@
 
 **Mouse-held-out.** Evaluated only on mice whose trials were not used to fit the model.
 
+**Odds ratio (OR).** The factor by which the odds of an outcome (an error, staying, shifting) change per 1 SD of a predictor; 1 means no change.
+
 **ONE.** Open Neurophysiology Environment, the IBL's interface for searching and loading its data.
 
 **Prior strength.** \|P(left) − 0.5\| × 2: 0 in the unbiased block, 0.6 in biased blocks.
 
-**Probe insertion.** One Neuropixels probe in one session; a session can have more than one, which is why tables keyed by insertion repeat sessions.
+**Probe insertion.** One Neuropixels probe in one session; a session can have more than one.
+
+**Reliable.** Used on these pages for an effect whose 95 % interval excludes the null value and, within a Holm family, whose corrected p-value is below 0.05.
 
 **Reward history.** A running, exponentially weighted average of past rewards in the session; here taken before the outcome of the previous trial.
+
+**Straightness index.** Net displacement divided by path length; 1 for a direct path. Excess path is, apart from a small offset, the logarithm of its inverse.
 
 **Wheel reversal.** A change of direction in the smoothed wheel trace, counting only steps above a trial-specific size threshold.
 

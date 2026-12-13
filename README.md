@@ -4,14 +4,14 @@ Behavioural and neural analysis of hesitation and uncertainty in the Internation
 
 | Phase | Question | Data | Status |
 | ----- | -------- | ---- | ------ |
-| **1 · Behaviour** | How does uncertainty show up within a trial (hesitation, errors) and across trials (how outcomes shape the next choice)? | trials and wheel traces | real run done (December 2026); [results](notes/osf/10_results.md) |
-| **2 · Neural** | How do these signals relate to neural activity? | Neuropixels recordings of the same sessions | planned |
+| **1 · Behaviour** | How does uncertainty show up within a trial (hesitation, errors) and across trials (how outcomes shape the next choice)? | trials and wheel traces | complete (December 2026); [overview and results](notes/osf/phase1/00_overview.md) |
+| **2 · Neural** | How do these signals relate to neural activity? | Neuropixels recordings of the same sessions | registration in preparation |
 
 Phase 2 uses the same sessions as phase 1: all of them are IBL Brain-Wide Map Neuropixels recordings.
 
 ## Phase 1: uncertainty within and across trials
 
-In the IBL task, a head-fixed mouse reports which side a grating appeared on by turning a wheel. Contrast varies from trial to trial and the probability of each side varies between blocks, so sensory difficulty and the block prior can be separated. Phase 1 asks three connected questions.
+In the IBL task (International Brain Laboratory et al., 2021), a head-fixed mouse reports which side a grating appeared on by turning a wheel. Contrast varies from trial to trial and the probability of each side varies between blocks, so sensory difficulty and the block prior can be separated. Phase 1 asks three connected questions.
 
 | Part | Question | Tests | Notebook |
 | ---- | -------- | ----- | -------- |
@@ -21,31 +21,40 @@ In the IBL task, a head-fixed mouse reports which side a grating appeared on by 
 
 Part A tests whether hesitation carries information about the current choice; Part B describes how uncertainty and reward shape the use of past outcomes; Part C asks whether hesitation behaves like uncertainty in that second role too. The hesitation score is a behavioural proxy throughout, not a measure of confidence.
 
+![Design of phase 1](notes/osf/figures/D1_design.png)
+
 ### Results
 
-463 sessions from 139 mice, 298,450 trials. Full results, with every test against its expected direction, are in [Results of phase 1](notes/osf/10_results.md).
+463 sessions from 139 mice, 298,450 trials. Every test with its expected direction is in [Results: Part A](notes/osf/phase1/06_results_part_a.md) and [Results: Parts B and C](notes/osf/phase1/07_results_parts_b_c.md); the interpretation is in the [Discussion](notes/osf/phase1/08_discussion.md).
 
 - **Part A.** With contrast, the block prior and prior–stimulus incongruence held constant, 1 SD more hesitation raised the odds of an error (OR 1.28, 95 % CI 1.22–1.34; 213,361 trials). Adding the score improved error prediction in held-out mice (AUC 0.782 → 0.790, difference +0.008, 95 % CI +0.005 to +0.011). All sensitivity models agree; excess path carries most of the association.
-- **Part B.** Win-stay (0.70) exceeded lose-shift (0.42). With the current trial controlled, a reward after a high-contrast trial led to less staying (OR 0.91), in the direction reported by Lak et al. (2020). A loss after a high-contrast trial led to less shifting (OR 0.67). A higher reward history led to more staying after wins and more shifting after losses. The reward-history effects were stronger in biased blocks. Block × contrast and sex effects were not reliable. The contrast and reward-history effects hold without the current-trial controls and at other learning rates.
+- **Part B.** Win-stay (0.70) exceeded lose-shift (0.42), as in rats (Kalhan et al., 2026). With the current trial controlled, a reward after a high-contrast trial led to less staying (OR 0.91), in the direction reported by Lak et al. (2020). A loss after a high-contrast trial led to less shifting (OR 0.67). A higher reward history led to more staying after wins and more shifting after losses. The reward-history effects were stronger in biased blocks. Block × contrast and sex effects were not reliable. The contrast and reward-history effects hold without the current-trial controls and at other learning rates.
 - **Part C.** A hesitant previous trial was followed by more shifting after a loss (OR 1.07), as a low-contrast trial is, and by less staying after a win (OR 0.82), as a high-contrast trial is. After wins all three components contribute; after losses mainly excess path.
+
+![Hesitation score by outcome and error rate by score quintile](results/analysis/real/figures_05/F1_score_by_outcome.png)
 
 ## Study notes
 
-0. [Home](notes/osf/00_home.md)
-1. [Background and rationale](notes/osf/01_background.md)
-2. [Research questions and hypotheses](notes/osf/02_questions_and_hypotheses.md)
-3. [Data](notes/osf/03_data.md)
-4. [Measures](notes/osf/04_measures.md)
-5. [Analysis plan](notes/osf/05_analysis_plan.md)
-6. [Sensitivity and validation](notes/osf/06_sensitivity_and_validation.md)
-7. [Contingencies, existing data and deviations](notes/osf/07_contingencies_and_deviations.md)
-8. [Reproducibility](notes/osf/08_reproducibility.md)
-9. [Glossary](notes/osf/09_glossary.md)
-10. [Results of phase 1](notes/osf/10_results.md)
+The same pages are the project's OSF wiki ([Home](notes/osf/00_home.md)). Each page lists its references.
+
+**Phase 1 · Behaviour**
+
+0. [Overview and main results](notes/osf/phase1/00_overview.md)
+1. [Background](notes/osf/phase1/01_background.md)
+2. [Questions and hypotheses](notes/osf/phase1/02_questions_and_hypotheses.md)
+3. [Data](notes/osf/phase1/03_data.md)
+4. [Measures](notes/osf/phase1/04_measures.md)
+5. [Analysis](notes/osf/phase1/05_analysis.md)
+6. [Results: Part A, hesitation and errors](notes/osf/phase1/06_results_part_a.md)
+7. [Results: Parts B and C, outcome history](notes/osf/phase1/07_results_parts_b_c.md)
+8. [Discussion](notes/osf/phase1/08_discussion.md)
+9. [Existing data, deviations and limits](notes/osf/phase1/09_deviations_and_limits.md)
+10. [Reproducibility](notes/osf/phase1/10_reproducibility.md)
+11. [Glossary](notes/osf/phase1/11_glossary.md)
 
 ## Data
 
-- **Sessions:** every session in the index of the IBL Brain-Wide Map data release (ONE tag `Brainwidemap`): 480 sessions from 143 mice in December 2026 (the release page describes 459 sessions from 139 mice). 17 sessions were not served by the public database, leaving 463 sessions from 139 mice (94 male, 45 female) and 298,450 trials. The list is fixed in `results/data/sessions.csv`.
+- **Sessions:** every session in the index of the IBL Brain-Wide Map data release (International Brain Laboratory et al., 2025; ONE tag `Brainwidemap`): 480 sessions from 143 mice in December 2026 (the release page describes 459 sessions from 139 mice). 17 sessions were not served by the public database, leaving 463 sessions from 139 mice (94 male, 45 female) and 298,450 trials. The list is fixed in `results/data/sessions.csv`.
 - **Trials and wheel:** the `alf/_ibl_trials.*` and `alf/_ibl_wheel.*` objects of each session, from the IBL public database through the ONE API.
 - **Sex of each mouse:** the IBL subject records.
 
@@ -66,7 +75,7 @@ Phase 1 uses notebooks 01–05; phase 2 notebooks will continue the numbering.
 | `results/features/`                        | outputs of notebook 02                                                                          |
 | `results/analysis/synthetic/`              | synthetic runs of notebooks 03–05                                                               |
 | `results/analysis/real/`                   | real runs of notebooks 03–05                                                                    |
-| `notes/osf/`                               | study notes                                                                                     |
+| `notes/osf/`                               | study pages (also the OSF wiki): `00_home.md`, `phase1/`, `figures/`, `export_osf.py`          |
 | `environment/`                             | package requirements                                                                            |
 | `datasets/`                                | checksum list only; the data files are not tracked                                              |
 
@@ -83,11 +92,14 @@ Phase 1 uses notebooks 01–05; phase 2 notebooks will continue the numbering.
     ```
     sha256sum -c datasets/MANIFEST.sha256
     ```
+6. To redraw the schematic figures of the pages: `python notes/osf/figures/make_figures.py`. To write the pages for the OSF wiki, with figures and links pointing to this repository on GitHub: `python notes/osf/export_osf.py` (output in `osf_export/`).
 
 ## References
 
 International Brain Laboratory, Aguillon-Rodriguez, V., Angelaki, D., Bayer, H., Bonacchi, N., Carandini, M., et al. (2021). Standardized and reproducible measurement of decision-making in mice. _eLife, 10_, e63711. https://doi.org/10.7554/eLife.63711
 
-Kalhan, S., Magnard, R., Cheng, Y., & Janak, P. H. (2026). Uncertainty and reward histories have distinct effects on decisions after wins and losses. _Scientific Reports_. Preprint: https://doi.org/10.1101/2025.08.14.670176
+International Brain Laboratory, Angelaki, D., Benson, B., Benson, J., Birman, D., Bonacchi, N., et al. (2025). A brain-wide map of neural activity during complex behaviour. _Nature, 645_(8079), 177–191. https://doi.org/10.1038/s41586-025-09235-0
+
+Kalhan, S., Magnard, R., Zhang, Z., Cheng, Y., & Janak, P. H. (2026). Uncertainty and reward histories have distinct effects on decisions after wins and losses. _Scientific Reports, 16_, 6795. https://doi.org/10.1038/s41598-026-37554-3
 
 Lak, A., Hueske, E., Hirokawa, J., Masset, P., Ott, T., Urai, A. E., Donner, T. H., Carandini, M., Tonegawa, S., Uchida, N., & Kepecs, A. (2020). Reinforcement biases subsequent perceptual decisions when confidence is low, a widespread behavioral phenomenon. _eLife, 9_, e49834. https://doi.org/10.7554/eLife.49834
