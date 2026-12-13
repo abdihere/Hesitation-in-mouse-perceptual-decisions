@@ -5,6 +5,7 @@
 Writes, next to this script:
     D1_design.png               the three parts of phase 1 and how they connect
     M1_trial_and_features.png   trial events and the three hesitation features, on two simulated wheel traces
+    P2_windows_and_design.png   phase 2: the spike-count windows and the cross-condition decoding design
 
 The wheel traces in M1 are simulated for illustration; the feature values printed on the figure are
 computed with the same function as notebook 02.
@@ -143,7 +144,59 @@ def measures_figure():
     plt.close(fig)
 
 
+def phase2_figure():
+    fig = plt.figure(figsize=(11, 6.0))
+    gs = fig.add_gridspec(2, 2, height_ratios=[0.75, 1.5], hspace=0.35, wspace=0.12)
+
+    ax = fig.add_subplot(gs[0, :])
+    ax.set_xlim(-1.0, 2.7)
+    ax.set_ylim(-0.6, 1.45)
+    ax.axis("off")
+    ax.plot([-1.0, 2.7], [0, 0], color="0.3", lw=1.5)
+    ev = {"stimulus onset": 0.0, "first movement": 0.95, "feedback": 1.45, "next stimulus onset": 2.5}
+    for lab, x in ev.items():
+        ax.plot([x, x], [-0.12, 0.12], color="0.2", lw=1.5)
+        ax.text(x, -0.22, lab, ha="center", va="top", fontsize=8.5)
+    windows = [("ITI\n[−600, −100] ms\n(N3)", -0.75, -0.15, C_BASE), ("stimulus\n[0, 100] ms\n(control P1)", 0.0, 0.12, GREY),
+               ("pre-movement\n[−100, 0] ms\n(N1, N2, control P2)", 0.83, 0.95, C_ERR),
+               ("ITI of the\nnext trial\n(N3)", 1.75, 2.35, C_BASE)]
+    for lab, a, b, c in windows:
+        ax.add_patch(plt.Rectangle((a, 0.18), b - a, 0.32, fc=matplotlib.colors.to_rgba(c, 0.25), ec=c, lw=1.2))
+        ax.text((a + b) / 2, 0.58, lab, ha="center", va="bottom", fontsize=8.5, color=c)
+    ax.set_title("a  Spike-count windows, aligned to trial events (time not to scale)", loc="left", fontsize=10.5,
+                 fontweight="bold")
+
+    rng = np.random.default_rng(5)
+    handles = []
+    for col, (title, ok) in enumerate([("b  Side-invariant error signal: generalises", True),
+                                       ("c  Choice signal only: does not generalise", False)]):
+        ax = fig.add_subplot(gs[1, col])
+        n = 40
+        for side, x0, mk in [("stimulus left", -1.2, "o"), ("stimulus right", 1.2, "s")]:
+            for err, c in [(0, C_BASE), (1, C_ERR)]:
+                y0 = (1.0 if err else -1.0) if ok else (1.0 if (err == (side == "stimulus left")) else -1.0)
+                h = ax.scatter(x0 + rng.normal(0, 0.35, n), y0 + rng.normal(0, 0.35, n), s=12, marker=mk,
+                               color=c, alpha=0.7, label=f"{'error' if err else 'correct'}, {side}")
+                if col == 0:
+                    handles.append(h)
+        ax.axhline(0, color="0.2", lw=1.3, ls="--")
+        ax.text(-2.3, 2.55, "decision boundary learnt on stimulus-left trials (dashed)", fontsize=8, va="top")
+        ax.text(2.3, -2.55, "on stimulus-right trials: " + ("above chance" if ok else "below chance"),
+                fontsize=8.5, ha="right", va="bottom", color="0.15" if ok else C_ERR, fontweight="bold")
+        ax.set_xlim(-2.4, 2.4)
+        ax.set_ylim(-2.7, 2.7)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_xlabel("population activity, dimension 1")
+        ax.set_ylabel("dimension 2" if col == 0 else "")
+        ax.set_title(title, loc="left", fontsize=10, fontweight="bold")
+    fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.04))
+    fig.savefig(os.path.join(HERE, "P2_windows_and_design.png"), bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     design_figure()
     measures_figure()
-    print("wrote D1_design.png and M1_trial_and_features.png in", HERE)
+    phase2_figure()
+    print("wrote D1_design.png, M1_trial_and_features.png and P2_windows_and_design.png in", HERE)

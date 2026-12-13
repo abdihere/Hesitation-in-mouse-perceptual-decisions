@@ -39,6 +39,8 @@ The IBL database can release new revisions of a session's files; a checksum mism
 | `results/` | outputs of the notebooks |
 | `notes/osf/00_home.md` | project home page |
 | `notes/osf/phase1/` | these pages |
+| `notes/osf/phase2/` | phase 2 registration pages |
+| `notes/osf/registration/` | answers for the OSF registration forms |
 | `notes/osf/figures/` | schematic figures and the script that draws them |
 | `notes/osf/export_osf.py` | writes the pages as OSF wiki pages |
 | `datasets/` | checksum list only |

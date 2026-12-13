@@ -1,0 +1,54 @@
+# Measures
+
+## Neural activity
+
+For each included unit and trial, the number of spikes in a fixed window aligned to a trial event. The windows follow the Brain-Wide Map and its companion paper where possible (International Brain Laboratory et al., 2025; Findling et al., 2025).
+
+| Window | Alignment | Used for |
+|---|---|---|
+| **Pre-movement** | [−100, 0] ms before the first wheel movement (`firstMovement_times`) | N1, N2, control P2 |
+| **ITI** | [−600, −100] ms before stimulus onset (`stimOn_times`) of trial *t* | N3 (activity between trial *t − 1* and trial *t*) |
+| **Stimulus** | [0, 100] ms after stimulus onset | control P1 |
+
+![Spike-count windows and the cross-condition decoding design](../figures/P2_windows_and_design.png)
+
+*Figure P1. (a) The windows on a trial timeline (not to scale). (b, c) Cross-condition decoding, explained under [Analysis](05_analysis.md).*
+
+In the pre-movement window the wheel has not yet moved by definition, but on trials with a latency under 100 ms the window starts before stimulus onset. A pair enters N3 only if its ITI window starts after the previous trial's stimulus was turned off (`stimOff_times` of trial *t − 1*), so that the previous stimulus is not on the screen during the window; the number of pairs left out by this rule is reported. Before the stimulus appears, the mouse has to hold the wheel still for a quiescence period (International Brain Laboratory et al., 2025); wheel movement within the ITI window is measured from the wheel trace and reported per session.
+
+**Preprocessing.** Within each session, spike counts are square-root transformed and z-scored per unit. Units with no spike in the window on more than 95 % of the trials of a test are dropped from that test. Then, within the session and per unit, the counts are regressed on the covariates of the test (below) by ordinary least squares, and the residuals are the decoder input. Removing the covariates from the activity keeps the decoder from reaching the target through them.
+
+## Behavioural variables
+
+All behavioural variables are those of phase 1 ([Phase 1 measures](../phase1/04_measures.md)), recomputed on the trial set of each test.
+
+| Variable | Definition |
+|---|---|
+| **Wheel-hesitation rank** | mean of the within-session percentile ranks of wheel reversals and excess path (stimulus onset → response) |
+| **Latency rank** | within-session percentile rank of first movement − stimulus onset |
+| **Outcome** | error (1) or correct (0) |
+| **Stay / shift** | the choice on trial *t* equals / differs from the choice on *t − 1* |
+| **Previous contrast** | contrast level of trial *t − 1*, coded 0–4 (0, 6.25, 12.5, 25, 100 %) |
+| **Contrast level, block prior** | categorical (5 and 3 levels) |
+
+## Targets and covariates of each test
+
+| Test | Trials | Target | Covariates removed from activity (and from continuous targets) | Condition for cross-condition decoding |
+|---|---|---|---|---|
+| **N1** | Part A trial set | wheel-hesitation rank | contrast level, stimulus side, choice, block prior, latency rank | — |
+| **N2** | Part A trial set | outcome | contrast level, block prior, latency rank | stimulus side |
+| **N3a** | Part B pairs, after wins / after losses | stay | block prior on *t*, previous contrast | previous choice |
+| **N3b** | Part B pairs, after wins / after losses | previous contrast (0–4) | block prior on *t*, previous choice, previous stimulus side | — |
+| **N3c** (secondary) | Part C pairs | previous wheel-hesitation rank | previous contrast level, previous stimulus side, previous choice, previous outcome, block prior on *t* | — |
+| **P1** (control) | Part A trial set | stimulus side | contrast level, block prior | — |
+| **P2** (control) | Part A trial set | choice | contrast level, block prior | — |
+
+In N2 the stimulus side and the choice are deliberately not removed: the cross-condition design handles them ([Analysis](05_analysis.md)). In N3a the previous choice is the condition and is not removed.
+
+**Movement covariates (sensitivity analysis).** In sessions where the IBL video quality control passes, the whisker-pad motion energy and the paw speed in the same window are added to the covariates of N1 and N2.
+
+## References
+
+Findling, C., Hubert, F., International Brain Laboratory, Acerbi, L., Benson, B., Benson, J., et al. (2025). Brain-wide representations of prior information in mouse decision-making. _Nature, 645_(8079), 192–200. https://doi.org/10.1038/s41586-025-09226-1
+
+International Brain Laboratory, Angelaki, D., Benson, B., Benson, J., Birman, D., Bonacchi, N., et al. (2025). A brain-wide map of neural activity during complex behaviour. _Nature, 645_(8079), 177–191. https://doi.org/10.1038/s41586-025-09235-0

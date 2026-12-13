@@ -5,7 +5,7 @@ Behavioural and neural analysis of hesitation and uncertainty in the Internation
 | Phase | Question | Data | Status |
 | ----- | -------- | ---- | ------ |
 | **1 · Behaviour** | How does uncertainty show up within a trial (hesitation, errors) and across trials (how outcomes shape the next choice)? | trials and wheel traces | complete (December 2026); [overview and results](notes/osf/phase1/00_overview.md) |
-| **2 · Neural** | How do these signals relate to neural activity? | Neuropixels recordings of the same sessions | registration in preparation |
+| **2 · Neural** | How do these signals relate to neural activity? | Neuropixels recordings of the same sessions | registration drafted; [overview](notes/osf/phase2/00_overview.md) |
 
 Phase 2 uses the same sessions as phase 1: all of them are IBL Brain-Wide Map Neuropixels recordings.
 
@@ -52,6 +52,17 @@ The same pages are the project's OSF wiki ([Home](notes/osf/00_home.md)). Each p
 10. [Reproducibility](notes/osf/phase1/10_reproducibility.md)
 11. [Glossary](notes/osf/phase1/11_glossary.md)
 
+**Phase 2 · Neural** (registration; answers for the OSF form in [`notes/osf/registration/phase2_osf_form.md`](notes/osf/registration/phase2_osf_form.md))
+
+0. [Overview of the registration](notes/osf/phase2/00_overview.md)
+1. [Background](notes/osf/phase2/01_background.md)
+2. [Questions and hypotheses](notes/osf/phase2/02_questions_and_hypotheses.md)
+3. [Data and prior knowledge](notes/osf/phase2/03_data.md)
+4. [Measures](notes/osf/phase2/04_measures.md)
+5. [Analysis](notes/osf/phase2/05_analysis.md)
+6. [Contingencies and deviations](notes/osf/phase2/06_contingencies.md)
+7. [Work plan](notes/osf/phase2/07_work_plan.md)
+
 ## Data
 
 - **Sessions:** every session in the index of the IBL Brain-Wide Map data release (International Brain Laboratory et al., 2025; ONE tag `Brainwidemap`): 480 sessions from 143 mice in December 2026 (the release page describes 459 sessions from 139 mice). 17 sessions were not served by the public database, leaving 463 sessions from 139 mice (94 male, 45 female) and 298,450 trials. The list is fixed in `results/data/sessions.csv`.
@@ -62,7 +73,7 @@ No IBL data are redistributed here. Notebook 01 downloads them and writes a chec
 
 ## Repository layout
 
-Phase 1 uses notebooks 01–05; phase 2 notebooks will continue the numbering.
+Phase 1 uses notebooks 01–05; phase 2 will use notebooks 06–09 ([Work plan](notes/osf/phase2/07_work_plan.md)).
 
 | Path                                       | Contents                                                                                       |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -75,7 +86,7 @@ Phase 1 uses notebooks 01–05; phase 2 notebooks will continue the numbering.
 | `results/features/`                        | outputs of notebook 02                                                                          |
 | `results/analysis/synthetic/`              | synthetic runs of notebooks 03–05                                                               |
 | `results/analysis/real/`                   | real runs of notebooks 03–05                                                                    |
-| `notes/osf/`                               | study pages (also the OSF wiki): `00_home.md`, `phase1/`, `figures/`, `export_osf.py`          |
+| `notes/osf/`                               | study pages (also the OSF wiki): `00_home.md`, `phase1/`, `phase2/`, `figures/`, `registration/`, `export_osf.py` |
 | `environment/`                             | package requirements                                                                            |
 | `datasets/`                                | checksum list only; the data files are not tracked                                              |
 

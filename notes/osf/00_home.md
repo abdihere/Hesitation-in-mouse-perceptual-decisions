@@ -1,6 +1,6 @@
 # Hesitation in mouse perceptual decisions
 
-**Status (December 2026):** phase 1 (behaviour) complete; phase 2 (neural) in preparation.
+**Status (December 2026):** phase 1 (behaviour) complete; phase 2 (neural) registration drafted, neural data not yet accessed.
 
 ## The project
 
@@ -9,7 +9,7 @@ In the International Brain Laboratory (IBL) visual decision task, a head-fixed m
 | Phase | Question | Data | Status |
 |---|---|---|---|
 | **1 · Behaviour** | Does hesitation predict errors, and does it shape the use of the previous outcome as uncertainty does? | trials and wheel traces of 463 sessions, 139 mice | complete; [overview and results](phase1/00_overview.md) |
-| **2 · Neural** | How do these signals relate to neural activity in the same sessions? | Brain-Wide Map Neuropixels recordings | registration in preparation |
+| **2 · Neural** | Is hesitation foreshadowed in activity before the movement, is there an error-predictive signal independent of side and choice, and is the previous outcome carried to the next trial? | Brain-Wide Map Neuropixels recordings of the same sessions | registration drafted; [overview](phase2/00_overview.md) |
 
 ![Design of phase 1](figures/D1_design.png)
 
@@ -32,7 +32,16 @@ In the International Brain Laboratory (IBL) visual decision task, a head-fixed m
 10. [Reproducibility](phase1/10_reproducibility.md)
 11. [Glossary](phase1/11_glossary.md)
 
-**Phase 2 · Neural**: pages will be added with the registration.
+**Phase 2 · Neural** (registration)
+
+0. [Overview of the registration](phase2/00_overview.md)
+1. [Background](phase2/01_background.md)
+2. [Questions and hypotheses](phase2/02_questions_and_hypotheses.md)
+3. [Data and prior knowledge](phase2/03_data.md)
+4. [Measures](phase2/04_measures.md)
+5. [Analysis](phase2/05_analysis.md)
+6. [Contingencies and deviations](phase2/06_contingencies.md)
+7. [Work plan](phase2/07_work_plan.md)
 
 ## Code and data
 

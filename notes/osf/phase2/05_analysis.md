@@ -1,0 +1,130 @@
+# Analysis
+
+Population decoding is primary; single-neuron encoding is secondary. Every test is run per region and session, compared with a null distribution from imposter sessions, and combined across the sessions of a region. Variables, windows and covariates are defined in [Measures](04_measures.md).
+
+## Decoders
+
+| Test | Decoder | Validation | Score |
+|---|---|---|---|
+| N1, N3b, N3c | ridge regression (Hoerl & Kennard, 1970) | 5-fold cross-validation over trials; penalty chosen by inner 3-fold cross-validation from 10⁻³ to 10³ (7 values) | out-of-fold R² (1 − residual sum of squares / total sum of squares, pooled over folds) |
+| N2, N3a | L2-regularised logistic regression, balanced class weights | **cross-condition**: train on one condition, test on the other, then the reverse; penalty chosen by inner 3-fold cross-validation on the training condition | balanced accuracy on the test condition, averaged over the two directions |
+| P1, P2 | as N2 | 5-fold stratified cross-validation | balanced accuracy |
+
+Inputs are standardised inside the training folds (scikit-learn pipelines; Pedregosa et al., 2011). Fold assignments use seed 1 and are the same for the real data and every null sample.
+
+**Cross-condition decoding** (Bernardi et al., 2020). In N2 the condition is the stimulus side: on stimulus-left trials the correct choice is one wheel direction, on stimulus-right trials the other. A decoder that reads out the choice from one side therefore predicts the outcome *wrongly* on the other, and a decoder that reads out the stimulus side has nothing to work with on a test set of one side. The score exceeds chance only if the activity carries outcome information that does not depend on the side or the choice (Figure P1, under [Measures](04_measures.md)). N3a uses the previous choice as the condition in the same way, so that encoding of the previous choice or of the block prior cannot produce a stay/shift score.
+
+## Null distribution: imposter sessions
+
+Hesitation, outcomes and stay/shift are produced by the mouse, not drawn by the experimenter, so the pseudo-session method, which needs an experimenter-randomised variable, does not apply; instead, the behaviour of other recordings is used (Harris, 2020). For each session, M imposter sessions are drawn at random from sessions of *other* mice that have at least as many eligible trials (or pairs) and whose first *n* eligible trials meet the test's minimum (below). The imposter's target, condition labels and covariates for the target are taken from its first *n* eligible trials, where *n* is the real session's count, and decoded from the real session's neural data, with the real session's covariates removed as before, by the same procedure. This keeps the slow drifts and autocorrelation of real behaviour in the null, as the Brain-Wide Map did for wheel movements (International Brain Laboratory et al., 2025). M = 200 for the a priori regions and the positive controls, M = 100 for the brain-wide analyses.
+
+For each region and session: null-corrected score = real score − median of the null scores; p = (1 + number of null scores ≥ real score) / (M + 1).
+
+## Combining sessions and inference
+
+Session p-values of a region are combined with Fisher's method (Fisher, 1925), as in the Brain-Wide Map and its companion paper (International Brain Laboratory et al., 2025; Findling et al., 2025). The region's effect size is the median null-corrected score across its sessions; the fraction of sessions with p < 0.05 is reported alongside.
+
+| Family | Correction | Decision |
+|---|---|---|
+| **Primary (confirmatory):** each of N1, N2, N3a-wins, N3a-losses, N3b-wins, N3b-losses in the six a priori regions | Holm (Holm, 1979) across the six regions, separately for each test | supported in a region if Holm-adjusted p < 0.05 and median null-corrected score > 0 |
+| **Secondary:** N2b, N3c, and the encoding tests in the a priori regions | Holm across the six regions per test | reported with the same rule, labelled secondary |
+| **Exploratory:** every test in every included region | Benjamini–Hochberg false discovery rate at q = 0.01 across regions per test (Benjamini & Hochberg, 1995), as in the Brain-Wide Map | brain-wide maps; no confirmatory claims |
+| **Positive controls** P1 (VISp), P2 (GRN; MRN if GRN is not included) | none | must reach Fisher p < 0.05 before the hypothesis tests are run |
+
+The six tests of the primary family are not further corrected against each other; they are separate hypotheses, each with its own decision.
+
+## Minimums per test
+
+A session enters a test in a region only if the region is included in that session ([Data](03_data.md)) and:
+
+| Test | Additional minimum |
+|---|---|
+| N1, P1, P2 | 100 eligible trials |
+| N2 | 10 errors and 10 correct trials on each stimulus side |
+| N3a | in the subset (after wins or after losses), 10 stay and 10 shift pairs for each previous-choice side |
+| N3b, N3c | 100 pairs in the subset |
+
+A test in a region needs at least 2 sessions that meet its minimum; otherwise it is not run and the region is listed as not tested.
+
+## Secondary analyses
+
+**N2b (decoded error probability and hesitation).** For each session in N2, the decoder's out-of-condition log-odds of an error (from both directions) are correlated with the wheel-hesitation rank, both with contrast level regressed out (Spearman). The null correlates the same decoder output with the wheel-hesitation ranks of the imposter sessions. The test is one-sided, for a positive correlation.
+
+**N3c (previous hesitation before the next stimulus).** Ridge decoding as N1, with the target and covariates in [Measures](04_measures.md).
+
+**Encoding models.** For each unit, a linear regression of the processed counts on the target and covariates of the test, with the following term tested:
+
+| Test | Model | Unit counted if |
+|---|---|---|
+| N1-enc | counts ~ wheel-hesitation rank + N1 covariates | wheel-hesitation coefficient p < 0.05 |
+| N2-enc | counts ~ contrast strength × outcome + stimulus side + choice + block prior + latency rank | interaction p < 0.05 and the contrast slopes on correct and error trials have opposite signs (Hangya et al., 2016) |
+| N3-enc | counts ~ previous outcome × previous contrast + previous choice + block prior | interaction p < 0.05 |
+
+The session statistic is the fraction of counted units; its null comes from 50 imposter sessions (a priori regions only), and session p-values are combined with Fisher's method. Brain-wide, the encoding fractions are reported descriptively.
+
+## Sensitivity analyses
+
+| Label | Change | Applies to |
+|---|---|---|
+| SN-a | latency range 80 ms–2 s, as in the Brain-Wide Map | N1, N2 |
+| SN-b | video movement covariates (whisker-pad motion energy, paw speed) added, in sessions where the video passes quality control | N1, N2 |
+| SN-c | L1-regularised decoders, as in Findling et al. (2025) (Tibshirani, 1996) | all primary tests |
+| SN-d | at least 10 units per region and session | all primary tests |
+| SN-e | ITI window [−400, −100] ms | N3a, N3b |
+| SN-f | five different fold seeds; median score | primary tests in the a priori regions |
+
+A primary result keeps its status whatever the sensitivity analyses show; any dependence on them is reported next to it.
+
+## Exploratory analyses
+
+Brain-wide maps of all tests; time-resolved decoding in sliding 100 ms windows (step 50 ms) in the a priori regions, from 300 ms before to 200 ms after the first movement (N1, N2) and over the inter-trial interval (N3); comparisons of effect sizes between regions; the relation of region-level N2 and N3 effects to the behavioural effects of each mouse.
+
+## Validation on simulated data, and power
+
+Before the plan is registered, the full pipeline runs on simulated spike counts ([Work plan](07_work_plan.md), step 2). The simulated sessions use the real trial structure and behaviour of the 463 sessions (known from phase 1), and simulated units that encode the stimulus side, choice, block prior, latency and a slow drift, with or without a planted signal for each target. A recovery check of this kind is the basic test that an analysis can answer its question (Wilson & Collins, 2019).
+
+| Check | Pass criterion |
+|---|---|
+| False positives with confounds only (no planted signal) | session-level rate of p < 0.05 at most 0.07 for every test; region-level rate of Holm-significant results at most 0.05 |
+| Cross-condition design | a pure choice code gives N2 scores at or below chance; a pure prior or previous-choice code gives N3a scores at or below chance |
+| Recovery | a planted signal that shifts half of the units by 0.2 SD per unit of the target is detected in at least 80 % of simulated regions with 5 sessions of 10 units |
+
+Power is estimated by the same simulation, as the detection rate for planted signals of several sizes over 2–20 sessions and 5–50 units per session; the curves are published with the registration. No effect size is predicted: any signal that passes the decision rule is of interest, and effect sizes are reported for every region.
+
+## Software
+
+ONE and the IBL loaders for spike sorting and histology (International Brain Laboratory et al., 2023), iblatlas for the Beryl mapping, NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), scikit-learn (Pedregosa et al., 2011) and statsmodels (Seabold & Perktold, 2010).
+
+## References
+
+Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. _Journal of the Royal Statistical Society: Series B, 57_(1), 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+
+Bernardi, S., Benna, M. K., Rigotti, M., Munuera, J., Fusi, S., & Salzman, C. D. (2020). The geometry of abstraction in the hippocampus and prefrontal cortex. _Cell, 183_(4), 954–967.e21. https://doi.org/10.1016/j.cell.2020.09.031
+
+Findling, C., Hubert, F., International Brain Laboratory, Acerbi, L., Benson, B., Benson, J., et al. (2025). Brain-wide representations of prior information in mouse decision-making. _Nature, 645_(8079), 192–200. https://doi.org/10.1038/s41586-025-09226-1
+
+Fisher, R. A. (1925). _Statistical methods for research workers_. Oliver and Boyd.
+
+Hangya, B., Sanders, J. I., & Kepecs, A. (2016). A mathematical framework for statistical decision confidence. _Neural Computation, 28_(9), 1840–1858. https://doi.org/10.1162/NECO_a_00864
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., et al. (2020). Array programming with NumPy. _Nature, 585_(7825), 357–362. https://doi.org/10.1038/s41586-020-2649-2
+
+Harris, K. D. (2020). _Nonsense correlations in neuroscience_ [Preprint]. bioRxiv. https://doi.org/10.1101/2020.11.29.402719
+
+Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. _Technometrics, 12_(1), 55–67. https://doi.org/10.1080/00401706.1970.10488634
+
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. _Scandinavian Journal of Statistics, 6_(2), 65–70.
+
+International Brain Laboratory, Angelaki, D., Benson, B., Benson, J., Birman, D., Bonacchi, N., et al. (2025). A brain-wide map of neural activity during complex behaviour. _Nature, 645_(8079), 177–191. https://doi.org/10.1038/s41586-025-09235-0
+
+International Brain Laboratory, Bonacchi, N., Chapuis, G. A., Churchland, A. K., DeWitt, E. E. J., Faulkner, M., Harris, K. D., et al. (2023). A modular architecture for organizing, processing and sharing neurophysiology data. _Nature Methods, 20_(3), 403–407. https://doi.org/10.1038/s41592-022-01742-6
+
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., et al. (2011). Scikit-learn: Machine learning in Python. _Journal of Machine Learning Research, 12_, 2825–2830.
+
+Seabold, S., & Perktold, J. (2010). statsmodels: Econometric and statistical modeling with Python. In S. van der Walt & J. Millman (Eds.), _Proceedings of the 9th Python in Science Conference_ (pp. 92–96). https://doi.org/10.25080/Majora-92bf1922-011
+
+Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. _Journal of the Royal Statistical Society: Series B, 58_(1), 267–288. https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+
+Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. _Nature Methods, 17_(3), 261–272. https://doi.org/10.1038/s41592-019-0686-2
+
+Wilson, R. C., & Collins, A. G. E. (2019). Ten simple rules for the computational modeling of behavioral data. _eLife, 8_, e49547. https://doi.org/10.7554/eLife.49547

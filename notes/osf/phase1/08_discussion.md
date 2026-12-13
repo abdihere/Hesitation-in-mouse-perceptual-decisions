@@ -37,7 +37,7 @@ The test after wins is the larger one (181,678 pairs against 31,148), and all th
 
 ## Next: phase 2
 
-The same sessions contain Neuropixels recordings across the brain (International Brain Laboratory et al., 2025), and the block prior is represented widely in them (Findling et al., 2025). Phase 2 will ask how the behavioural signals of phase 1 relate to neural activity. Its questions and analyses will be registered before the neural data are analysed.
+The same sessions contain Neuropixels recordings across the brain (International Brain Laboratory et al., 2025), and the block prior is represented widely in them (Findling et al., 2025). Phase 2 will ask how the behavioural signals of phase 1 relate to neural activity. Its questions and analyses are registered before the neural data are accessed ([Phase 2 overview](../phase2/00_overview.md)).
 
 ## References
 
