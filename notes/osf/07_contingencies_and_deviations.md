@@ -7,8 +7,10 @@ The study uses public data recorded by the IBL before the study began. Nothing i
 | What has been run | Where | Relation to the outcomes |
 |---|---|---|
 | Synthetic runs of notebooks 03–05 | `results/analysis/synthetic/` | simulated data only |
-
-Anything computed on the real data before the real runs of notebooks 03 and 04 is added to this table.
+| Real runs of notebooks 01–02 (2026-12-13) | `results/data/`, `results/features/` | trial table, checks and feature descriptions; no outcome model |
+| Real run of notebook 03 (2026-12-13) | `results/analysis/real/facts_03.json` | Part A results |
+| Two real runs of notebook 04 that stopped in Part C (2026-12-13) | not kept | Part B estimates were printed; the runs stopped with a singular-matrix error before any Part C estimate; see deviations 1 and 2 |
+| Real runs of notebooks 04–05 after deviations 1 and 2 (2026-12-13) | `results/analysis/real/` | Parts B and C results |
 
 ## If something goes wrong
 
@@ -25,7 +27,9 @@ Anything computed on the real data before the real runs of notebooks 03 and 04 i
 
 | Date | Change | Reason |
 |---|---|---|
-| — | none so far | — |
+| 2026-12-13 | 1. The mouse × previous-side intercepts of `CTRL` are coded as one factor, `C(mouse_side)`, instead of `C(subject):C(prev_side)`. | In a subset where a mouse × side combination is absent, the interaction coding adds an all-zero column, and statsmodels' clustered covariance then fails (singular matrix). The two codings give identical estimates wherever both can be fitted. |
+| 2026-12-13 | 2. In notebook 04 the clustered covariance is computed with a pseudo-inverse of the Hessian (otherwise as statsmodels' `cov_type="cluster"`, same small-sample correction), and mouse × side groups in which the outcome never varies are dropped before fitting (reported as `n_dropped_no_variation`). | The run still stopped in Part C after deviation 1. For full-rank designs the covariance is identical to statsmodels' (on test data the standard errors and Wald statistics agreed to 10⁻¹³); dropped groups carry no information about the other terms, as in a conditional logit. Every Part B test model (B1–B7) of the real run dropped 0 rows, so the Part B estimates are the same as in the stopped runs. |
+| 2026-12-13 | 3. Notebook 05 reports the adjusted B1 odds ratio with its interval and p-value, and states for C1 whether the hesitation and previous-contrast terms have opposite signs. | The first real-mode text said a win "raised" the odds by a factor of 0.95, which misreports a ratio below 1 whose interval covers 1; the C1 sign comparison is part of the planned test (analysis plan, C1) but was not in the text. Reporting only; no estimate changes. |
 
 ## Known limits
 
