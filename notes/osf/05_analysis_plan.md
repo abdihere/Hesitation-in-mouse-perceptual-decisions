@@ -48,7 +48,7 @@ Every Part B and C model includes the current-trial controls
 CTRL = C(evidence_rep) + C(prior_rep) + C(mouse_side)
 ```
 
-`mouse_side` has one level per mouse × previous-side combination present in the data being fitted, so each mouse's side bias gets its own intercept.
+`mouse_side` has one level per mouse × previous-side combination present in the data being fitted, so each mouse's side bias gets its own intercept. Mouse × side groups in which the outcome never varies are dropped before fitting (their intercepts are perfectly predicted and carry no information about the other effects; the number of rows dropped is reported). The clustered covariance is computed with a pseudo-inverse of the Hessian, which equals statsmodels' `cov_type="cluster"` for full-rank designs and does not fail when a nuisance column is redundant.
 
 | Test | Data | Model | Reported term |
 |---|---|---|---|
