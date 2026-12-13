@@ -1,0 +1,8 @@
+check,value,rule,passed,critical
+"one row per (session, trial)",0,== 0 duplicates,True,True
+sessions extracted,463/463,all sessions,True,False
+stimulus side defined,1.0,>= 0.999 of trials,True,True
+block priors are 0.2 / 0.5 / 0.8,"[0.2, 0.5, 0.8]","subset of {0.2, 0.5, 0.8}",True,True
+feedback agrees with choice and stimulus side,1.0,>= 0.99 of go trials,True,True
+wheel turns the way the choice says,1.0000 of sessions; 0 with the opposite sign,>= 0.90 agreement in >= 99 % of sessions (either sign),True,True
+RT is longer at the lowest than at the highest contrast,0.192 s vs 0.131 s,median RT(0 %) > median RT(100 %),True,False

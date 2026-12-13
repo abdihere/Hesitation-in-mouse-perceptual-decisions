@@ -1,0 +1,9 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "pandas": "3.1.2",
+  "one_api": "3.6.2",
+  "one_base_url": "https://openalyx.internationalbrainlab.org",
+  "release_tag": "Brainwidemap",
+  "extracted_on": "2026-12-13"
+}

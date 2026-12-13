@@ -1,0 +1,10 @@
+{
+  "go_trials": 297285,
+  "primary_window_trials": 213361,
+  "spearman_with_contrast": {
+    "RT": -0.1999,
+    "wheel_reversals": -0.1743,
+    "wheel_excess_path": -0.1739
+  },
+  "python": "3.14.4"
+}

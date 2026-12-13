@@ -1,0 +1,13 @@
+,value
+sessions,463
+mice,139
+mice_male,94
+mice_female,45
+mice_sex_unknown,0
+trials,298450
+no_go_trials,1165
+error_rate_go_trials,0.17769
+sessions_failed,0
+wheel_convention,rises for -1
+sessions_opposite_wheel_sign,0
+session_source,results/data/sessions.csv
