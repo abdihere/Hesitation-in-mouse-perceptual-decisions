@@ -1,6 +1,6 @@
 # Hesitation in mouse perceptual decisions
 
-**Status:** Phase 1 (behaviour) — analysis pipeline ready, real run pending
+**Status:** Phase 1 (behaviour) — real run done (December 2026); see *Results of phase 1*
 
 ## The project
 
@@ -8,7 +8,7 @@ In the International Brain Laboratory (IBL) task, a head-fixed mouse reports whi
 
 | Phase | Question | Status |
 |---|---|---|
-| **1 · Behaviour** | How does uncertainty show up within a trial and across trials? | pipeline ready |
+| **1 · Behaviour** | How does uncertainty show up within a trial and across trials? | real run done |
 | **2 · Neural** | How do these signals relate to neural activity in the same sessions? | planned |
 
 ## Phase 1 in three parts
@@ -21,7 +21,7 @@ In the International Brain Laboratory (IBL) task, a head-fixed mouse reports whi
 
 ## Data
 
-- **Sessions:** every session in the index of the IBL Brain-Wide Map data release (ONE tag `Brainwidemap`): 480 sessions from 143 mice in December 2026.
+- **Sessions:** every session in the index of the IBL Brain-Wide Map data release (ONE tag `Brainwidemap`): 480 sessions from 143 mice in December 2026, of which 463 sessions from 139 mice could be extracted.
 - **Phase 1:** `alf` trials and wheel objects from the IBL public database (ONE API); sex from the IBL subject records.
 - **Sharing:** no IBL data are redistributed; the repository keeps checksums of the derived files.
 
@@ -36,3 +36,4 @@ In the International Brain Laboratory (IBL) task, a head-fixed mouse reports whi
 7. Contingencies, existing data and deviations
 8. Reproducibility
 9. Glossary
+10. Results of phase 1

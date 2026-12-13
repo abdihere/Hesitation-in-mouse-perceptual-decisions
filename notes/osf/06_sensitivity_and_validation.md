@@ -14,6 +14,8 @@ A failed critical check stops the notebook. Results are written to `results/data
 | All sessions extracted | all sessions in `sessions.csv` | no; failures listed |
 | Latency longer at 0 % than at 100 % contrast | median comparison | no; a failure is looked into before going on |
 
+In the real run (13 December 2026) every critical check passed: no duplicate trials; stimulus side defined on every trial; only the three block priors; feedback agreeing with choice and stimulus side on 100 % of go trials; the wheel turning the way the choice says in all 463 sessions, all with the same sign. All 463 sessions were extracted, and median latency was 0.192 s at 0 % contrast against 0.131 s at 100 %.
+
 The feedback and wheel-direction checks confirm that each trial's labels and wheel trace belong together: if they came from different trials, both would fall towards 50 %. Parts B and C also depend on trial order, which the one-row-per-trial check and the use of the `alf` trial index protect.
 
 ## Synthetic recovery
@@ -29,4 +31,4 @@ Both checks passed (`results/analysis/synthetic/`). The null run of notebook 03 
 
 ## Robustness
 
-Sensitivity analyses S1–S4 (Part A) and SB-a, SB-b (Part B) test whether the answers depend on contrast coding, composite weighting, the latency cap, adjustment for the current trial, and the reward-history learning rate. The C-components analysis shows which part of the score carries any Part C effect.
+Sensitivity analyses S1–S4 (Part A) and SB-a, SB-b (Part B) test whether the answers depend on contrast coding, composite weighting, the latency cap, adjustment for the current trial, and the reward-history learning rate. The C-components analysis shows which part of the score carries any Part C effect. The Part A results of S1–S4 are in *Results of phase 1*: every variant kept the interval of the odds ratio above 1.

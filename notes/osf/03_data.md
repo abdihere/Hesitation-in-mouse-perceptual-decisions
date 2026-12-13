@@ -12,7 +12,7 @@ All data come from the IBL public database (`openalyx.internationalbrainlab.org`
 
 ## Sessions
 
-The sample is every session in the index of the IBL Brain-Wide Map data release, identified by its ONE tag `Brainwidemap`. The release page describes 459 Neuropixels sessions from 139 mice in 12 laboratories (699 probe insertions); the index listed 480 sessions from 143 mice when the list was built in December 2026. Notebook 01 takes every session in the index, one row per session; sessions whose trial or wheel data cannot be found are left out and listed with the reason in `extraction_failures.csv`. In the first extraction (12 December 2026), 17 of the 480 sessions were not served by the public database ('No Session matches the given query'), leaving 463 sessions from 139 mice (94 male, 46 female by the subject records, counted over the 143 listed mice; recounted over the extracted mice in `key_numbers.csv`) and 298,450 trials, of which 297,285 were go trials. The list is written once to `results/data/sessions.csv` and read from there in every later run, so later changes to the release cannot change the sample unnoticed.
+The sample is every session in the index of the IBL Brain-Wide Map data release, identified by its ONE tag `Brainwidemap`. The release page describes 459 Neuropixels sessions from 139 mice in 12 laboratories (699 probe insertions); the index listed 480 sessions from 143 mice when the list was built in December 2026. Notebook 01 takes every session in the index, one row per session; sessions whose trial or wheel data cannot be found are left out and listed with the reason in `extraction_failures.csv`. In the first extraction (12 December 2026), 17 of the 480 sessions were not served by the public database ('No Session matches the given query'), leaving 463 sessions from 139 mice (94 male, 45 female by the subject records) and 298,450 trials, of which 297,285 were go trials. The real run of 13 December 2026 extracted all 463. The list is written once to `results/data/sessions.csv` and read from there in every later run, so later changes to the release cannot change the sample unnoticed.
 
 These are recording sessions of trained mice, mostly in the biased-block phase of the task. Results apply to this population, not to mice in training.
 
@@ -34,7 +34,7 @@ Notebook 01 builds one row per trial from the `alf` objects of each session. The
 
 **Parts B and C** (notebook 04): a trial enters as a pair with its predecessor when both are go trials with valid feedback, a block prior and a defined stimulus side, and are consecutive in the session; sessions with fewer than 50 pairs are dropped. Part C further requires that the previous trial has a hesitation score (latency 0.05–2 s, wheel features available). No latency limit applies to the current trial in Parts B and C.
 
-The numbers excluded are in `results/data/key_numbers.csv` and the `facts_03.json` / `facts_04.json` files after the real run.
+The numbers excluded are in `results/data/key_numbers.csv`, `results/features/latency_window.csv` and the `facts_03.json` / `facts_04.json` files. In the real run, the Part A analysis set kept 213,361 of the 297,285 go trials: the latency window removed 83,908, missing wheel features 16, and no session fell below 50 trials. Parts B and C had 296,055 pairs (243,728 after wins, 52,327 after losses), of which 212,836 had a previous-trial hesitation score.
 
 ## Download
 
