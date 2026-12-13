@@ -45,8 +45,10 @@ A likelihood-ratio test against the model without the score is reported alongsid
 Every Part B and C model includes the current-trial controls
 
 ```
-CTRL = C(evidence_rep) + C(prior_rep) + C(subject):C(prev_side)
+CTRL = C(evidence_rep) + C(prior_rep) + C(mouse_side)
 ```
+
+`mouse_side` has one level per mouse × previous-side combination present in the data being fitted, so each mouse's side bias gets its own intercept.
 
 | Test | Data | Model | Reported term |
 |---|---|---|---|
