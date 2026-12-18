@@ -9,6 +9,20 @@ Behavioural and neural analysis of hesitation and uncertainty in the Internation
 
 Phase 2 uses the same sessions as phase 1: all of them are IBL Brain-Wide Map Neuropixels recordings.
 
+## Authors
+
+- [**Muhammad Abdi**](https://www.linkedin.com/in/abdihere/)<sup>1</sup>
+- [**Rosita Jamalzadeh**](https://www.linkedin.com/in/rosita-jamalzade-b00a4b437/)<sup>2</sup>
+- [**Pedram Hamidi Rad**](https://www.linkedin.com/in/pedirad/)<sup>3</sup>
+- [**Zahra Ghazi**](https://www.linkedin.com/in/zahra-ghazi-62658721b/)<sup>4</sup>
+
+<sup>1</sup> Department of Psychology, Faculty of Humanities, Tarbiat Modares University, Tehran, Iran  
+<sup>2</sup> Department of Computer Sciences, Faculty of Mathematics and Computer Sciences, Amirkabir University of Technology, Tehran, Iran  
+<sup>3</sup> Department of Chemistry, Faculty of Chemistry, Sharif University of Technology, Tehran, Iran  
+<sup>4</sup> Department of Sciences, Faculty of Chemistry, University of Tehran, Tehran, Iran  
+
+Correspondence: abdisayshi@gmail.com
+
 ## Phase 1: uncertainty within and across trials
 
 In the IBL task (International Brain Laboratory et al., 2021), a head-fixed mouse reports which side a grating appeared on by turning a wheel. Contrast varies from trial to trial and the probability of each side varies between blocks, so sensory difficulty and the block prior can be separated. Phase 1 asks three connected questions.
@@ -105,13 +119,21 @@ Phase 1 uses notebooks 01–05; phase 2 will use notebooks 06–09 ([Work plan](
     ```
 6. To redraw the schematic figures of the pages: `python notes/study/figures/make_figures.py`.
 
+## Dissemination
+
+Poster presentation: M. Abdi, R. Jamalzadeh, P. Hamidi Rad, Z. Ghazi, A. Aslefathi. *Can wheel-movement hesitation predict errors in mouse perceptual decisions? A cross-validated IBL reanalysis.* 15th Basic and Clinical Neuroscience Congress (BCNC2026), Tehran, Iran, December 2026 (article booklet, #690). The abstract and poster are in [`dissemination/BCNC2026/`](dissemination/BCNC2026/): [abstract (Markdown)](dissemination/BCNC2026/Abstract.md), [abstract (Word)](dissemination/BCNC2026/Abstract.docx), [poster (PNG)](dissemination/BCNC2026/Poster.png), [poster (PowerPoint)](dissemination/BCNC2026/Poster.pptx). The poster reports an earlier behavioural analysis that phase 1 replaced, so the numbers in the notes above are the current ones.
+
+![Poster](dissemination/BCNC2026/Poster.png)
+
 ## Registration and archiving
 
-The project is hosted on GitHub; no OSF project is used (OSF closed the creation of new projects on 16 November 2026). Releases are archived on Zenodo, which gives each one a DOI: the phase 1 release `v1.0-phase1` and the tag `phase2-registration`, which freezes the phase 2 plan before any neural data are loaded. The phase 2 preregistration itself is submitted through OSF Registries, which does not require an OSF project ([form answers](notes/study/registration/phase2_osf_form.md)).
+The project is hosted on GitHub; no OSF project is used (OSF closed the creation of new projects on 16 November 2026). Two GitHub releases mark the stages: `v1.0-phase1` (phase 1, complete) and `phase2-registration`, which freezes the phase 2 plan before any neural data are loaded. The phase 2 preregistration is submitted through OSF Registries, which does not require an OSF project ([form answers](notes/study/registration/phase2_osf_form.md)), and cites the tag together with its full commit hash.
+
+Phase 2 registration: *to be added after submission.*
 
 ## Citation and licence
 
-See [`CITATION.cff`](CITATION.cff). Code is under the MIT licence ([`LICENSE`](LICENSE)). The text and figures in `notes/study/` and the derived results in `results/` are under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). IBL data are not redistributed and keep their own terms.
+See [`CITATION.cff`](CITATION.cff). Code is under the MIT licence ([`LICENSE`](LICENSE)). The text and figures in `notes/study/` the derived results in `results/` and the conference material in `dissemination/` are under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). IBL data are not redistributed and keep their own terms.
 
 ## References
 
