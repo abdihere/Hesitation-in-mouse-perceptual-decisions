@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Hesitation in mouse perceptual decisions"
+type: software
+authors:
+  - family-names: "FILL-IN"
+    given-names: "FILL-IN"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/abdihere/Hesitation-in-mouse-perceptual-decisions"
+license: MIT
+version: "1.0-phase1"
+date-released: "2026-12-18"
+abstract: "Behavioural and neural analysis of hesitation and uncertainty in the International Brain Laboratory visual decision task. Code, derived data and study notes."
+keywords:
+  - mouse
+  - perceptual decision-making
+  - hesitation
+  - International Brain Laboratory
+# After the first Zenodo release, add:
+# doi: "10.5281/zenodo.XXXXXXX"

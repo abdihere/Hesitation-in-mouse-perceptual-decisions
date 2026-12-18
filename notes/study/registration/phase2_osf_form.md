@@ -1,8 +1,8 @@
 # Phase 2 registration: answers for the OSF Secondary Data Preregistration form
 
-Paste each answer into the field of the same name on OSF (template: *Secondary Data Preregistration*, based on van den Akker et al., 2021). Fields marked * are required. Where an answer says "see", the linked page is part of the registration; the links point to the tag `phase2-registration`, which is created when the registration is submitted ([Work plan](../phase2/07_work_plan.md), step 3). Fill the two items marked **[to fill]**.
+Create the registration directly in OSF Registries (osf.io/registries/osf/new; no OSF project is needed) and paste each answer into the field of the same name (template: *Secondary Data Preregistration*, based on van den Akker et al., 2021). Fields marked * are required. Where an answer says "see", the linked page is part of the registration; the links point to the tag `phase2-registration`, which is created when the registration is submitted ([Work plan](../phase2/07_work_plan.md), step 3). Fill the items marked **[to fill]**; the Zenodo DOI of the tag `phase2-registration` goes in the registration's supplementary or link field once it exists.
 
-Base URL of the pages: `https://github.com/abdihere/Hesitation-in-mouse-perceptual-decisions/blob/phase2-registration/notes/osf/phase2/`
+Base URL of the pages: `https://github.com/abdihere/Hesitation-in-mouse-perceptual-decisions/blob/phase2-registration/notes/study/phase2/`
 
 ---
 
@@ -95,7 +95,7 @@ Decoding is per region and session; sessions are combined per region. Units: IBL
 ## Knowledge of data
 
 **Prior publication/dissemination**
-Phase 1 of this project (behaviour of the same sessions): pages and code in the project repository and OSF component *Phase 1 · Behaviour*. **[to fill]** Conference abstract on the behavioural question (venue, year); note that its results came from an earlier behavioural analysis that phase 1 replaced. Published analyses of the neural data by others: International Brain Laboratory et al. (2025); Findling et al. (2025).
+Phase 1 of this project (behaviour of the same sessions): pages and code in the project repository (GitHub), release `v1.0-phase1`, archived on Zenodo (DOI **[to fill after the release]**). **[to fill]** Conference abstract on the behavioural question (venue, year); note that its results came from an earlier behavioural analysis that phase 1 replaced. Published analyses of the neural data by others: International Brain Laboratory et al. (2025); Findling et al. (2025).
 
 **Prior knowledge\***
 The behavioural results of phase 1 are known (hesitation predicts errors; previous contrast, outcome, reward rate and hesitation shape the next choice). The published Brain-Wide Map results are known: where stimulus, choice, feedback, wheel movement and the block prior are decodable. No spike, cluster, channel, histology or video data of these sessions have been downloaded or viewed. Regions, windows and controls were chosen from the published results and phase 1 only. See `03_data.md`.

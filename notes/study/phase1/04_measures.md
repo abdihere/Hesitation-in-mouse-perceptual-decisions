@@ -12,7 +12,7 @@ Three features are computed for every go trial.
 
 ![Trial events and hesitation features](../figures/M1_trial_and_features.png)
 
-*Figure M1. (a) Trial events from the IBL trial table and the windows of the three features. (b, c) A direct and a hesitant trial. The traces are simulated for illustration; the feature values are computed with the notebook's function (`notes/osf/figures/make_figures.py`).*
+*Figure M1. (a) Trial events from the IBL trial table and the windows of the three features. (b, c) A direct and a hesitant trial. The traces are simulated for illustration; the feature values are computed with the notebook's function (`notes/study/figures/make_figures.py`).*
 
 The wheel trace is smoothed with a Gaussian kernel (σ = 2 samples; Virtanen et al., 2020) before reversals and path are measured, so that encoder noise is not counted as a change of direction. A trial with fewer than 5 samples in the window has no wheel features.
 

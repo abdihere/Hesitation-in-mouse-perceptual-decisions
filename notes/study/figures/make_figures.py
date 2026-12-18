@@ -1,6 +1,6 @@
 """Schematic figures for the study pages (no IBL data needed).
 
-    python notes/osf/figures/make_figures.py
+    python notes/study/figures/make_figures.py
 
 Writes, next to this script:
     D1_design.png               the three parts of phase 1 and how they connect

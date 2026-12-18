@@ -37,23 +37,16 @@ The IBL database can release new revisions of a session's files; a checksum mism
 | `notebooks/04_outcome_history.ipynb` | Parts B and C |
 | `notebooks/05_results.ipynb` | figures and reported numbers |
 | `results/` | outputs of the notebooks |
-| `notes/osf/00_home.md` | project home page |
-| `notes/osf/phase1/` | these pages |
-| `notes/osf/phase2/` | phase 2 registration pages |
-| `notes/osf/registration/` | answers for the OSF registration forms |
-| `notes/osf/figures/` | schematic figures and the script that draws them |
-| `notes/osf/export_osf.py` | writes the pages as OSF wiki pages |
+| `notes/study/00_home.md` | project home page |
+| `notes/study/phase1/` | these pages |
+| `notes/study/phase2/` | phase 2 registration pages |
+| `notes/study/registration/` | answers for the OSF registration form |
+| `notes/study/figures/` | schematic figures and the script that draws them |
 | `datasets/` | checksum list only |
 
-## The pages on GitHub and OSF
+## The pages
 
-The pages are Markdown files with figures linked by relative paths, so they render on GitHub as they are. OSF wiki pages cannot follow relative links, so `notes/osf/export_osf.py` writes a copy of every page in `osf_export/` with figures and links pointing to the files on GitHub, to paste into the OSF wiki:
-
-```
-python notes/osf/export_osf.py --repo <github-user>/<repository> --branch main
-```
-
-The figures then load from GitHub, so the repository must be public.
+The pages are Markdown files with figures linked by relative paths, so they render on GitHub as they are. The schematic figures are redrawn with `python notes/study/figures/make_figures.py`.
 
 ## References
 
