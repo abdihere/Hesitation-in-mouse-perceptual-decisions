@@ -36,7 +36,7 @@ Three confounds shape every test:
 6. [Contingencies and deviations](06_contingencies.md)
 7. [Work plan](07_work_plan.md)
 
-The text for the OSF Secondary Data Preregistration form (submitted through OSF Registries; no OSF project is needed) is in `notes/study/registration/phase2_osf_form.md`.
+The text for the OSF Secondary Data Preregistration form (submitted through OSF Registries) is in `notes/study/registration/phase2_osf_form.md`.
 
 ## References
 

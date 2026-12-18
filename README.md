@@ -1,27 +1,16 @@
 # Hesitation in mouse perceptual decisions
 
+[**Muhammad Abdi**](https://www.linkedin.com/in/abdihere/)<sup>1</sup>, [**Rosita Jamalzadeh**](https://www.linkedin.com/in/rosita-jamalzade-b00a4b437/)<sup>2</sup>, [**Pedram Hamidi Rad**](https://www.linkedin.com/in/pedirad/)<sup>3</sup>, [**Zahra Ghazi**](https://www.linkedin.com/in/zahra-ghazi-62658721b/)<sup>4</sup>  
+<sup>1</sup>Tarbiat Modares University · <sup>2</sup>Amirkabir University of Technology · <sup>3</sup>Sharif University of Technology · <sup>4</sup>University of Tehran (Tehran, Iran)
+
 Behavioural and neural analysis of hesitation and uncertainty in the International Brain Laboratory (IBL) visual decision task. Code, derived data and study notes.
 
 | Phase | Question | Data | Status |
 | ----- | -------- | ---- | ------ |
-| **1 · Behaviour** | How does uncertainty show up within a trial (hesitation, errors) and across trials (how outcomes shape the next choice)? | trials and wheel traces | complete (December 2026); [overview and results](notes/study/phase1/00_overview.md) |
-| **2 · Neural** | How do these signals relate to neural activity? | Neuropixels recordings of the same sessions | registration drafted; [overview](notes/study/phase2/00_overview.md) |
+| **1 · Behaviour** | How does uncertainty show up within a trial (hesitation, errors) and across trials (how outcomes shape the next choice)? | trials and wheel traces | complete (December 2026; presented at BCNC2026); [overview and results](notes/study/phase1/00_overview.md) |
+| **2 · Neural** | How do these signals relate to neural activity? | Neuropixels recordings of the same sessions | analysis plan drafted for preregistration; [overview](notes/study/phase2/00_overview.md) |
 
 Phase 2 uses the same sessions as phase 1: all of them are IBL Brain-Wide Map Neuropixels recordings.
-
-## Authors
-
-- [**Muhammad Abdi**](https://www.linkedin.com/in/abdihere/)<sup>1</sup>
-- [**Rosita Jamalzadeh**](https://www.linkedin.com/in/rosita-jamalzade-b00a4b437/)<sup>2</sup>
-- [**Pedram Hamidi Rad**](https://www.linkedin.com/in/pedirad/)<sup>3</sup>
-- [**Zahra Ghazi**](https://www.linkedin.com/in/zahra-ghazi-62658721b/)<sup>4</sup>
-
-<sup>1</sup> Department of Psychology, Faculty of Humanities, Tarbiat Modares University, Tehran, Iran  
-<sup>2</sup> Department of Computer Sciences, Faculty of Mathematics and Computer Sciences, Amirkabir University of Technology, Tehran, Iran  
-<sup>3</sup> Department of Chemistry, Faculty of Chemistry, Sharif University of Technology, Tehran, Iran  
-<sup>4</sup> Department of Sciences, Faculty of Chemistry, University of Tehran, Tehran, Iran  
-
-Correspondence: abdisayshi@gmail.com
 
 ## Phase 1: uncertainty within and across trials
 
@@ -66,7 +55,7 @@ The study pages are Markdown files in this repository ([Home](notes/study/00_hom
 10. [Reproducibility](notes/study/phase1/10_reproducibility.md)
 11. [Glossary](notes/study/phase1/11_glossary.md)
 
-**Phase 2 · Neural** (registration; answers for the OSF form in [`notes/study/registration/phase2_osf_form.md`](notes/study/registration/phase2_osf_form.md))
+**Phase 2 · Neural** (preregistration; answers for the OSF form in [`notes/study/registration/phase2_osf_form.md`](notes/study/registration/phase2_osf_form.md))
 
 0. [Overview of the registration](notes/study/phase2/00_overview.md)
 1. [Background](notes/study/phase2/01_background.md)
@@ -119,21 +108,15 @@ Phase 1 uses notebooks 01–05; phase 2 will use notebooks 06–09 ([Work plan](
     ```
 6. To redraw the schematic figures of the pages: `python notes/study/figures/make_figures.py`.
 
-## Dissemination
+## Dissemination and preregistration
 
-Poster presentation: M. Abdi, R. Jamalzadeh, P. Hamidi Rad, Z. Ghazi, A. Aslefathi. *Can wheel-movement hesitation predict errors in mouse perceptual decisions? A cross-validated IBL reanalysis.* 15th Basic and Clinical Neuroscience Congress (BCNC2026), Tehran, Iran, December 2026 (article booklet, #690). The abstract and poster are in [`dissemination/BCNC2026/`](dissemination/BCNC2026/): [abstract (Markdown)](dissemination/BCNC2026/Abstract.md), [abstract (Word)](dissemination/BCNC2026/Abstract.docx), [poster (PNG)](dissemination/BCNC2026/Poster.png), [poster (PowerPoint)](dissemination/BCNC2026/Poster.pptx). The poster reports an earlier behavioural analysis that phase 1 replaced, so the numbers in the notes above are the current ones.
+Phase 1 is archived as the release `v1.0-phase1` and was presented as a poster at the 15th Basic and Clinical Neuroscience Congress (BCNC2026): [abstract](dissemination/BCNC2026/Abstract.md) and [poster](dissemination/BCNC2026/Poster.png), with editable versions in [Word](dissemination/BCNC2026/Abstract.docx) and [PowerPoint](dissemination/BCNC2026/Poster.pptx). The phase 2 analysis plan will be preregistered on OSF Registries before any neural data are analysed. It is frozen at the release `phase2-registration`, which the registration cites with its full commit hash; the form answers are in [`notes/study/registration/phase2_osf_form.md`](notes/study/registration/phase2_osf_form.md).
 
-![Poster](dissemination/BCNC2026/Poster.png)
-
-## Registration and archiving
-
-The project is hosted on GitHub; no OSF project is used (OSF closed the creation of new projects on 16 November 2026). Two GitHub releases mark the stages: `v1.0-phase1` (phase 1, complete) and `phase2-registration`, which freezes the phase 2 plan before any neural data are loaded. The phase 2 preregistration is submitted through OSF Registries, which does not require an OSF project ([form answers](notes/study/registration/phase2_osf_form.md)), and cites the tag together with its full commit hash.
-
-Phase 2 registration: *to be added after submission.*
+Abdi, M., Jamalzadeh, R., Hamidi Rad, P., Ghazi, Z., & Aslefathi, A. (2026, December). *Can wheel-movement hesitation predict errors in mouse perceptual decisions? A cross-validated IBL reanalysis* [Poster presentation, article booklet #690]. 15th Basic and Clinical Neuroscience Congress, Tehran, Iran.
 
 ## Citation and licence
 
-See [`CITATION.cff`](CITATION.cff). Code is under the MIT licence ([`LICENSE`](LICENSE)). The text and figures in `notes/study/` the derived results in `results/` and the conference material in `dissemination/` are under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). IBL data are not redistributed and keep their own terms.
+See [`CITATION.cff`](CITATION.cff). Code is under the MIT licence ([`LICENSE`](LICENSE)). The text and figures in `notes/study/`, the derived results in `results/`, and the conference material in `dissemination/` are under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). IBL data are not redistributed and keep their own terms.
 
 ## References
 
