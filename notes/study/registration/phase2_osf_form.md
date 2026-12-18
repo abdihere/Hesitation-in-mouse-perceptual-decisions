@@ -4,6 +4,8 @@ Create the registration directly in OSF Registries (osf.io/registries/osf/new; n
 
 Base URL of the pages: `https://github.com/abdihere/Hesitation-in-mouse-perceptual-decisions/blob/phase2-registration/notes/study/phase2/`
 
+In the registration, cite the tag `phase2-registration` and its full commit hash (`git rev-parse phase2-registration^{commit}`).
+
 ---
 
 ## Metadata
@@ -14,7 +16,7 @@ Hesitation in mouse perceptual decisions, phase 2: neural signals of hesitation,
 **Description\***
 Phase 1 of this project found, in 463 sessions of the International Brain Laboratory (IBL) visual decision task, that wheel movements that look like hesitation predict errors beyond the task variables, and that the previous trial's contrast, outcome and hesitation shape the next choice. Phase 2 asks whether the same signals are present in the Neuropixels recordings of the same sessions (IBL Brain-Wide Map): whether activity before the first wheel movement predicts the coming hesitation (N1) and, independently of stimulus side and choice, the coming error (N2); and whether activity before the next stimulus carries a side-independent signal of repeating the choice and the previous trial's contrast (N3). Population decoding against imposter-session nulls is primary, in six a priori regions (Holm-corrected) and brain-wide (exploratory, FDR); single-neuron encoding models are secondary. No neural data of these sessions had been accessed when this plan was registered.
 
-**Contributors\*** **[to fill]** — names and ORCID iDs.
+**Contributors\*** Muhammad Abdi (Tarbiat Modares University), Rosita Jamalzadeh (Amirkabir University of Technology), Pedram Hamidi Rad (Sharif University of Technology), Zahra Ghazi (University of Tehran).
 
 **License\*** CC-By Attribution 4.0 International.
 
@@ -95,7 +97,7 @@ Decoding is per region and session; sessions are combined per region. Units: IBL
 ## Knowledge of data
 
 **Prior publication/dissemination**
-Phase 1 of this project (behaviour of the same sessions): pages and code in the project repository (GitHub), release `v1.0-phase1`, archived on Zenodo (DOI **[to fill after the release]**). **[to fill]** Conference abstract on the behavioural question (venue, year); note that its results came from an earlier behavioural analysis that phase 1 replaced. Published analyses of the neural data by others: International Brain Laboratory et al. (2025); Findling et al. (2025).
+Phase 1 of this project (behaviour of the same sessions): pages and code in the project repository (GitHub), release `v1.0-phase1`. Conference poster on the behavioural question: M. Abdi, R. Jamalzadeh, P. Hamidi Rad, Z. Ghazi, A. Aslefathi, *Can wheel-movement hesitation predict errors in mouse perceptual decisions? A cross-validated IBL reanalysis*, 15th Basic and Clinical Neuroscience Congress (BCNC2026), Tehran, December 2026 (booklet #690); abstract and poster in `dissemination/BCNC2026/` of the repository. Its results came from an earlier behavioural analysis that phase 1 replaced. Published analyses of the neural data by others: International Brain Laboratory et al. (2025); Findling et al. (2025).
 
 **Prior knowledge\***
 The behavioural results of phase 1 are known (hesitation predicts errors; previous contrast, outcome, reward rate and hesitation shape the next choice). The published Brain-Wide Map results are known: where stimulus, choice, feedback, wheel movement and the block prior are decodable. No spike, cluster, channel, histology or video data of these sessions have been downloaded or viewed. Regions, windows and controls were chosen from the published results and phase 1 only. See `03_data.md`.

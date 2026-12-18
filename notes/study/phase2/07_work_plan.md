@@ -6,7 +6,7 @@ The order matters: the plan is registered after the code works on simulated data
 |---|---|---|---|
 | 1 | Write notebooks 06–09 (below), each with a synthetic mode | code | no |
 | 2 | Run notebooks 07 and 08 in synthetic mode: false-positive, cross-condition and recovery checks, power curves ([Analysis](05_analysis.md)) | `results/analysis/synthetic/phase2/` | no |
-| 3 | Freeze: commit, tag `phase2-registration`, archive the tag on Zenodo (DOI), submit the OSF Secondary Data Preregistration through OSF Registries (`notes/study/registration/phase2_osf_form.md`) with links to the tag and the DOI | registration | no |
+| 3 | Freeze: commit, tag `phase2-registration`, publish a GitHub release, note the full commit hash, submit the OSF Secondary Data Preregistration through OSF Registries (`notes/study/registration/phase2_osf_form.md`) with links to the tag and the hash | registration | no |
 | 4 | Notebook 06 in real mode: load cluster tables, unit quality and locations; spike counts in the windows; data checks; numbers of sessions and units per region | `results/neural/` | yes, first access |
 | 5 | Positive controls P1, P2 (notebook 07) | facts file | yes |
 | 6 | Primary, secondary and sensitivity tests, once (notebooks 07, 08) | facts files | yes |
@@ -30,7 +30,7 @@ The imposter nulls dominate the computing time: each region-session needs M + 1 
 ## Registration
 
 - Template: OSF Secondary Data Preregistration (based on van den Akker et al., 2021). The answers are in `notes/study/registration/phase2_osf_form.md`; they point to these pages at the tag `phase2-registration`.
-- Where: the registration is created directly in OSF Registries (no OSF project is needed). The pages stay in this repository; the tag `phase2-registration` is archived on Zenodo, and the DOI is cited in the registration.
+- Where: the registration is created directly in OSF Registries (no OSF project is needed). The pages stay in this repository; the tag `phase2-registration` and its full commit hash are cited in the registration. The tag is never moved and the history is never force-pushed after the registration.
 
 ## References
 

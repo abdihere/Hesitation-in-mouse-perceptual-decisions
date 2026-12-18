@@ -3,9 +3,23 @@ message: "If you use this code or these results, please cite them as below."
 title: "Hesitation in mouse perceptual decisions"
 type: software
 authors:
-  - family-names: "FILL-IN"
-    given-names: "FILL-IN"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Abdi"
+    given-names: "Muhammad"
+    email: "abdisayshi@gmail.com"
+    affiliation: "Department of Psychology, Faculty of Humanities, Tarbiat Modares University, Tehran, Iran"
+    website: "https://www.linkedin.com/in/abdihere/"
+  - family-names: "Jamalzadeh"
+    given-names: "Rosita"
+    affiliation: "Department of Computer Sciences, Faculty of Mathematics and Computer Sciences, Amirkabir University of Technology, Tehran, Iran"
+    website: "https://www.linkedin.com/in/rosita-jamalzade-b00a4b437/"
+  - family-names: "Hamidi Rad"
+    given-names: "Pedram"
+    affiliation: "Department of Chemistry, Faculty of Chemistry, Sharif University of Technology, Tehran, Iran"
+    website: "https://www.linkedin.com/in/pedirad/"
+  - family-names: "Ghazi"
+    given-names: "Zahra"
+    affiliation: "Department of Sciences, Faculty of Chemistry, University of Tehran, Tehran, Iran"
+    website: "https://www.linkedin.com/in/zahra-ghazi-62658721b/"
 repository-code: "https://github.com/abdihere/Hesitation-in-mouse-perceptual-decisions"
 license: MIT
 version: "1.0-phase1"
@@ -16,5 +30,24 @@ keywords:
   - perceptual decision-making
   - hesitation
   - International Brain Laboratory
-# After the first Zenodo release, add:
-# doi: "10.5281/zenodo.XXXXXXX"
+references:
+  - type: conference-paper
+    title: "Can wheel-movement hesitation predict errors in mouse perceptual decisions? A cross-validated IBL reanalysis"
+    authors:
+      - family-names: "Abdi"
+        given-names: "M."
+      - family-names: "Jamalzadeh"
+        given-names: "R."
+      - family-names: "Hamidi Rad"
+        given-names: "P."
+      - family-names: "Ghazi"
+        given-names: "Z."
+      - family-names: "Aslefathi"
+        given-names: "A."
+    conference:
+      name: "15th Basic and Clinical Neuroscience Congress (BCNC2026)"
+      city: "Tehran"
+      country: "IR"
+    year: 2026
+    month: 12
+    notes: "Poster presentation. Article booklet, #690."
