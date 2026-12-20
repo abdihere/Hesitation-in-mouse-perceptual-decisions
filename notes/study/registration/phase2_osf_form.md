@@ -1,6 +1,6 @@
 # Phase 2 registration: answers for the OSF Secondary Data Preregistration form
 
-Create the registration directly in OSF Registries (osf.io/registries/osf/new) and paste each answer into the field of the same name (template: *Secondary Data Preregistration*, based on van den Akker et al., 2021). Fields marked * are required. Where an answer says "see", the linked page is part of the registration; the links point to the tag `phase2-registration`, which is created when the registration is submitted ([Work plan](../phase2/07_work_plan.md), step 3). Fill the items marked **[to fill]**; the Zenodo DOI of the tag `phase2-registration` goes in the registration's supplementary or link field once it exists.
+Create the registration directly in OSF Registries (osf.io/registries/osf/new), answering "No" to "Do you have content for registration in an existing OSF project?", and paste each answer into the field of the same name (template: *Secondary Data Preregistration*, based on van den Akker et al., 2021). Fields marked * are required. Where an answer says "see", the linked page is part of the registration; the links point to the tag `phase2-registration`, which is created just before the registration is submitted ([Work plan](../phase2/07_work_plan.md), step 3).
 
 Base URL of the pages: `https://github.com/abdihere/Hesitation-in-mouse-perceptual-decisions/blob/phase2-registration/notes/study/phase2/`
 
