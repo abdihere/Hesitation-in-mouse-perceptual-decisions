@@ -43,6 +43,10 @@ The IBL database can release new revisions of a session's files; a checksum mism
 | `notes/study/registration/` | answers for the OSF registration form |
 | `notes/study/figures/` | schematic figures and the script that draws them |
 | `datasets/` | checksum list only |
+| `environment/` | package requirements |
+| `dissemination/` | conference abstract and poster |
+| `CITATION.cff`, `LICENSE` | how to cite the repository; code licence (MIT) |
+| `.gitattributes` | language statistics on GitHub: notebooks count as Python, pages as documentation |
 
 ## The pages
 

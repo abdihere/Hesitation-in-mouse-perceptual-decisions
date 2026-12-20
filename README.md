@@ -89,13 +89,14 @@ Phase 1 uses notebooks 01–05; phase 2 will use notebooks 06–09 ([Work plan](
 | `results/features/`                        | outputs of notebook 02                                                                          |
 | `results/analysis/synthetic/`              | synthetic runs of notebooks 03–05                                                               |
 | `results/analysis/real/`                   | real runs of notebooks 03–05                                                                    |
-| `notes/study/`                               | study pages: `00_home.md`, `phase1/`, `phase2/`, `figures/`, `registration/` |
+| `notes/study/`                             | study pages: `00_home.md`, `phase1/`, `phase2/`, `figures/`, `registration/`                    |
+| `dissemination/`                           | conference abstract and poster (BCNC2026)                                                       |
 | `environment/`                             | package requirements                                                                            |
 | `datasets/`                                | checksum list only; the data files are not tracked                                              |
 
 ## Reproducing
 
-1. Create a Python 3.11+ environment:
+1. Create a Python 3.13 or later environment (tested on 3.13 and 3.14; the reported run used 3.14):
     ```
     pip install -r environment/requirements.txt
     ```
@@ -110,13 +111,13 @@ Phase 1 uses notebooks 01–05; phase 2 will use notebooks 06–09 ([Work plan](
 
 ## Dissemination and preregistration
 
-Phase 1 is archived as the release `v1.0-phase1` and was presented as a poster at the 15th Basic and Clinical Neuroscience Congress (BCNC2026): [abstract](dissemination/BCNC2026/Abstract.md) and [poster](dissemination/BCNC2026/Poster.png), with editable versions in [Word](dissemination/BCNC2026/Abstract.docx) and [PowerPoint](dissemination/BCNC2026/Poster.pptx). The phase 2 analysis plan will be preregistered on OSF Registries before any neural data are analysed. It is frozen at the release `phase2-registration`, which the registration cites with its full commit hash; the form answers are in [`notes/study/registration/phase2_osf_form.md`](notes/study/registration/phase2_osf_form.md).
+Phase 1 is archived as the release `v1.0-phase1` and was presented as a poster at the 15th Basic and Clinical Neuroscience Congress (BCNC2026): [abstract](dissemination/BCNC2026/Abstract.md) and [poster](dissemination/BCNC2026/Poster.png), with editable versions in [Word](dissemination/BCNC2026/Abstract.docx) and [PowerPoint](dissemination/BCNC2026/Poster.pptx). The phase 2 analysis plan will be preregistered on OSF Registries before any neural data are analysed. At that point the plan is frozen at the tag and release `phase2-registration`, which the registration cites with its full commit hash; the form answers are in [`notes/study/registration/phase2_osf_form.md`](notes/study/registration/phase2_osf_form.md).
 
 Abdi, M., Jamalzadeh, R., Hamidi Rad, P., Ghazi, Z., & Aslefathi, A. (2026, December). *Can wheel-movement hesitation predict errors in mouse perceptual decisions? A cross-validated IBL reanalysis* [Poster presentation, article booklet #690]. 15th Basic and Clinical Neuroscience Congress, Tehran, Iran.
 
 ## Citation and licence
 
-See [`CITATION.cff`](CITATION.cff). Code is under the MIT licence ([`LICENSE`](LICENSE)). The text and figures in `notes/study/`, the derived results in `results/`, and the conference material in `dissemination/` are under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). IBL data are not redistributed and keep their own terms.
+See [`CITATION.cff`](CITATION.cff). Code is under the MIT licence ([`LICENSE`](LICENSE)). The text and figures in `notes/study/`, the derived results in `results/`, and the conference material in `dissemination/` are under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), except the congress header and logos of the poster template, which belong to BCNC2026. IBL data are not redistributed and keep their own terms.
 
 ## References
 

@@ -1,0 +1,8 @@
+# Language statistics on GitHub (Linguist).
+# The analysis code is in the notebooks: count them as Python.
+*.ipynb linguist-language=Python
+# Study pages and conference material are documentation, not code...
+notes/** linguist-documentation
+dissemination/** linguist-documentation
+# ...except the script that draws the schematic figures.
+notes/study/figures/make_figures.py -linguist-documentation

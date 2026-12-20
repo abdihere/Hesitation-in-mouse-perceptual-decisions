@@ -30,7 +30,7 @@ The imposter nulls dominate the computing time: each region-session needs M + 1 
 ## Registration
 
 - Template: OSF Secondary Data Preregistration (based on van den Akker et al., 2021). The answers are in `notes/study/registration/phase2_osf_form.md`; they point to these pages at the tag `phase2-registration`.
-- Where: the registration is created in OSF Registries. The pages stay in this repository; the tag `phase2-registration` and its full commit hash are cited in the registration. The tag is never moved and the history is never force-pushed after the registration.
+- Where: the registration is created in OSF Registries, without an OSF project. The pages stay in this repository; the tag `phase2-registration` and its full commit hash are cited in the registration. The tag is never moved and the history is never force-pushed after the registration.
 
 ## References
 
