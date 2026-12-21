@@ -122,6 +122,7 @@ def part_a(trials, features, rt_min=0.05, rt_max=2.0, min_trials=50):
     f["stim_right"] = (f["stim_side"] == 1).astype(int)
     f["choice_right"] = (f["choice"] == -1).astype(int)       # choice -1 brings a right stimulus to the centre
     f["contrast_level"] = contrast_level(f["contrast"])
+    f["stimulus"] = f["stim_side"].astype(int) * (f["contrast_level"] + 1)     # side x contrast, 10 categories
     f["contrast_strength"] = f["contrast"].astype(float)
     f["prior"] = f["probabilityLeft"].round(1)
     times = [c for c in ("stimOn_times", "firstMovement_times", "feedback_times") if c in trials.columns]
@@ -153,6 +154,15 @@ def part_b(trials, features, rt_min=0.05, rt_max=2.0, min_pairs=50):
     prev_cols = ["trial", "choice", "feedbackType", "stim_side", "contrast", "probabilityLeft", "wheel_hes"]
     prev_cols += [c for c in ("feedback_times",) if c in t.columns]
     prev = t.groupby("eid")[prev_cols].shift(1).add_prefix("prev_")
+    # strength of the choice history: how many of trials t-2..t-6 had the same choice as trial t-1
+    g = t.groupby("eid")["choice"]
+    c1 = g.shift(1)
+    same = sum(((g.shift(k) == c1) & c1.isin([-1, 1])).astype(int) for k in range(2, 7))
+    t["history_consistency"] = same
+    t["history_consistency_long"] = sum(((g.shift(k) == c1) & c1.isin([-1, 1])).astype(int) for k in range(7, 17))
+    # side of the choice history (left/right), over trials t-1..t-10 and t-11..t-20
+    t["choice_history"] = sum(g.shift(k).fillna(0) for k in range(1, 11)) / 10
+    t["choice_history_long"] = sum(g.shift(k).fillna(0) for k in range(11, 21)) / 10
     h = pd.concat([t, prev], axis=1)
     h = h[h["choice"].isin([-1, 1]) & h["feedbackType"].isin([-1, 1]) & (h["stim_side"] != 0)
           & h["prev_choice"].isin([-1, 1]) & h["prev_feedbackType"].isin([-1, 1]) & (h["prev_stim_side"] != 0)
@@ -183,14 +193,16 @@ TESTS = {
                covs=("contrast_level", "stim_side", "choice", "prior", "rt_decile", "prev_outcome"), cond=None,
                minimum=("n", 100)),
     "N2": dict(source="A", window="premove", kind="clf", target="error",
-               covs=("contrast_level", "prior", "rt_decile", "prev_outcome", "stim_side", "choice"),
+               covs=("stimulus", "prior", "rt_decile", "prev_outcome", "choice"),
                cond="stim_side",
                minimum=("cross", 10)),
     "N3a_win": dict(source="B", subset=("prev_win", 1), window="iti", kind="clf", target="stay",
-                    covs=("prior", "prev_contrast_level", "choice", "prev_choice"), cond="prev_choice",
+                    covs=("prior", "prev_contrast_level", "history_consistency", "history_consistency_long",
+                          "choice_history", "choice_history_long", "choice", "prev_choice"), cond="prev_choice",
                     minimum=("cross", 10)),
     "N3a_loss": dict(source="B", subset=("prev_win", 0), window="iti", kind="clf", target="stay",
-                     covs=("prior", "prev_contrast_level", "choice", "prev_choice"), cond="prev_choice",
+                     covs=("prior", "prev_contrast_level", "history_consistency", "history_consistency_long",
+                          "choice_history", "choice_history_long", "choice", "prev_choice"), cond="prev_choice",
                     minimum=("cross", 10)),
     "N3b_win": dict(source="B", subset=("prev_win", 1), window="iti", kind="reg", target="prev_contrast_level",
                     covs=("prior", "prev_choice", "prev_stim_side", "stay"), cond=None, minimum=("n", 100)),
@@ -203,7 +215,8 @@ TESTS = {
 PRIMARY = ["N1", "N2", "N3a_win", "N3a_loss", "N3b_win", "N3b_loss"]
 SECONDARY_DECODING = ["N2b", "N3c"]
 CONTROLS = ["P1", "P2"]
-CATEGORICAL = {"contrast_level", "prior", "prev_contrast_level", "rt_decile", "prev_outcome"}
+CATEGORICAL = {"contrast_level", "stimulus", "prior", "prev_contrast_level", "rt_decile", "prev_outcome",
+               "history_consistency"}
 
 # Encoding models (secondary). 'design' terms: names of columns, 'a:b' for a product.
 ENCODING = {
@@ -553,14 +566,64 @@ def balanced_accuracy(Y, Yhat, M):
         return 0.5 * (tp / p1 + tn / p0)
 
 
+def poisson_residuals(counts, Za, train, lam=1e-2, max_iter=50, tol=1e-6):
+    """Per-unit Poisson regression (log link) of the counts on the design Za (with intercept), fitted on the
+    rows in `train` with a small ridge penalty on the non-intercept coefficients; Pearson residuals
+    (y - mu) / sqrt(mu) of every row. Side and choice that act as multiplicative gains on the firing rate
+    are then removed completely, including the side x choice term that their product creates."""
+    Y = np.asarray(counts, float)
+    n, U = Y.shape
+    q = Za.shape[1]
+    Zt, Yt = Za[train], Y[train]
+    ZZ = (Zt[:, :, None] * Zt[:, None, :]).reshape(len(Zt), q * q)
+    pen = np.full(q, lam * len(Zt))
+    pen[0] = 0.0
+    B = np.zeros((U, q))
+    B[:, 0] = np.log(Yt.mean(axis=0) + 0.1)
+
+    def obj(Bc, cols):
+        eta = np.clip(Zt @ Bc.T, -20, 10)
+        return (np.exp(eta) - Yt[:, cols] * eta).sum(axis=0) + 0.5 * (pen * Bc ** 2).sum(axis=1)
+
+    allc = np.arange(U)
+    f = obj(B, allc)
+    active = np.ones(U, bool)
+    diag = np.arange(q)
+    for _ in range(max_iter):
+        a = np.flatnonzero(active)
+        if a.size == 0:
+            break
+        mu = np.exp(np.clip(Zt @ B[a].T, -20, 10))
+        G = (Zt.T @ (mu - Yt[:, a])).T + pen * B[a]
+        H = (mu.T @ ZZ).reshape(a.size, q, q)
+        H[:, diag, diag] += pen + 1e-8
+        step = np.linalg.solve(H, G[:, :, None])[:, :, 0]
+        t = np.ones(a.size)
+        newB = B[a] - step
+        fn = obj(newB, a)
+        for _ in range(30):
+            bad = fn > f[a] + 1e-10 * np.abs(f[a])
+            if not bad.any():
+                break
+            t[bad] /= 2
+            newB[bad] = B[a][bad] - t[bad, None] * step[bad]
+            fn[bad] = obj(newB[bad], a[bad])
+        B[a] = newB
+        f[a] = fn
+        active[a[np.abs(t[:, None] * step).max(axis=1) < tol]] = False
+    mu = np.exp(np.clip(Za @ B.T, -20, 10))
+    return (Y - mu) / np.sqrt(np.maximum(mu, 0.05))
+
+
 def logit_cross(X0, Z, Y, Cond, outer, inner, Cs=CS):
     """Cross-condition decoding with cross-fitted covariate removal.
 
     The target of N2 (error) is the interaction of the stimulus side (the condition) and the choice, and
-    the target of N3a (stay) the interaction of the previous choice (the condition) and the choice. The
-    covariates Z, which include those main effects, are regressed out of the activity X0 with
-    coefficients fitted on the training folds only (fitting them on all trials would itself create a
-    pattern that generalises across conditions). For each outer fold, a decoder trained on the training
+    the target of N3a (stay) the interaction of the previous choice (the condition) and the choice. X0 are
+    the raw counts of the kept units; the covariates Z, which include those main effects, are removed with
+    a Poisson regression per unit fitted on the training folds only (`poisson_residuals`): fitted on all
+    trials, the removal would itself create a pattern that generalises across conditions, and a linear
+    removal would leave the side x choice term that multiplicative coding of side and choice creates. For each outer fold, a decoder trained on the training
     trials of one condition predicts the held-out trials of the other condition, and the reverse.
     Balanced accuracy is computed separately for the two directions and averaged. Returns scores,
     out-of-condition log-odds (every trial predicted once) and convergence."""
@@ -570,8 +633,7 @@ def logit_cross(X0, Z, Y, Cond, outer, inner, Cs=CS):
     conv_all = np.ones(K, bool)
     for f in np.unique(outer):
         tr, te = outer != f, outer == f
-        beta, *_ = np.linalg.lstsq(Za[tr], X0[tr], rcond=None)
-        X = X0 - Za @ beta
+        X = poisson_residuals(X0, Za, tr)
         Xa = np.column_stack([np.ones(n), X])
         for a in (-1.0, 1.0):
             T = (Cond == a) & tr[:, None]
@@ -667,8 +729,7 @@ def l1_scores(kind, X, Y, Cond, outer, inner, cross, Z=None):
                     X0 = X
                     for f in np.unique(outer):
                         trf, tef = outer != f, outer == f
-                        beta, *_ = np.linalg.lstsq(Za[trf], X0[trf], rcond=None)
-                        X = X0 - Za @ beta
+                        X = poisson_residuals(X0, Za, trf)
                         for a in (-1.0, 1.0):
                             tr, te = (c == a) & trf, (c == -a) & tef
                             if te.sum():
@@ -699,7 +760,9 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
     if extra_Z is not None:                       # SN-b: video movement covariates of the real session
         Zreal = np.column_stack([Zreal, extra_Z])
     cross = spec["kind"] == "clf" and spec["cond"] is not None
-    X, keep = preprocess(counts, Zreal, resid=not cross)     # cross-condition tests: removed per fold
+    X, keep = preprocess(counts, Zreal, resid=not cross)
+    if cross and X is not None:          # cross-condition tests: raw counts, covariates removed per fold
+        X = np.asarray(counts, float)[:, keep]
     out = {"n": len(real_df), "units_in": int(counts.shape[1]), "units_used": int(keep.sum())}
     if X is None:
         out["status"] = "no active units"
@@ -739,9 +802,9 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
 
 def n2b(eta_real, real_df, imp_dfs):
     """N2b: Spearman correlation of the decoded log-odds of an error with the wheel-hesitation rank, both
-    with contrast level regressed out; null with the imposters' hesitation ranks."""
+    with the N2 covariates regressed out (each session's own); null with the imposters' hesitation ranks."""
     def resid_rank(v, d):
-        return stats.rankdata(residualize(v[:, None], design_matrix(d, ["contrast_level"]))[:, 0])
+        return stats.rankdata(residualize(v[:, None], design_matrix(d, TESTS["N2"]["covs"]))[:, 0])
     e = resid_rank(eta_real, real_df)
     rho = [np.corrcoef(e, resid_rank(real_df["wheel_hes"].to_numpy(float), real_df))[0, 1]]
     for d in imp_dfs:
@@ -996,18 +1059,21 @@ def session_variables(t):
     prev_choice = np.r_[0, choice[:-1]]
     prev_fb = np.r_[0, fb[:-1]]
     subj = np.zeros(n)                     # subjective prior: decaying average of past choices
-    v = 0.0
+    subj_slow = np.zeros(n)                # the same with a ten-trial time constant
+    v = vs = 0.0
     for i in range(n):
-        subj[i] = v
+        subj[i], subj_slow[i] = v, vs
         if choice[i] != 0:
-            v = v + 0.3 * (-choice[i] - v)
+            v = v + SUBJ_ALPHA * (-choice[i] - v)
+            vs = vs + 0.1 * (-choice[i] - vs)
     logrt = np.log(np.clip(np.nan_to_num(rt, nan=np.nanmedian(rt)), 0.05, 10))
     return {"n": n, "trial": t["trial"].to_numpy(int), "choice": choice, "side": side, "contrast": c,
-            "prior": (0.5 - pl) * 2, "subj": subj, "logrt": logrt - logrt.mean(), "prev_choice": prev_choice,
+            "prior": (0.5 - pl) * 2, "subj": subj, "subj_slow": subj_slow, "logrt": logrt - logrt.mean(), "prev_choice": prev_choice,
             "prev_fb": prev_fb, "go": choice != 0}
 
 
-CODES = ("realistic", "choice_only", "prior_only", "prevchoice_only")
+CODES = ("realistic", "choice_only", "prior_only", "prior_only_slow", "prevchoice_only")
+SUBJ_ALPHA = 0.3     # learning rate of the simulated subjective prior
 # SD of the encoding weights (log firing rate per unit of each variable) in the realistic code
 SIM_SD = {"side": 0.25, "choice": 0.25, "prior": 0.3, "subj": 0.2, "rt": 0.2, "prev_choice": 0.2, "prev_fb": 0.2}
 
@@ -1024,9 +1090,11 @@ def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=Non
     base = rng.normal(np.log(6.0), 0.8, U)                      # log firing rate (Hz)
     L_iti = np.repeat(base[:, None], n, axis=1)
     if code == "realistic":
-        s_side = 0.8 if region == "VISp" else 0.25
-        s_choice = {"GRN": 0.6, "MRN": 0.45}.get(region, 0.25)
-        sds = dict(SIM_SD, side=s_side, choice=s_choice) if region in ("VISp", "GRN", "MRN") else dict(SIM_SD)
+        s_side = 0.8 if region in ("VISp", "MIXED") else 0.25
+        s_choice = {"GRN": 0.6, "MRN": 0.45, "MIXED": 0.6}.get(region, 0.25)
+        sds = dict(SIM_SD, side=s_side, choice=s_choice) if region in ("VISp", "GRN", "MRN", "MIXED") else dict(SIM_SD)
+        if region == "MIXED":           # strong mixed coding, also of the previous choice in the ITI
+            sds["prev_choice"] = 0.6
         w = {k: rng.normal(0, s, U) for k, s in sds.items()}
         drift = _ar1(rng, n, 0.98, 0.25, U)
         shared = _ar1(rng, n, 0.98, 1.0, 2)
@@ -1046,9 +1114,9 @@ def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=Non
         if code == "choice_only":
             L_mov = L_iti + np.outer(rng.normal(0, 0.5, U), v["choice"])
             L_stim = L_iti.copy()
-        elif code == "prior_only":
+        elif code in ("prior_only", "prior_only_slow"):
             wp = rng.normal(0, 0.5, U)
-            L_iti = L_iti + np.outer(wp, v["prior"] + v["subj"])
+            L_iti = L_iti + np.outer(wp, v["prior"] + v["subj" if code == "prior_only" else "subj_slow"])
             L_stim, L_mov = L_iti.copy(), L_iti.copy()
         elif code == "prevchoice_only":
             L_iti = L_iti + np.outer(rng.normal(0, 0.5, U), v["prev_choice"])
@@ -1082,6 +1150,10 @@ def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=Non
                 r = float(np.mean(sign * slope))
                 if r > 0:
                     shift = np.clip(shift * delta / r, 0, 3.0)
+            cnt = rng.poisson(np.exp(L[units] + (sign * shift)[:, None] * target[None, :]) * dur)
+            xs = np.sqrt(cnt)
+            xs = (xs - xs.mean(axis=1, keepdims=True)) / (xs.std(axis=1, keepdims=True) + 1e-9)
+            r = float(np.mean(sign * ((xs[:, on] - xs[:, on].mean(axis=1, keepdims=True)) @ tc / (tc @ tc + 1e-12))))
             L[units] += (sign * shift)[:, None] * target[None, :]
             realised.append(r)
         L_mov, L_iti = comps["mov"], comps["iti"]
@@ -1299,6 +1371,8 @@ def planted_from_rows(test, d, v):
 
 
 def simulated_check_session(test, eid, pool, t_session, n_units, delta, code, M, seed, region="SIM"):
+    if code.startswith("mixed:"):       # realistic code with strong mixed side and choice coding
+        code, region = "realistic", "MIXED"
     """One simulated region in one real (or simulated) session: decode the test with its imposter null."""
     rng = np.random.default_rng(seed)
     s = pool.sessions[eid]
