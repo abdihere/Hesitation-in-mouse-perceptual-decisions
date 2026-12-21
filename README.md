@@ -76,7 +76,7 @@ No IBL data are redistributed here. Notebook 01 downloads them and writes a chec
 
 ## Repository layout
 
-Phase 1 uses notebooks 01–05; phase 2 will use notebooks 06–09 ([Work plan](notes/study/phase2/07_work_plan.md)).
+Phase 1 uses notebooks 01–05; phase 2 uses notebooks 06–09 and the shared code in `notebooks/phase2_lib.py` ([Work plan](notes/study/phase2/07_work_plan.md)).
 
 | Path                                       | Contents                                                                                       |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -85,9 +85,14 @@ Phase 1 uses notebooks 01–05; phase 2 will use notebooks 06–09 ([Work plan](
 | `notebooks/03_hesitation_and_errors.ipynb` | Part A; synthetic mode first, then real                                                         |
 | `notebooks/04_outcome_history.ipynb`       | Parts B and C; synthetic mode first, then real                                                  |
 | `notebooks/05_results.ipynb`               | figures and reported numbers for Parts A–C, generated from `facts_03.json` and `facts_04.json`  |
+| `notebooks/phase2_lib.py`                  | phase 2 code: trial sets, tests, decoders, imposter nulls, corrections, encoding, simulation      |
+| `notebooks/06_neural_data.ipynb`           | phase 2 neural data (real mode only after registration); simulated session files                 |
+| `notebooks/07_decoding.ipynb`              | validation and power; positive controls; N1–N3 decoding; sensitivity analyses                    |
+| `notebooks/08_encoding.ipynb`              | single-neuron encoding tests                                                                     |
+| `notebooks/09_neural_results.ipynb`        | phase 2 figures and reported numbers                                                             |
 | `results/data/`                            | outputs of notebook 01                                                                          |
 | `results/features/`                        | outputs of notebook 02                                                                          |
-| `results/analysis/synthetic/`              | synthetic runs of notebooks 03–05                                                               |
+| `results/analysis/synthetic/`              | synthetic runs of notebooks 03–05; `phase2/`: validation, power curves and synthetic runs of 06–09 |
 | `results/analysis/real/`                   | real runs of notebooks 03–05                                                                    |
 | `notes/study/`                             | study pages: `00_home.md`, `phase1/`, `phase2/`, `figures/`, `registration/`                    |
 | `dissemination/`                           | conference abstract and poster (BCNC2026)                                                       |
@@ -108,6 +113,7 @@ Phase 1 uses notebooks 01–05; phase 2 will use notebooks 06–09 ([Work plan](
     sha256sum -c datasets/MANIFEST.sha256
     ```
 6. To redraw the schematic figures of the pages: `python notes/study/figures/make_figures.py`.
+7. Phase 2, before registration: with the phase 1 tables on disk (steps 3–4), run notebooks 06, 07, 08 and 09 with `MODE = "synthetic"` and check `results/analysis/synthetic/phase2/validation.json`. Real mode of notebook 06 downloads the neural data and runs only once the registration link is set in it.
 
 ## Dissemination and preregistration
 
