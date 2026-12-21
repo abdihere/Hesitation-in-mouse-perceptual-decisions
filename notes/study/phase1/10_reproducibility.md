@@ -36,6 +36,7 @@ The IBL database can release new revisions of a session's files; a checksum mism
 | `notebooks/03_hesitation_and_errors.ipynb` | Part A |
 | `notebooks/04_outcome_history.ipynb` | Parts B and C |
 | `notebooks/05_results.ipynb` | figures and reported numbers |
+| `notebooks/phase2_lib.py`, `notebooks/06`–`09` | phase 2 ([Work plan](../phase2/07_work_plan.md)) |
 | `results/` | outputs of the notebooks |
 | `notes/study/00_home.md` | project home page |
 | `notes/study/phase1/` | these pages |

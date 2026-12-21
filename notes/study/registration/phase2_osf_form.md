@@ -28,7 +28,7 @@ Phase 1 of this project found, in 463 sessions of the International Brain Labora
 
 **Research questions\***
 
-- N1. Does activity in the 100 ms before the first wheel movement predict how hesitant the coming movement will be, beyond the trial's contrast, stimulus side, choice, block prior and latency?
+- N1. Does activity in the 100 ms before the first wheel movement predict how hesitant the coming movement will be, beyond the trial's contrast, stimulus side, choice, block prior and latency and the previous trial's outcome?
 - N2. Before the movement, does activity carry information about whether the choice will be correct, in a form that does not depend on the stimulus side or the choice?
 - N3a. Before the next stimulus, does activity carry a side-independent signal of whether the mouse will repeat its previous choice, after wins and after losses?
 - N3b. Before the next stimulus, does activity encode the contrast of the previous trial, after wins and after losses?
@@ -39,10 +39,10 @@ Regions: MOs, ACAd, PL, ORB (ORBl + ORBm + ORBvl), CP and MRN as confirmatory te
 
 All one-sided (decoding score above its null). Each is decided per a priori region: supported if the Holm-adjusted (six regions) Fisher-combined p < 0.05 and the median null-corrected score across sessions > 0.
 
-- H-N1. The wheel-hesitation rank (reversals and excess path), with contrast, side, choice, block prior and latency regressed out, is decoded from pre-movement activity ([−100, 0] ms from first movement) better than in imposter sessions. Rationale: single-trial motor-cortex activity reveals vacillation and indecision (Kaufman et al., 2015); in phase 1, reversals and excess path predicted errors.
-- H-N2. A decoder of the outcome trained on stimulus-left trials predicts the outcome on stimulus-right trials, and the reverse, better than in imposter sessions (cross-condition generalisation). Rationale: correctness is fixed by side and choice, both widely encoded, so only a side-independent signal generalises; decision confidence is encoded in orbitofrontal cortex (Kepecs et al., 2008; Masset et al., 2020).
-- H-N3a (after wins; after losses). A decoder of stay versus shift trained on pairs with a left previous choice predicts stay/shift on pairs with a right previous choice, and the reverse, from activity [−600, −100] ms before the next stimulus, better than in imposter sessions.
-- H-N3b (after wins; after losses). The previous trial's contrast is decoded from the same window better than in imposter sessions. Rationale for N3: in phase 1 the previous contrast and outcome changed repeating; confidence-weighted learning involves medial prefrontal and dopaminergic circuits (Lak et al., 2020).
+- H-N1. The wheel-hesitation rank (reversals and excess path), with contrast, side, choice, block prior, latency and previous outcome regressed out, is decoded from pre-movement activity ([−100, 0] ms from first movement) better than in imposter sessions. Rationale: single-trial motor-cortex activity reveals vacillation and indecision (Kaufman et al., 2015); in phase 1, reversals and excess path predicted errors.
+- H-N2. After the main effects of stimulus side and choice are removed from the activity (fitted on training folds), a decoder of the outcome trained on stimulus-left trials predicts the outcome on held-out stimulus-right trials, and the reverse, better than in imposter sessions (cross-condition generalisation). Rationale: correctness is the interaction of side and choice, both widely encoded; with their main effects removed, only a signal of whether the choice matches the side remains, and only a side-independent one generalises; decision confidence is encoded in orbitofrontal cortex (Kepecs et al., 2008; Masset et al., 2020).
+- H-N3a (after wins; after losses). After the main effects of the previous and the upcoming choice are removed (fitted on training folds), a decoder of stay versus shift trained on pairs with a left previous choice predicts stay/shift on held-out pairs with a right previous choice, and the reverse, from activity [−600, −100] ms before the next stimulus, better than in imposter sessions.
+- H-N3b (after wins; after losses). The previous trial's contrast, with block prior, previous choice and side and stay/shift regressed out, is decoded from the same window better than in imposter sessions. Rationale for N3: in phase 1 the previous contrast and outcome changed repeating; confidence-weighted learning involves medial prefrontal and dopaminergic circuits (Lak et al., 2020).
 
 Secondary: N2b (decoded error probability correlates positively with hesitation), N3c (previous hesitation decodable before the next stimulus), and single-neuron encoding tests N1-enc, N2-enc (confidence signature: opposite contrast dependence on correct and error trials; Hangya et al., 2016), N3-enc. Positive controls: stimulus side in VISp, choice in GRN (MRN if GRN is not included).
 
@@ -82,7 +82,7 @@ Set by the task, not by this study: stimulus side, contrast (0, 6.25, 12.5, 25, 
 **Manipulated variables documentation** International Brain Laboratory et al. (2021).
 
 **Measured variables\***
-Neural: square-root-transformed, within-session z-scored spike counts per unit in three windows (pre-movement [−100, 0] ms from first movement; ITI [−600, −100] ms before stimulus onset; stimulus [0, 100] ms), with the covariates of each test regressed out per unit. Behavioural targets: wheel-hesitation rank (mean within-session rank of reversals and excess path), outcome (error/correct), stay/shift, previous contrast (levels 0–4). Covariates and conditions per test: see the table in `04_measures.md`.
+Neural: square-root-transformed, within-session z-scored spike counts per unit in three windows (pre-movement [−100, 0] ms from first movement; ITI [−600, −100] ms before stimulus onset; stimulus [0, 100] ms), with the covariates of each test regressed out per unit (in N2 and N3a with coefficients fitted on the training folds). Behavioural targets: wheel-hesitation rank (mean within-session rank of reversals and excess path), outcome (error/correct), stay/shift, previous contrast (levels 0–4). Covariates and conditions per test: see the table in `04_measures.md`.
 
 **Missing data**
 Sessions whose spike sorting or histology cannot be loaded are left out and listed. Trials without a first-movement time or wheel features are excluded as in phase 1. In N3, pairs whose ITI window starts before the previous stimulus was turned off are excluded, and sessions without `stimOff_times` are left out of N3. Units with no spike in a window on more than 95 % of trials are dropped from that test.
@@ -105,13 +105,13 @@ The behavioural results of phase 1 are known (hesitation predicts errors; previo
 ## Analyses
 
 **Statistical models\***
-Per region and session: ridge regression (N1, N3b, N3c; 5-fold cross-validation, inner 3-fold choice of penalty; out-of-fold R²) or L2 logistic regression with balanced class weights (N2, N3a; cross-condition: train on one condition, test on the other, both directions; balanced accuracy). Null: M imposter sessions from other mice (M = 200 a priori, 100 brain-wide), whose behavioural targets and conditions are decoded from the real neural data by the same procedure; session p = (1 + #null ≥ real)/(M + 1). Sessions combined by Fisher's method; effect size = median of real minus null-median across sessions. Encoding: per-unit linear regressions with the tested terms in `05_analysis.md`, fraction of significant units against 50 imposters. See `05_analysis.md`.
+Per region and session: ridge regression (N1, N3b, N3c; 5-fold cross-validation, inner 3-fold choice of penalty; out-of-fold R²) or L2 logistic regression with balanced class weights (N2, N3a; cross-condition within 5-fold cross-validation: train on one condition, test on the held-out trials of the other, both directions; balanced accuracy). Null: M imposter sessions from other mice (M = 200 a priori, 100 brain-wide and sensitivity analyses), whose behavioural targets and conditions are decoded from the real neural data by the same procedure; session p = (1 + #null ≥ real)/(M + 1). Sessions combined by Fisher's method; effect size = median of real minus null-median across sessions. Encoding: per-unit linear regressions with the tested terms in `05_analysis.md`, fraction of significant units against 50 imposters. See `05_analysis.md`.
 
 **Effect size**
 No effect size is predicted. Effect sizes (null-corrected R² or balanced accuracy, median across sessions; fraction of sessions with p < 0.05) are reported for every region.
 
 **Statistical power**
-Estimated before registration by simulation, using the real trial structure of the 463 sessions and simulated units with confounds and planted signals, over 2–20 sessions and 5–50 units per session; the power curves are in the repository at the registered tag (`results/analysis/synthetic/phase2/`).
+Estimated before registration by simulation, using the real trial structure of the 463 sessions and simulated units with confounds and planted signals of 0.1–0.3 SD, over 2–20 sessions and 5–50 units per session (a region counts as detected if its Fisher p < 0.05/6 and its median null-corrected score > 0); the power curves and the validation results are in the repository at the registered tag (`results/analysis/synthetic/phase2/`, `power.csv`, `validation.json`, figures in `figures/`).
 
 **Inference criteria**
 One-sided tests against the imposter null. Confirmatory: Holm across the six a priori regions, separately for N1, N2, N3a-wins, N3a-losses, N3b-wins, N3b-losses; supported if adjusted p < 0.05 and median null-corrected score > 0. Secondary tests: same rule, labelled secondary. Exploratory: Benjamini–Hochberg FDR q = 0.01 across all included regions per test. Positive controls (P1, P2) must reach Fisher p < 0.05 before any hypothesis test is run.
@@ -120,7 +120,7 @@ One-sided tests against the imposter null. Confirmatory: Holm across the six a p
 Non-converging decoders: iteration limit raised tenfold, then the session is left out of that test and counted. Too few imposters: use all eligible if ≥ 50, else leave the session out. Untestable a priori regions: Holm over the tested regions. See `06_contingencies.md`.
 
 **Reliability and robustness testing**
-SN-a latency 80 ms–2 s; SN-b video movement covariates; SN-c L1 decoders; SN-d ≥ 10 units per region and session; SN-e ITI window [−400, −100] ms; SN-f five fold seeds. Primary results keep their status; dependence is reported. Validation on simulated data before registration: false-positive rate, cross-condition design under pure choice/prior codes, recovery of planted signals (`05_analysis.md`).
+SN-a latency 80 ms–2 s; SN-b video movement covariates; SN-c L1 decoders; SN-d ≥ 10 units per region and session; SN-e ITI window [−400, −100] ms; SN-f five fold seeds. Primary results keep their status; dependence is reported. Validation on simulated data before registration: false-positive rate, cross-condition design under pure choice/prior codes, recovery of planted signals (`05_analysis.md`); three design changes made after the first simulation runs are listed there.
 
 **Exploratory analysis**
 Brain-wide maps of all tests; time-resolved decoding in sliding windows in the a priori regions; between-region comparisons of effect sizes; relation of neural effects to each mouse's behavioural effects.

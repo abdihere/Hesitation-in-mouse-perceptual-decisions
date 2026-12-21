@@ -6,9 +6,9 @@ Variables and windows are defined in [Measures](04_measures.md).
 
 ## N1 · Hesitation before movement
 
-**Question.** Does activity in the 100 ms before the first wheel movement predict how hesitant the coming movement will be, beyond the contrast, stimulus side, choice, block prior and latency of the trial?
+**Question.** Does activity in the 100 ms before the first wheel movement predict how hesitant the coming movement will be, beyond the contrast, stimulus side, choice, block prior and latency of the trial and the outcome of the previous trial?
 
-**H-N1.** In each a priori region, the wheel-hesitation rank (reversals and excess path of the coming movement), with the trial's contrast, side, choice, prior and latency regressed out, is decoded from pre-movement activity better than in imposter sessions.
+**H-N1.** In each a priori region, the wheel-hesitation rank (reversals and excess path of the coming movement), with the trial's contrast, side, choice, prior and latency and the previous outcome regressed out, is decoded from pre-movement activity better than in imposter sessions.
 
 *Rationale.* Motor-cortex activity before and during a choice reveals vacillation and indecision on single trials (Kaufman et al., 2015). Reversals and excess path predicted errors in phase 1. If they reflect an unresolved decision rather than motor noise, they should be foreshadowed before the wheel moves, most likely in MOs and MRN.
 
@@ -18,9 +18,9 @@ Variables and windows are defined in [Measures](04_measures.md).
 
 **Question.** Before the movement, does activity carry information about whether the choice will be correct, in a form that does not depend on the stimulus side or on which choice is made?
 
-**H-N2.** In each a priori region, a decoder of the outcome trained on stimulus-left trials predicts the outcome on stimulus-right trials, and the reverse, better than in imposter sessions (cross-condition generalisation; Bernardi et al., 2020).
+**H-N2.** In each a priori region, after the main effects of stimulus side and choice are removed from the activity, a decoder of the outcome trained on stimulus-left trials predicts the outcome on held-out stimulus-right trials, and the reverse, better than in imposter sessions (cross-condition generalisation; Bernardi et al., 2020).
 
-*Rationale.* Correctness is fixed by the stimulus side and the choice, both widely encoded (International Brain Laboratory et al., 2025); a decoder that uses either of them does not generalise across sides, so generalisation requires a side-independent signal. Decision confidence is represented in orbitofrontal cortex (Kepecs et al., 2008; Masset et al., 2020) and combined with value in medial prefrontal cortex (Lak et al., 2020); the signal is expected most in ORB, PL and ACAd. Phase 1 found that hesitation predicts errors, so an error-predictive signal should also relate to hesitation (N2b).
+*Rationale.* Correctness is fixed by the stimulus side and the choice, both widely encoded (International Brain Laboratory et al., 2025): it is their interaction. Once their main effects are removed, a decoder can reach the outcome only through a signal that depends on whether the choice matches the side, and generalisation across sides requires that signal to be side-independent. Decision confidence is represented in orbitofrontal cortex (Kepecs et al., 2008; Masset et al., 2020) and combined with value in medial prefrontal cortex (Lak et al., 2020); the signal is expected most in ORB, PL and ACAd. Phase 1 found that hesitation predicts errors, so an error-predictive signal should also relate to hesitation (N2b).
 
 *Secondary.*
 - N2b: on each trial, the decoded probability of an error correlates positively with the trial's wheel-hesitation rank, beyond contrast.
@@ -30,13 +30,13 @@ Variables and windows are defined in [Measures](04_measures.md).
 
 **Question N3a.** Before the next stimulus, does activity carry a side-independent signal of whether the mouse will repeat its previous choice, after wins and after losses?
 
-**H-N3a (after wins; after losses).** A decoder of stay versus shift trained on pairs whose previous choice was left predicts stay versus shift on pairs whose previous choice was right, and the reverse, better than in imposter sessions.
+**H-N3a (after wins; after losses).** After the main effects of the previous and the upcoming choice are removed from the activity, a decoder of stay versus shift trained on pairs whose previous choice was left predicts stay versus shift on held-out pairs whose previous choice was right, and the reverse, better than in imposter sessions.
 
-*Rationale.* Before the stimulus, activity across the brain encodes the block prior (Findling et al., 2025) and may still carry the previous choice; a decoder that uses either predicts the *side* of the next choice, which does not generalise to repeating versus switching across sides. Phase 1 found that outcomes, their contrast and the reward rate change repeating ([Phase 1, Parts B and C](../phase1/07_results_parts_b_c.md)).
+*Rationale.* Before the stimulus, activity across the brain encodes the block prior (Findling et al., 2025) and may still carry the previous choice; a decoder that uses either predicts the *side* of the next choice, which does not generalise to repeating versus switching across sides. Staying is the interaction of the previous and the upcoming choice, so their main effects are removed first, as in N2. Phase 1 found that outcomes, their contrast and the reward rate change repeating ([Phase 1, Parts B and C](../phase1/07_results_parts_b_c.md)).
 
 **Question N3b.** Before the next stimulus, does activity encode how difficult the previous trial was, after wins and after losses?
 
-**H-N3b (after wins; after losses).** The contrast of the previous trial is decoded from activity before the next stimulus better than in imposter sessions.
+**H-N3b (after wins; after losses).** The contrast of the previous trial, with the block prior, the previous choice and side and whether the mouse repeats its choice regressed out, is decoded from activity before the next stimulus better than in imposter sessions.
 
 *Rationale.* In phase 1, the previous contrast changed staying after wins and shifting after losses. For it to act on the next choice, it has to be carried over the inter-trial interval. Learning that weights outcomes by confidence involves medial prefrontal cortex and dopaminergic targets (Lak et al., 2020), so PL and CP are the most likely regions.
 

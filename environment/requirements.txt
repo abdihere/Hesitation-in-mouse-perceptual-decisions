@@ -12,3 +12,8 @@ seaborn>=0.13
 pyarrow>=16
 tqdm
 jupyter
+joblib
+threadpoolctl
+# phase 2, real mode only: spike sorting, channel locations and brain regions
+ibllib>=4.2
+iblatlas>=1.3

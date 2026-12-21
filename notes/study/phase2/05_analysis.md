@@ -6,17 +6,19 @@ Population decoding is primary; single-neuron encoding is secondary. Every test 
 
 | Test | Decoder | Validation | Score |
 |---|---|---|---|
-| N1, N3b, N3c | ridge regression (Hoerl & Kennard, 1970) | 5-fold cross-validation over trials; penalty chosen by inner 3-fold cross-validation from 10⁻³ to 10³ (7 values) | out-of-fold R² (1 − residual sum of squares / total sum of squares, pooled over folds) |
-| N2, N3a | L2-regularised logistic regression, balanced class weights | **cross-condition**: train on one condition, test on the other, then the reverse; penalty chosen by inner 3-fold cross-validation on the training condition | balanced accuracy on the test condition, averaged over the two directions |
+| N1, N3b, N3c | ridge regression (Hoerl & Kennard, 1970) | 5-fold cross-validation over trials; penalty chosen by inner 3-fold cross-validation (mean squared error) from 10⁻³ to 10³ (7 values) | out-of-fold R² (1 − residual sum of squares / total sum of squares, pooled over folds) |
+| N2, N3a | L2-regularised logistic regression, balanced class weights | **cross-condition within 5-fold cross-validation**: in each fold, the covariates are removed with coefficients fitted on the training trials; a decoder trained on the training trials of one condition predicts the held-out trials of the other condition, and the reverse; penalty (C from 10⁻³ to 10³, 7 values) chosen by inner 3-fold cross-validation on the training trials of the condition (balanced log loss) | balanced accuracy on each condition's held-out trials, averaged over the two directions |
 | P1, P2 | as N2 | 5-fold stratified cross-validation | balanced accuracy |
 
-Inputs are standardised inside the training folds (scikit-learn pipelines; Pedregosa et al., 2011). Fold assignments use seed 1 and are the same for the real data and every null sample.
+Inputs are standardised inside the training folds. Ties in the penalty choice go to the stronger penalty. Fold assignments use seed 1 and are the same for the real data and every null sample (for P1 and P2 they are stratified on the real target). The decoders are implemented in `notebooks/phase2_lib.py`, which fits the real target and all imposter targets at once; on single targets they agree with scikit-learn's `Ridge` and `LogisticRegression` (Pedregosa et al., 2011) to numerical precision, which notebook 07 checks.
 
-**Cross-condition decoding** (Bernardi et al., 2020). In N2 the condition is the stimulus side: on stimulus-left trials the correct choice is one wheel direction, on stimulus-right trials the other. A decoder that reads out the choice from one side therefore predicts the outcome *wrongly* on the other, and a decoder that reads out the stimulus side has nothing to work with on a test set of one side. The score exceeds chance only if the activity carries outcome information that does not depend on the side or the choice (Figure P1, under [Measures](04_measures.md)). N3a uses the previous choice as the condition in the same way, so that encoding of the previous choice or of the block prior cannot produce a stay/shift score.
+**Cross-condition decoding** (Bernardi et al., 2020). In N2 the condition is the stimulus side: on stimulus-left trials the correct choice is one wheel direction, on stimulus-right trials the other. A decoder that reads out the choice from one side therefore predicts the outcome *wrongly* on the other, and a decoder that reads out the stimulus side has nothing to work with on a test set of one side. The score exceeds chance only if the activity carries outcome information that does not depend on the side or the choice (Figure P1, under [Measures](04_measures.md)). N3a uses the previous choice as the condition in the same way, so that encoding of the previous choice, the upcoming choice or the block prior cannot produce a stay/shift score.
+
+Within one side, the outcome and the choice are the same variable, so a decoder trained on one side also learns any choice coding, which then predicts the outcome wrongly on the other side and pulls the score below chance. In the simulations this masked a planted outcome signal entirely wherever choice was encoded. The main effects of side and choice (in N3a: previous choice and choice) are therefore removed from the activity before decoding; what remains of the outcome is their interaction, which is the side-independent signal the test asks about. The removal is fitted on the training folds only: fitted on all trials, it forces the residuals of the two sides to mirror each other, which itself creates a pattern that generalises across sides and produced false positives in the simulations.
 
 ## Null distribution: imposter sessions
 
-Hesitation, outcomes and stay/shift are produced by the mouse, not drawn by the experimenter, so the pseudo-session method, which needs an experimenter-randomised variable, does not apply; instead, the behaviour of other recordings is used (Harris, 2020). For each session, M imposter sessions are drawn at random from sessions of *other* mice that have at least as many eligible trials (or pairs) and whose first *n* eligible trials meet the test's minimum (below). The imposter's target, condition labels and covariates for the target are taken from its first *n* eligible trials, where *n* is the real session's count, and decoded from the real session's neural data, with the real session's covariates removed as before, by the same procedure. This keeps the slow drifts and autocorrelation of real behaviour in the null, as the Brain-Wide Map did for wheel movements (International Brain Laboratory et al., 2025). M = 200 for the a priori regions and the positive controls, M = 100 for the brain-wide analyses.
+Hesitation, outcomes and stay/shift are produced by the mouse, not drawn by the experimenter, so the pseudo-session method, which needs an experimenter-randomised variable, does not apply; instead, the behaviour of other recordings is used (Harris, 2020). For each session, M imposter sessions are drawn at random from sessions of *other* mice that have at least as many eligible trials (or pairs) and whose first *n* eligible trials meet the test's minimum (below). The imposter's target, condition labels and covariates for the target are taken from its first *n* eligible trials, where *n* is the real session's count, and decoded from the real session's neural data, with the real session's covariates removed as before, by the same procedure. This keeps the slow drifts and autocorrelation of real behaviour in the null, as the Brain-Wide Map did for wheel movements (International Brain Laboratory et al., 2025). M = 200 for the a priori regions and the positive controls, M = 100 for the brain-wide and the sensitivity analyses, M = 25 for the time-resolved decoding. The imposters of a session are drawn once per test and shared by its regions. In N3, the rule on the previous stimulus (see [Measures](04_measures.md)) applies to the real session's pairs; the imposters' pairs are their eligible pairs in trial order.
 
 For each region and session: null-corrected score = real score − median of the null scores; p = (1 + number of null scores ≥ real score) / (M + 1).
 
@@ -57,18 +59,18 @@ A test in a region needs at least 2 sessions that meet its minimum; otherwise it
 | Test | Model | Unit counted if |
 |---|---|---|
 | N1-enc | counts ~ wheel-hesitation rank + N1 covariates | wheel-hesitation coefficient p < 0.05 |
-| N2-enc | counts ~ contrast strength × outcome + stimulus side + choice + block prior + latency rank | interaction p < 0.05 and the contrast slopes on correct and error trials have opposite signs (Hangya et al., 2016) |
+| N2-enc | counts ~ contrast strength × outcome + stimulus side + choice + block prior + latency decile + previous outcome | interaction p < 0.05 and the contrast slopes on correct and error trials have opposite signs (Hangya et al., 2016) |
 | N3-enc | counts ~ previous outcome × previous contrast + previous choice + block prior | interaction p < 0.05 |
 
-The session statistic is the fraction of counted units; its null comes from 50 imposter sessions (a priori regions only), and session p-values are combined with Fisher's method. Brain-wide, the encoding fractions are reported descriptively.
+The counts are square-root transformed and z-scored, not residualised (the covariates are in the model). The session statistic is the fraction of counted units; its null comes from 50 imposter sessions (a priori regions only), whose behaviour replaces every variable of the model, and session p-values are combined with Fisher's method. Brain-wide, the encoding fractions are reported descriptively. Minimums: N1-enc 100 trials; N2-enc 100 trials with at least 10 errors; N3-enc 100 pairs with at least 10 wins and 10 losses.
 
 ## Sensitivity analyses
 
 | Label | Change | Applies to |
 |---|---|---|
 | SN-a | latency range 80 ms–2 s, as in the Brain-Wide Map | N1, N2 |
-| SN-b | video movement covariates (whisker-pad motion energy, paw speed) added, in sessions where the video passes quality control | N1, N2 |
-| SN-c | L1-regularised decoders, as in Findling et al. (2025) (Tibshirani, 1996) | all primary tests |
+| SN-b | video movement covariates (whisker-pad motion energy, paw speed) added, in sessions where the video passes quality control; they are removed from the activity and from the real target, while imposter targets keep their own covariates | N1, N2 |
+| SN-c | L1-regularised decoders, as in Findling et al. (2025) (Tibshirani, 1996): Lasso (penalty 10⁻⁴ to 1, 7 values) and L1 logistic regression (C 10⁻³ to 10³) | all primary tests |
 | SN-d | at least 10 units per region and session | all primary tests |
 | SN-e | ITI window [−400, −100] ms | N3a, N3b |
 | SN-f | five different fold seeds; median score | primary tests in the a priori regions |
@@ -81,19 +83,21 @@ Brain-wide maps of all tests; time-resolved decoding in sliding 100 ms windows (
 
 ## Validation on simulated data, and power
 
-Before the plan is registered, the full pipeline runs on simulated spike counts ([Work plan](07_work_plan.md), step 2). The simulated sessions use the real trial structure and behaviour of the 463 sessions (known from phase 1), and simulated units that encode the stimulus side, choice, block prior, latency and a slow drift, with or without a planted signal for each target. A recovery check of this kind is the basic test that an analysis can answer its question (Wilson & Collins, 2019).
+Before the plan is registered, the full pipeline runs on simulated spike counts ([Work plan](07_work_plan.md), step 2). The simulated sessions use the real trial structure and behaviour of the 463 sessions (known from phase 1), and simulated units that encode the stimulus side and contrast, the choice, the block prior and a subjective prior (a decaying average of past choices), the latency, the previous choice and outcome, a slow drift and shared fluctuations, with or without a planted signal for each target (`phase2_lib.simulate_region`). A recovery check of this kind is the basic test that an analysis can answer its question (Wilson & Collins, 2019).
 
 | Check | Pass criterion |
 |---|---|
 | False positives with confounds only (no planted signal) | session-level rate of p < 0.05 at most 0.07 for every test; region-level rate of Holm-significant results at most 0.05 |
-| Cross-condition design | a pure choice code gives N2 scores at or below chance; a pure prior or previous-choice code gives N3a scores at or below chance |
-| Recovery | a planted signal that shifts half of the units by 0.2 SD per unit of the target is detected in at least 80 % of simulated regions with 5 sessions of 10 units |
+| Cross-condition design | a pure choice code gives N2 scores at or below chance; a pure prior or previous-choice code gives N3a scores at or below chance (mean score not above 0.5 in a one-sided t-test over simulated sessions, p ≥ 0.05) |
+| Recovery | a planted signal that shifts half of the units by 0.2 SD per unit of the target (per SD for continuous targets) is detected in at least 80 % of simulated regions with 5 sessions of 10 units |
 
-Power is estimated by the same simulation, as the detection rate for planted signals of several sizes over 2–20 sessions and 5–50 units per session; the curves are published with the registration. No effect size is predicted: any signal that passes the decision rule is of interest, and effect sizes are reported for every region.
+Power is estimated by the same simulation, as the detection rate for planted signals of 0.1, 0.2 and 0.3 SD over 2–20 sessions and 5–50 units per session; the curves are published with the registration. A simulated region counts as detected if its Fisher p is below 0.05/6 (the first step of Holm's procedure over the six a priori regions) and its median null-corrected score is above 0. Region-level false positives are counted in families of six simulated null regions of five sessions. Each simulated session is decoded against M = 100 imposters. No effect size is predicted: any signal that passes the decision rule is of interest, and effect sizes are reported for every region.
+
+**Design changes made after the first simulations.** Four changes were made before registration, after the first runs of the checks: (1) N2 and N3a remove the main effects of side and choice (previous choice and choice), fitted on the training folds, as described above; as first written, N2 detected almost no planted signal, and with the main effects removed on all trials it gave false positives; (2) the previous outcome is a covariate of N1 and N2, because simulated units that encoded it raised the N2 scores without any planted signal, through the dependence of the outcome on the previous trial; (3) stay is a covariate of N3b (and N3c, which has the same problem), because in the run of the whole pipeline on simulated session files a planted stay signal was also detected as N3b (the repeat decision depends on the previous contrast); (4) as a precaution, latency enters as deciles rather than as a linear rank, because the simulated units encode latency on a log scale, which a linear rank does not remove completely. The results of the checks in `results/analysis/synthetic/phase2/` are those of the design as registered.
 
 ## Software
 
-ONE and the IBL loaders for spike sorting and histology (International Brain Laboratory et al., 2023), iblatlas for the Beryl mapping, NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), scikit-learn (Pedregosa et al., 2011) and statsmodels (Seabold & Perktold, 2010).
+ONE and the IBL loaders for spike sorting and histology (International Brain Laboratory et al., 2023), iblatlas for the Beryl mapping, NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), scikit-learn (Pedregosa et al., 2011) and statsmodels (Seabold & Perktold, 2010). The analysis code shared by notebooks 06–09 is `notebooks/phase2_lib.py`.
 
 ## References
 
