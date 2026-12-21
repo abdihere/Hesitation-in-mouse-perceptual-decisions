@@ -16,7 +16,7 @@ For each included unit and trial, the number of spikes in a fixed window aligned
 
 In the pre-movement window the wheel has not yet moved by definition, but on trials with a latency under 100 ms the window starts before stimulus onset. A pair enters N3 only if its ITI window starts after the previous trial's stimulus was turned off (`stimOff_times` of trial *t − 1*), so that the previous stimulus is not on the screen during the window; the number of pairs left out by this rule is reported. Before the stimulus appears, the mouse has to hold the wheel still for a quiescence period (International Brain Laboratory et al., 2025); wheel movement within the ITI window is measured from the wheel trace and reported per session.
 
-**Preprocessing.** Within each session, spike counts are square-root transformed and z-scored per unit. Units with no spike in the window on more than 95 % of the trials of a test are dropped from that test. Then, within the session and per unit, the counts are regressed on the covariates of the test (below) by ordinary least squares, and the residuals are the decoder input. Removing the covariates from the activity keeps the decoder from reaching the target through them. In the cross-condition tests (N2, N3a) the regression is fitted on the training folds only and applied to the held-out trials ([Analysis](05_analysis.md)).
+**Preprocessing.** Within each session, spike counts are square-root transformed and z-scored per unit. Units with no spike in the window on more than 95 % of the trials of a test are dropped from that test. Then, within the session and per unit, the counts are regressed on the covariates of the test (below) by ordinary least squares, and the residuals are the decoder input. Removing the covariates from the activity keeps the decoder from reaching the target through them. In the cross-condition tests (N2, N3a) the covariates are removed differently: a Poisson regression per unit (log link) on the raw counts, fitted on the training folds only, whose Pearson residuals are the decoder input ([Analysis](05_analysis.md)).
 
 ## Behavioural variables
 
@@ -26,7 +26,10 @@ All behavioural variables are those of phase 1 ([Phase 1 measures](../phase1/04_
 |---|---|
 | **Wheel-hesitation rank** | mean of the within-session percentile ranks of wheel reversals and excess path (stimulus onset → response) |
 | **Latency rank** | within-session percentile rank of first movement − stimulus onset |
+| **Stimulus** | stimulus side × contrast level (10 categories); a covariate of N2, so that any coding of the stimulus is removed |
 | **Latency decile** | the latency rank in ten steps (categorical), used as a covariate so that any shape of latency coding is removed |
+| **History consistency** | how many of trials *t − 2* to *t − 6* had the same choice as trial *t − 1* (0–5, categorical), and how many of trials *t − 7* to *t − 16* (0–10, numeric) |
+| **Choice history** | mean of the choices (left −1, right +1, none 0) over trials *t − 1* to *t − 10* and over *t − 11* to *t − 20* (numeric) |
 | **Previous outcome** | outcome of trial *t − 1*: rewarded, not rewarded, or none (no go trial with feedback before *t*); categorical |
 | **Outcome** | error (1) or correct (0) |
 | **Stay / shift** | the choice on trial *t* equals / differs from the choice on *t − 1* |
@@ -38,14 +41,14 @@ All behavioural variables are those of phase 1 ([Phase 1 measures](../phase1/04_
 | Test | Trials | Target | Covariates removed from activity (and from continuous targets) | Condition for cross-condition decoding |
 |---|---|---|---|---|
 | **N1** | Part A trial set | wheel-hesitation rank | contrast level, stimulus side, choice, block prior, latency decile, previous outcome | — |
-| **N2** | Part A trial set | outcome | contrast level, block prior, latency decile, previous outcome, stimulus side, choice (fitted on the training folds) | stimulus side |
-| **N3a** | Part B pairs, after wins / after losses | stay | block prior on *t*, previous contrast, choice on *t*, previous choice (fitted on the training folds) | previous choice |
+| **N2** | Part A trial set | outcome | stimulus (side × contrast), block prior, latency decile, previous outcome, choice (Poisson regression fitted on the training folds) | stimulus side |
+| **N3a** | Part B pairs, after wins / after losses | stay | block prior on *t*, previous contrast, history consistency, choice history, choice on *t*, previous choice (Poisson regression fitted on the training folds) | previous choice |
 | **N3b** | Part B pairs, after wins / after losses | previous contrast (0–4) | block prior on *t*, previous choice, previous stimulus side, stay | — |
 | **N3c** (secondary) | Part C pairs | previous wheel-hesitation rank | previous contrast level, previous stimulus side, previous choice, previous outcome, block prior on *t*, stay | — |
 | **P1** (control) | Part A trial set | stimulus side | contrast level, block prior | — |
 | **P2** (control) | Part A trial set | choice | contrast level, block prior | — |
 
-The outcome is the interaction of the stimulus side and the choice, and stay is the interaction of the previous choice and the choice. N2 and N3a therefore remove the two main effects, fitted on the training folds, and then require the decoder to generalise across the condition ([Analysis](05_analysis.md)). Stay is a covariate of N3b and N3c because the decision to repeat depends on the previous contrast and hesitation (phase 1, Parts B and C): activity that carries the coming repeat decision would otherwise be read as a memory of the previous contrast. The previous outcome is a covariate of N1 and N2 because activity that carries the previous outcome would otherwise predict errors and hesitation through their dependence on the previous trial, which is not the signal asked about.
+The outcome is the interaction of the stimulus side and the choice, and stay is the interaction of the previous choice and the choice. N2 and N3a therefore remove the two main effects, fitted on the training folds, and then require the decoder to generalise across the condition ([Analysis](05_analysis.md)). The history consistency and the choice history are covariates of N3a because a strong history makes staying more likely whatever its side, so activity that carries the prior (its side and, through non-linear coding, its strength) would otherwise predict staying in both conditions. Stay is a covariate of N3b and N3c because the decision to repeat depends on the previous contrast and hesitation (phase 1, Parts B and C): activity that carries the coming repeat decision would otherwise be read as a memory of the previous contrast. The previous outcome is a covariate of N1 and N2 because activity that carries the previous outcome would otherwise predict errors and hesitation through their dependence on the previous trial, which is not the signal asked about.
 
 **Movement covariates (sensitivity analysis).** In sessions where the IBL video quality control passes, the whisker-pad motion energy and the paw speed in the same window are added to the covariates of N1 and N2.
 
