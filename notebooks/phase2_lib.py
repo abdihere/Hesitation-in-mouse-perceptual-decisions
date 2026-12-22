@@ -674,12 +674,20 @@ def logit_within(X, Y, outer, inner, Cs=CS):
 LASSO_ALPHAS = np.logspace(-4, 0, 7)
 
 
-def _l1_logistic(C):
-    """L1 logistic regression; scikit-learn 1.8 replaced penalty='l1' by l1_ratio=1."""
+def sklearn_version():
     import sklearn
+    return tuple(int(x) for x in sklearn.__version__.split(".")[:2])
+
+
+def _l1_logistic(C):
+    """L1 logistic regression with inverse penalty C, in the form each scikit-learn version expects:
+    1.10 replaced C by alpha = 1 / C and liblinear by newton-cd; 1.8 replaced penalty='l1' by l1_ratio=1."""
     from sklearn.linear_model import LogisticRegression
-    major, minor = (int(x) for x in sklearn.__version__.split(".")[:2])
-    if (major, minor) >= (1, 8):
+    v = sklearn_version()
+    if v >= (1, 10):
+        return LogisticRegression(alpha=1.0 / C, l1_ratio=1.0, solver="newton-cd", class_weight="balanced",
+                                  max_iter=5000)
+    if v >= (1, 8):
         return LogisticRegression(l1_ratio=1.0, C=C, solver="liblinear", class_weight="balanced")
     return LogisticRegression(penalty="l1", C=C, solver="liblinear", class_weight="balanced")
 
@@ -949,8 +957,13 @@ def bh(p):
     return out
 
 
+REGION_COLUMNS = ["test", "region", "sessions", "units", "fisher_p", "median_corrected", "share_sessions_p05"]
+
+
 def region_summary(sess, score_col="corrected", p_col="p"):
     """Per test and region: sessions, units, Fisher p, median null-corrected score, share of sessions p<0.05."""
+    if len(sess) == 0 or "region" not in sess or p_col not in sess:
+        return pd.DataFrame(columns=REGION_COLUMNS)
     rows = []
     for (test, region), g in sess.groupby(["test", "region"]):
         g = g[g[p_col].notna()]
@@ -959,7 +972,7 @@ def region_summary(sess, score_col="corrected", p_col="p"):
                      "fisher_p": fisher(g[p_col]) if len(g) >= MIN_SESSIONS_REGION else np.nan,
                      "median_corrected": float(g[score_col].median()) if len(g) else np.nan,
                      "share_sessions_p05": float((g[p_col] < 0.05).mean()) if len(g) else np.nan})
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=REGION_COLUMNS)
 
 
 # --------------------------------------------------------------------------------------------
