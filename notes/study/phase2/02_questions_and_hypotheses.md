@@ -6,9 +6,9 @@ Variables and windows are defined in [Measures](04_measures.md).
 
 ## N1 · Hesitation before movement
 
-**Question.** Does activity in the 100 ms before the first wheel movement predict how hesitant the coming movement will be, beyond the contrast, stimulus side, choice, block prior and latency of the trial and the outcome of the previous trial?
+**Question.** Does activity in the 100 ms before the first wheel movement predict how hesitant the coming movement will be, beyond the contrast, stimulus side, choice, outcome, block prior and latency of the trial and the outcome of the previous trial?
 
-**H-N1.** In each a priori region, the wheel-hesitation rank (reversals and excess path of the coming movement), with the trial's contrast, side, choice, prior and latency and the previous outcome regressed out, is decoded from pre-movement activity better than in imposter sessions.
+**H-N1.** In each a priori region, the wheel-hesitation rank (reversals and excess path of the coming movement), with the trial's stimulus, choice, outcome, prior and latency and the previous outcome regressed out, is decoded from pre-movement activity better than in imposter sessions.
 
 *Rationale.* Motor-cortex activity before and during a choice reveals vacillation and indecision on single trials (Kaufman et al., 2015). Reversals and excess path predicted errors in phase 1. If they reflect an unresolved decision rather than motor noise, they should be foreshadowed before the wheel moves, most likely in MOs and MRN.
 
@@ -23,7 +23,7 @@ Variables and windows are defined in [Measures](04_measures.md).
 *Rationale.* Correctness is fixed by the stimulus side and the choice, both widely encoded (International Brain Laboratory et al., 2025): it is their interaction. Once their main effects are removed, a decoder can reach the outcome only through a signal that depends on whether the choice matches the side, and generalisation across sides requires that signal to be side-independent. Decision confidence is represented in orbitofrontal cortex (Kepecs et al., 2008; Masset et al., 2020) and combined with value in medial prefrontal cortex (Lak et al., 2020); the signal is expected most in ORB, PL and ACAd. Phase 1 found that hesitation predicts errors, so an error-predictive signal should also relate to hesitation (N2b).
 
 *Secondary.*
-- N2b: on each trial, the decoded probability of an error correlates positively with the trial's wheel-hesitation rank, beyond the N2 covariates.
+- N2b: on each trial, the decoded probability of an error correlates positively with the trial's wheel-hesitation rank, beyond the N2 covariates; tested in the regions where N2 is supported.
 - N2-enc: the fraction of neurons with a confidence signature: opposite dependence on contrast on correct and on error trials (Hangya et al., 2016; Kepecs et al., 2008).
 
 ## N3 · Outcome history before the next stimulus
@@ -36,7 +36,7 @@ Variables and windows are defined in [Measures](04_measures.md).
 
 **Question N3b.** Before the next stimulus, does activity encode how difficult the previous trial was, after wins and after losses?
 
-**H-N3b (after wins; after losses).** The contrast of the previous trial, with the block prior, the previous choice and side and whether the mouse repeats its choice regressed out, is decoded from activity before the next stimulus better than in imposter sessions.
+**H-N3b (after wins; after losses).** The contrast of the previous trial, with the block prior, the previous choice, side and hesitation and whether the mouse repeats its choice regressed out, is decoded from activity before the next stimulus better than in imposter sessions.
 
 *Rationale.* In phase 1, the previous contrast changed staying after wins and shifting after losses. For it to act on the next choice, it has to be carried over the inter-trial interval. Learning that weights outcomes by confidence involves medial prefrontal cortex and dopaminergic targets (Lak et al., 2020), so PL and CP are the most likely regions.
 
