@@ -82,7 +82,7 @@ Set by the task, not by this study: stimulus side, contrast (0, 6.25, 12.5, 25, 
 **Manipulated variables documentation** International Brain Laboratory et al. (2021).
 
 **Measured variables\***
-Neural: square-root-transformed, within-session z-scored spike counts per unit in three windows (pre-movement [−100, 0] ms from first movement; ITI [−600, −100] ms before stimulus onset; stimulus [0, 100] ms), with the covariates of each test regressed out per unit (in N2 and N3a by a Poisson regression per unit fitted on the training folds). Behavioural targets: wheel-hesitation rank (mean within-session rank of reversals and excess path), outcome (error/correct), stay/shift, previous contrast (levels 0–4). Covariates and conditions per test: see the table in `04_measures.md`.
+Neural: spike counts per unit in three windows (pre-movement [−100, 0] ms from first movement; ITI [−600, −100] ms before stimulus onset; stimulus [0, 100] ms), with the covariates of each test removed per unit by a Poisson regression (log link; decoder input: Pearson residuals; in N2 and N3a fitted on the training folds). Behavioural targets: wheel-hesitation rank (mean within-session rank of reversals and excess path), outcome (error/correct), stay/shift, previous contrast (levels 0–4). Covariates and conditions per test: see the table in `04_measures.md`.
 
 **Missing data**
 Sessions whose spike sorting or histology cannot be loaded are left out and listed. Trials without a first-movement time or wheel features are excluded as in phase 1. In N3, pairs whose ITI window starts before the previous stimulus was turned off are excluded, and sessions without `stimOff_times` are left out of N3. Units with no spike in a window on more than 95 % of trials are dropped from that test.
