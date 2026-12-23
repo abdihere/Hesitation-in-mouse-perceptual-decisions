@@ -105,6 +105,7 @@ def _session_ranks(f):
     f["excess_path_rank"] = g["wheel_excess_path"].rank(pct=True)
     f["wheel_hes"] = f[["reversal_rank", "excess_path_rank"]].mean(axis=1)
     f["rt_decile"] = np.clip(np.ceil(f["rt_rank"] * 10), 1, 10).astype(int)   # latency as a step function
+    f["log_rt"] = np.log(f["RT"].astype(float))                                   # and as a continuous value
     return f
 
 
@@ -176,6 +177,9 @@ def part_b(trials, features, rt_min=0.05, rt_max=2.0, min_pairs=50):
     h["prev_contrast_strength"] = h["prev_contrast"].astype(float)
     h["prior"] = h["probabilityLeft"].round(1)
     h["prev_wheel_hes"] = h["prev_wheel_hes"].astype(float)
+    # as a covariate (N3b): the median rank where the previous trial has no hesitation rank, with an indicator
+    h["prev_hes_missing"] = h["prev_wheel_hes"].isna().astype(int)
+    h["prev_wheel_hes_filled"] = h["prev_wheel_hes"].fillna(0.5)
     return h.sort_values(["eid", "trial"]).reset_index(drop=True)
 
 
@@ -190,10 +194,10 @@ TESTS = {
     "P2": dict(source="A", window="premove", kind="clf", target="choice_right",
                covs=("contrast_level", "prior"), cond=None, minimum=("n", 100)),
     "N1": dict(source="A", window="premove", kind="reg", target="wheel_hes",
-               covs=("stimulus", "choice", "error", "prior", "rt_decile", "prev_outcome"), cond=None,
+               covs=("stimulus", "choice", "error", "prior", "rt_decile", "log_rt", "prev_outcome"), cond=None,
                minimum=("n", 100)),
     "N2": dict(source="A", window="premove", kind="clf", target="error",
-               covs=("stimulus", "prior", "rt_decile", "prev_outcome", "choice"),
+               covs=("stimulus", "prior", "rt_decile", "log_rt", "prev_outcome", "choice"),
                cond="stim_side",
                minimum=("cross", 10)),
     "N3a_win": dict(source="B", subset=("prev_win", 1), window="iti", kind="clf", target="stay",
@@ -204,11 +208,13 @@ TESTS = {
                      covs=("prior", "prev_contrast_level", "history_consistency", "history_consistency_long",
                           "choice_history", "choice_history_long", "choice", "prev_choice"), cond="prev_choice",
                     minimum=("cross", 10)),
-    "N3b_win": dict(source="C", subset=("prev_win", 1), window="iti", kind="reg", target="prev_contrast_level",
-                    covs=("prior", "prev_choice", "prev_stim_side", "stay", "prev_wheel_hes"), cond=None,
+    "N3b_win": dict(source="B", subset=("prev_win", 1), window="iti", kind="reg", target="prev_contrast_level",
+                    covs=("prior", "prev_choice", "prev_stim_side", "stay", "prev_wheel_hes_filled", "prev_hes_missing"),
+                    cond=None,
                     minimum=("n", 100)),
-    "N3b_loss": dict(source="C", subset=("prev_win", 0), window="iti", kind="reg", target="prev_contrast_level",
-                     covs=("prior", "prev_choice", "prev_stim_side", "stay", "prev_wheel_hes"), cond=None,
+    "N3b_loss": dict(source="B", subset=("prev_win", 0), window="iti", kind="reg", target="prev_contrast_level",
+                     covs=("prior", "prev_choice", "prev_stim_side", "stay", "prev_wheel_hes_filled", "prev_hes_missing"),
+                    cond=None,
                      minimum=("n", 100)),
     "N3c": dict(source="C", window="iti", kind="reg", target="prev_wheel_hes",
                 covs=("prev_contrast_level", "prev_stim_side", "prev_choice", "prev_win", "prior", "stay"),
@@ -568,7 +574,7 @@ def balanced_accuracy(Y, Yhat, M):
         return 0.5 * (tp / p1 + tn / p0)
 
 
-def poisson_residuals(counts, Za, train, lam=1e-2, max_iter=50, tol=1e-6):
+def poisson_residuals(counts, Za, train, lam=1e-3, max_iter=50, tol=1e-6):
     """Per-unit Poisson regression (log link) of the counts on the design Za (with intercept), fitted on the
     rows in `train` with a small ridge penalty on the non-intercept coefficients; Pearson residuals
     (y - mu) / sqrt(mu) of every row. Side and choice that act as multiplicative gains on the firing rate
@@ -770,9 +776,14 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
     if extra_Z is not None:                       # SN-b: video movement covariates of the real session
         Zreal = np.column_stack([Zreal, extra_Z])
     cross = spec["kind"] == "clf" and spec["cond"] is not None
-    X, keep = preprocess(counts, Zreal, resid=not cross)
-    if cross and X is not None:          # cross-condition tests: raw counts, covariates removed per fold
+    X, keep = preprocess(counts, Zreal, resid=False)
+    if X is not None:
+        # covariates are removed by a Poisson regression per unit on the raw counts (multiplicative effects on
+        # the firing rate); in cross-condition tests within each fold (logit_cross), otherwise on all trials
         X = np.asarray(counts, float)[:, keep]
+        if not cross:
+            Za = np.column_stack([np.ones(len(X)), Zreal]) if Zreal.size else np.ones((len(X), 1))
+            X = poisson_residuals(X, Za, np.ones(len(X), bool))
     out = {"n": len(real_df), "units_in": int(counts.shape[1]), "units_used": int(keep.sum())}
     if X is None:
         out["status"] = "no active units"
@@ -1009,8 +1020,9 @@ def simulate_behaviour(n_mice=40, seed=1):
                     choice[i] = -1 if rng.random() < 1 / (1 + np.exp(-drive)) else 1
                     err = int(choice[i] != -side[i])
                     fb[i] = -1 if err else 1
-                    hes[i] = -1.2 * c[i] + 0.8 * err + rng.normal(0, 1)
-            rt = np.exp(np.log(0.28) + speed_m + 0.35 * hes + rng.normal(0, 0.3, n))
+                    incongruent = float(side[i] * (0.5 - pl[i]) < 0)      # stimulus against the block prior
+                    hes[i] = -1.2 * c[i] + 0.8 * err + 0.8 * incongruent - 1.5 * err * c[i] + rng.normal(0, 1)
+            rt = np.exp(np.log(0.28) + speed_m + 0.35 * hes + rng.normal(0, 0.7, n))
             rev = rng.poisson(0.6 * np.exp(0.3 * hes)).astype(float)
             exc = np.log1p(rng.gamma(1.0, 0.25 * np.exp(0.25 * hes)))
             nogo = choice == 0
@@ -1388,6 +1400,8 @@ def planted_from_rows(test, d, v):
 def simulated_check_session(test, eid, pool, t_session, n_units, delta, code, M, seed, region="SIM"):
     if code.startswith("mixed:"):       # realistic code with strong mixed side and choice coding
         code, region = "realistic", "MIXED"
+    elif "@" in code:                   # realistic code of a named region, e.g. "realistic@VISp"
+        code, region = code.split("@")
     """One simulated region in one real (or simulated) session: decode the test with its imposter null."""
     rng = np.random.default_rng(seed)
     s = pool.sessions[eid]
