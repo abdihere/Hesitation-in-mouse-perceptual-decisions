@@ -277,6 +277,22 @@ def design_matrix(df, covs):
     return Z[:, keep]
 
 
+SLOW_PERIOD = 50      # trials: slower changes over the session are removed in every decoding test
+
+
+def slow_basis(n, period=None):
+    """Cosine functions of trial order with periods from 2n down to `period` trials (n x K). Used as extra
+    covariates for the neural data and the targets: slow drifts of firing rate and of behaviour over a
+    session (engagement, satiety) are not trial-by-trial coding, and a session's own trials cover its end
+    while imposters are the first n trials of longer sessions, so their slow trends would not match."""
+    period = SLOW_PERIOD if period is None else period
+    if not period:
+        return np.zeros((n, 0))
+    K = int(2 * n // period)
+    t = (np.arange(n) + 0.5) / n
+    return np.column_stack([np.cos(np.pi * k * t) for k in range(1, K + 1)]) if K else np.zeros((n, 0))
+
+
 def residualize(Y, Z):
     """Residuals of Y (n x k) after OLS on [1, Z]."""
     Za = np.column_stack([np.ones(len(Y)), Z]) if Z.size else np.ones((len(Y), 1))
@@ -361,15 +377,20 @@ class ImposterPool:
         return d
 
 
-def stacked_targets(test, real_df, imp_dfs):
+def stacked_targets(test, real_df, imp_dfs, Zreal=None):
     """Target matrix (n x (1 + M)), condition matrix, for the real session and its imposters.
-    Continuous targets are residualized on each session's own covariates."""
+    Continuous targets are residualized on each session's own covariates, then all of them on the real
+    session's covariates Zreal: the neural data have those removed, so the real target and the imposter
+    targets must lie in the same space, or the imposters' scores spread less than the real score does
+    under the null and small p-values come too often."""
     spec = TESTS[test]
     dfs = [real_df] + list(imp_dfs)
     Y = np.column_stack([d[spec["target"]].to_numpy(float) for d in dfs])
     if spec["kind"] == "reg":
         for k, d in enumerate(dfs):
             Y[:, k] = residualize(Y[:, [k]], design_matrix(d, spec["covs"]))[:, 0]
+        if Zreal is not None:
+            Y = residualize(Y, Zreal)
     C = np.column_stack([d[spec["cond"]].to_numpy(float) for d in dfs]) if spec["cond"] else None
     return Y, C
 
@@ -772,7 +793,7 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
     Returns a dict with the real score, the null scores, p, the null-corrected score, and for N2 the
     N2b correlation and its null."""
     spec = TESTS[test]
-    Zreal = design_matrix(real_df, spec["covs"])
+    Zreal = np.column_stack([design_matrix(real_df, spec["covs"]), slow_basis(len(real_df))])
     if extra_Z is not None:                       # SN-b: video movement covariates of the real session
         Zreal = np.column_stack([Zreal, extra_Z])
     cross = spec["kind"] == "clf" and spec["cond"] is not None
@@ -788,9 +809,7 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
     if X is None:
         out["status"] = "no active units"
         return out
-    Y, C = stacked_targets(test, real_df, imp_dfs)
-    if extra_Z is not None and spec["kind"] == "reg":
-        Y[:, 0] = residualize(real_df[[spec["target"]]].to_numpy(float), Zreal)[:, 0]
+    Y, C = stacked_targets(test, real_df, imp_dfs, Zreal)     # Zreal includes SN-b's video covariates
     n = len(real_df)
     inner = fold_ids(n, N_INNER, seed + 1)
     conv = np.ones(Y.shape[1], bool)
@@ -823,9 +842,13 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
 
 def n2b(eta_real, real_df, imp_dfs):
     """N2b: Spearman correlation of the decoded log-odds of an error with the wheel-hesitation rank, both
-    with the N2 covariates regressed out (each session's own); null with the imposters' hesitation ranks."""
+    with the N2 covariates regressed out; null with the imposters' hesitation ranks. As in stacked_targets,
+    an imposter's ranks have its own covariates removed and then the real session's (with its slow changes)."""
+    Zr = np.column_stack([design_matrix(real_df, TESTS["N2"]["covs"]), slow_basis(len(real_df))])
+
     def resid_rank(v, d):
-        return stats.rankdata(residualize(v[:, None], design_matrix(d, TESTS["N2"]["covs"]))[:, 0])
+        r = residualize(v[:, None], design_matrix(d, TESTS["N2"]["covs"]))
+        return stats.rankdata(residualize(r, Zr)[:, 0])
     e = resid_rank(eta_real, real_df)
     rho = [np.corrcoef(e, resid_rank(real_df["wheel_hes"].to_numpy(float), real_df))[0, 1]]
     for d in imp_dfs:

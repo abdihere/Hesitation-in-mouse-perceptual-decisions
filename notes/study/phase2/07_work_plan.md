@@ -26,7 +26,7 @@ The order matters: the plan is registered after the code works on simulated data
 
 Spike times are needed only to count spikes in the windows. Notebook 06 loads one insertion at a time, writes the binned counts (a few megabytes per session) to `datasets/derived/neural/`, records checksums in `datasets/MANIFEST_neural.sha256`, and deletes the downloaded spike files afterwards.
 
-The imposter nulls dominate the computing time: each region-session needs M + 1 decoding runs. The decoders fit the real target and all imposter targets at once, which makes this affordable: on two CPU cores, a cross-condition test of one region-session with 20 units and M = 200 takes a few seconds, a ridge test a fraction of a second. Notebook 07 runs sessions in parallel and, in real mode, keeps each finished run in `results/analysis/real/phase2/partial/`, so that it can be resumed. The synthetic run of step 2 (notebooks 06–09 with the default sizes) takes two to three hours on two cores and under an hour on eight.
+The imposter nulls dominate the computing time: each region-session needs M + 1 decoding runs. The decoders fit the real target and all imposter targets at once, which makes this affordable: on two CPU cores, a cross-condition test of one region-session with 20 units and M = 200 takes a few seconds, a ridge test a fraction of a second. Notebook 07 runs sessions in parallel and, in real mode, keeps each finished run in `results/analysis/real/phase2/partial/`, so that it can be resumed. The synthetic run of step 2 (notebooks 06–09 with the default sizes) takes three to four hours on two cores and about an hour on eight.
 
 ## Registration
 
