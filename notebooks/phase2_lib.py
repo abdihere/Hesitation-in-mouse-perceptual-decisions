@@ -17,6 +17,7 @@ The decoders are written for many targets at once (the real target and all impos
 the neural data), which makes the imposter null affordable. Their results agree with scikit-learn's
 Ridge and LogisticRegression on single targets (checked in notebook 07, section 1).
 """
+
 import os
 import numpy as np
 import pandas as pd
@@ -33,22 +34,22 @@ CONTROL_REGION = {"P1": "VISp", "P2": "GRN"}
 P2_FALLBACK = "MRN"
 CONTRASTS = np.array([0.0, 0.0625, 0.125, 0.25, 1.0])
 
-MIN_UNITS_SESSION = 5          # units of a region in a session (SN-d: 10)
+MIN_UNITS_SESSION = 5  # units of a region in a session (SN-d: 10)
 MIN_SESSIONS_REGION = 2
 MIN_UNITS_REGION = 20
-SILENT_SHARE = 0.95            # units with no spike on more than this share of a test's trials are dropped
+SILENT_SHARE = 0.95  # units with no spike on more than this share of a test's trials are dropped
 ALPHAS = np.logspace(-3, 3, 7)  # ridge penalties; for logistic regression C = 1 / alpha
-CS = 1.0 / ALPHAS[::-1]         # logistic C values, from strongest to weakest penalty
+CS = 1.0 / ALPHAS[::-1]  # logistic C values, from strongest to weakest penalty
 N_OUTER, N_INNER = 5, 3
 
 # 50 ms bins, aligned to the first wheel movement and to stimulus onset
 BIN = 0.05
-MOV_EDGES = np.round(np.arange(-0.30, 0.2001, BIN), 3)     # 10 bins, -300 to +200 ms
-STIM_EDGES = np.round(np.arange(-1.00, 0.1001, BIN), 3)    # 22 bins, -1000 to +100 ms
+MOV_EDGES = np.round(np.arange(-0.30, 0.2001, BIN), 3)  # 10 bins, -300 to +200 ms
+STIM_EDGES = np.round(np.arange(-1.00, 0.1001, BIN), 3)  # 22 bins, -1000 to +100 ms
 WINDOWS = {
-    "premove": ("mov", -0.10, 0.00),    # N1, N2, P2
-    "stim": ("stim", 0.00, 0.10),       # P1
-    "iti": ("stim", -0.60, -0.10),      # N3
+    "premove": ("mov", -0.10, 0.00),  # N1, N2, P2
+    "stim": ("stim", 0.00, 0.10),  # P1
+    "iti": ("stim", -0.60, -0.10),  # N3
     "iti_short": ("stim", -0.40, -0.10),  # SN-e
 }
 
@@ -81,12 +82,12 @@ def sliding_windows(align, t_start, t_stop, width=0.10, step=0.05):
 
 def window_counts(sess, window, units, rows=None):
     """Spike counts (trials x units) of a window, from the binned counts of a session file."""
-    if isinstance(window, tuple):            # (align, slice) for sliding windows
+    if isinstance(window, tuple):  # (align, slice) for sliding windows
         align, sl = window
     else:
         align, sl = window_bins(window)
     arr = sess["mov"] if align == "mov" else sess["stim"]
-    x = arr[units][:, :, sl].sum(axis=2, dtype=np.int32).T     # (n_trials, n_units)
+    x = arr[units][:, :, sl].sum(axis=2, dtype=np.int32).T  # (n_trials, n_units)
     return x if rows is None else x[rows]
 
 
@@ -104,8 +105,10 @@ def _session_ranks(f):
     f["reversal_rank"] = g["wheel_reversals"].rank(pct=True)
     f["excess_path_rank"] = g["wheel_excess_path"].rank(pct=True)
     f["wheel_hes"] = f[["reversal_rank", "excess_path_rank"]].mean(axis=1)
-    f["rt_decile"] = np.clip(np.ceil(f["rt_rank"] * 10), 1, 10).astype(int)   # latency as a step function
-    f["log_rt"] = np.log(f["RT"].astype(float))                                   # and as a continuous value
+    f["rt_decile"] = np.clip(np.ceil(f["rt_rank"] * 10), 1, 10).astype(
+        int
+    )  # latency as a step function
+    f["log_rt"] = np.log(f["RT"].astype(float))  # and as a continuous value
     return f
 
 
@@ -113,26 +116,44 @@ def part_a(trials, features, rt_min=0.05, rt_max=2.0, min_trials=50):
     """Part A trial set of phase 1 (notebook 03): go trials with valid feedback, latency in range,
     block prior and stimulus side defined, both wheel features; sessions with >= min_trials trials.
     Ranks are within session on this set."""
-    f = features[features["choice"].isin([-1, 1]) & features["feedbackType"].isin([-1, 1])
-                 & features["RT"].between(rt_min, rt_max) & features["probabilityLeft"].notna()
-                 & (features["stim_side"] != 0)].dropna(subset=["wheel_reversals", "wheel_excess_path"]).copy()
+    f = (
+        features[
+            features["choice"].isin([-1, 1])
+            & features["feedbackType"].isin([-1, 1])
+            & features["RT"].between(rt_min, rt_max)
+            & features["probabilityLeft"].notna()
+            & (features["stim_side"] != 0)
+        ]
+        .dropna(subset=["wheel_reversals", "wheel_excess_path"])
+        .copy()
+    )
     counts = f["eid"].value_counts()
     f = f[f["eid"].isin(counts[counts >= min_trials].index)].copy()
     f = _session_ranks(f)
     f["error"] = (f["feedbackType"] == -1).astype(int)
     f["stim_right"] = (f["stim_side"] == 1).astype(int)
-    f["choice_right"] = (f["choice"] == -1).astype(int)       # choice -1 brings a right stimulus to the centre
+    f["choice_right"] = (f["choice"] == -1).astype(
+        int
+    )  # choice -1 brings a right stimulus to the centre
     f["contrast_level"] = contrast_level(f["contrast"])
-    f["stimulus"] = f["stim_side"].astype(int) * (f["contrast_level"] + 1)     # side x contrast, 10 categories
+    f["stimulus"] = f["stim_side"].astype(int) * (
+        f["contrast_level"] + 1
+    )  # side x contrast, 10 categories
     f["contrast_strength"] = f["contrast"].astype(float)
     f["prior"] = f["probabilityLeft"].round(1)
-    times = [c for c in ("stimOn_times", "firstMovement_times", "feedback_times") if c in trials.columns]
+    times = [
+        c for c in ("stimOn_times", "firstMovement_times", "feedback_times") if c in trials.columns
+    ]
     if times and not set(times) <= set(f.columns):
         f = f.merge(trials[["eid", "trial"] + times], on=["eid", "trial"], how="left")
     # outcome of the previous trial: 1 rewarded, 0 not rewarded, -1 no previous go trial with feedback
     t = trials.sort_values(["eid", "trial"])[["eid", "trial", "choice", "feedbackType"]].copy()
     prev = t.groupby("eid")[["trial", "choice", "feedbackType"]].shift(1)
-    valid = (prev["trial"] == t["trial"] - 1) & prev["choice"].isin([-1, 1]) & prev["feedbackType"].isin([-1, 1])
+    valid = (
+        (prev["trial"] == t["trial"] - 1)
+        & prev["choice"].isin([-1, 1])
+        & prev["feedbackType"].isin([-1, 1])
+    )
     t["prev_outcome"] = np.where(valid, (prev["feedbackType"] == 1).astype(int), -1)
     f = f.merge(t[["eid", "trial", "prev_outcome"]], on=["eid", "trial"], how="left")
     f["prev_outcome"] = f["prev_outcome"].fillna(-1).astype(int)
@@ -145,14 +166,38 @@ def part_b(trials, features, rt_min=0.05, rt_max=2.0, min_pairs=50):
     prev_wheel_hes is the wheel-hesitation rank of trial t-1 (Part C), ranked within session on the
     trials in the latency window with both wheel features."""
     t = trials.sort_values(["eid", "trial"]).reset_index(drop=True)
-    keep = ["eid", "subject", "trial", "choice", "feedbackType", "stim_side", "contrast", "probabilityLeft"]
+    keep = [
+        "eid",
+        "subject",
+        "trial",
+        "choice",
+        "feedbackType",
+        "stim_side",
+        "contrast",
+        "probabilityLeft",
+    ]
     keep += [c for c in ("stimOn_times", "feedback_times") if c in t.columns]
     t = t[keep].copy()
-    f = features[features["choice"].isin([-1, 1]) & features["feedbackType"].isin([-1, 1])
-                 & features["RT"].between(rt_min, rt_max)].dropna(subset=["wheel_reversals", "wheel_excess_path"]).copy()
+    f = (
+        features[
+            features["choice"].isin([-1, 1])
+            & features["feedbackType"].isin([-1, 1])
+            & features["RT"].between(rt_min, rt_max)
+        ]
+        .dropna(subset=["wheel_reversals", "wheel_excess_path"])
+        .copy()
+    )
     f = _session_ranks(f)[["eid", "trial", "wheel_hes"]]
     t = t.merge(f, on=["eid", "trial"], how="left")
-    prev_cols = ["trial", "choice", "feedbackType", "stim_side", "contrast", "probabilityLeft", "wheel_hes"]
+    prev_cols = [
+        "trial",
+        "choice",
+        "feedbackType",
+        "stim_side",
+        "contrast",
+        "probabilityLeft",
+        "wheel_hes",
+    ]
     prev_cols += [c for c in ("feedback_times",) if c in t.columns]
     prev = t.groupby("eid")[prev_cols].shift(1).add_prefix("prev_")
     # strength of the choice history: how many of trials t-2..t-6 had the same choice as trial t-1
@@ -160,15 +205,24 @@ def part_b(trials, features, rt_min=0.05, rt_max=2.0, min_pairs=50):
     c1 = g.shift(1)
     same = sum(((g.shift(k) == c1) & c1.isin([-1, 1])).astype(int) for k in range(2, 7))
     t["history_consistency"] = same
-    t["history_consistency_long"] = sum(((g.shift(k) == c1) & c1.isin([-1, 1])).astype(int) for k in range(7, 17))
+    t["history_consistency_long"] = sum(
+        ((g.shift(k) == c1) & c1.isin([-1, 1])).astype(int) for k in range(7, 17)
+    )
     # side of the choice history (left/right), over trials t-1..t-10 and t-11..t-20
     t["choice_history"] = sum(g.shift(k).fillna(0) for k in range(1, 11)) / 10
     t["choice_history_long"] = sum(g.shift(k).fillna(0) for k in range(11, 21)) / 10
     h = pd.concat([t, prev], axis=1)
-    h = h[h["choice"].isin([-1, 1]) & h["feedbackType"].isin([-1, 1]) & (h["stim_side"] != 0)
-          & h["prev_choice"].isin([-1, 1]) & h["prev_feedbackType"].isin([-1, 1]) & (h["prev_stim_side"] != 0)
-          & (h["prev_trial"] == h["trial"] - 1) & h["probabilityLeft"].notna()
-          & h["prev_probabilityLeft"].notna()].copy()
+    h = h[
+        h["choice"].isin([-1, 1])
+        & h["feedbackType"].isin([-1, 1])
+        & (h["stim_side"] != 0)
+        & h["prev_choice"].isin([-1, 1])
+        & h["prev_feedbackType"].isin([-1, 1])
+        & (h["prev_stim_side"] != 0)
+        & (h["prev_trial"] == h["trial"] - 1)
+        & h["probabilityLeft"].notna()
+        & h["prev_probabilityLeft"].notna()
+    ].copy()
     counts = h["eid"].value_counts()
     h = h[h["eid"].isin(counts[counts >= min_pairs].index)].copy()
     h["stay"] = (h["choice"] == h["prev_choice"]).astype(int)
@@ -189,58 +243,186 @@ def part_b(trials, features, rt_min=0.05, rt_max=2.0, min_pairs=50):
 # source A: Part A trials; B: Part B pairs; C: Part B pairs whose previous trial has a hesitation rank.
 # kind reg: ridge, out-of-fold R2; clf: logistic, balanced accuracy (cross-condition if cond is set).
 TESTS = {
-    "P1": dict(source="A", window="stim", kind="clf", target="stim_right",
-               covs=("contrast_level", "prior"), cond=None, minimum=("n", 100)),
-    "P2": dict(source="A", window="premove", kind="clf", target="choice_right",
-               covs=("contrast_level", "prior"), cond=None, minimum=("n", 100)),
-    "N1": dict(source="A", window="premove", kind="reg", target="wheel_hes",
-               covs=("stimulus", "choice", "error", "prior", "rt_decile", "log_rt", "prev_outcome"), cond=None,
-               minimum=("n", 100)),
-    "N2": dict(source="A", window="premove", kind="clf", target="error",
-               covs=("stimulus", "prior", "rt_decile", "log_rt", "prev_outcome", "choice"),
-               cond="stim_side",
-               minimum=("cross", 10)),
-    "N3a_win": dict(source="B", subset=("prev_win", 1), window="iti", kind="clf", target="stay",
-                    covs=("prior", "prev_contrast_level", "history_consistency", "history_consistency_long",
-                          "choice_history", "choice_history_long", "choice", "prev_choice"), cond="prev_choice",
-                    minimum=("cross", 10)),
-    "N3a_loss": dict(source="B", subset=("prev_win", 0), window="iti", kind="clf", target="stay",
-                     covs=("prior", "prev_contrast_level", "history_consistency", "history_consistency_long",
-                          "choice_history", "choice_history_long", "choice", "prev_choice"), cond="prev_choice",
-                    minimum=("cross", 10)),
-    "N3b_win": dict(source="B", subset=("prev_win", 1), window="iti", kind="reg", target="prev_contrast_level",
-                    covs=("prior", "prev_choice", "prev_stim_side", "stay", "prev_wheel_hes_filled", "prev_hes_missing"),
-                    cond=None,
-                    minimum=("n", 100)),
-    "N3b_loss": dict(source="B", subset=("prev_win", 0), window="iti", kind="reg", target="prev_contrast_level",
-                     covs=("prior", "prev_choice", "prev_stim_side", "stay", "prev_wheel_hes_filled", "prev_hes_missing"),
-                    cond=None,
-                     minimum=("n", 100)),
-    "N3c": dict(source="C", window="iti", kind="reg", target="prev_wheel_hes",
-                covs=("prev_contrast_level", "prev_stim_side", "prev_choice", "prev_win", "prior", "stay"),
-                cond=None, minimum=("n", 100)),
+    "P1": dict(
+        source="A",
+        window="stim",
+        kind="clf",
+        target="stim_right",
+        covs=("contrast_level", "prior"),
+        cond=None,
+        minimum=("n", 100),
+    ),
+    "P2": dict(
+        source="A",
+        window="premove",
+        kind="clf",
+        target="choice_right",
+        covs=("contrast_level", "prior"),
+        cond=None,
+        minimum=("n", 100),
+    ),
+    "N1": dict(
+        source="A",
+        window="premove",
+        kind="reg",
+        target="wheel_hes",
+        covs=("stimulus", "choice", "error", "prior", "rt_decile", "log_rt", "prev_outcome"),
+        cond=None,
+        minimum=("n", 100),
+    ),
+    "N2": dict(
+        source="A",
+        window="premove",
+        kind="clf",
+        target="error",
+        covs=("stimulus", "prior", "rt_decile", "log_rt", "prev_outcome", "choice"),
+        cond="stim_side",
+        minimum=("cross", 10),
+    ),
+    "N3a_win": dict(
+        source="B",
+        subset=("prev_win", 1),
+        window="iti",
+        kind="clf",
+        target="stay",
+        covs=(
+            "prior",
+            "prev_contrast_level",
+            "history_consistency",
+            "history_consistency_long",
+            "choice_history",
+            "choice_history_long",
+            "choice",
+            "prev_choice",
+        ),
+        cond="prev_choice",
+        minimum=("cross", 10),
+    ),
+    "N3a_loss": dict(
+        source="B",
+        subset=("prev_win", 0),
+        window="iti",
+        kind="clf",
+        target="stay",
+        covs=(
+            "prior",
+            "prev_contrast_level",
+            "history_consistency",
+            "history_consistency_long",
+            "choice_history",
+            "choice_history_long",
+            "choice",
+            "prev_choice",
+        ),
+        cond="prev_choice",
+        minimum=("cross", 10),
+    ),
+    "N3b_win": dict(
+        source="B",
+        subset=("prev_win", 1),
+        window="iti",
+        kind="reg",
+        target="prev_contrast_level",
+        covs=(
+            "prior",
+            "prev_choice",
+            "prev_stim_side",
+            "stay",
+            "prev_wheel_hes_filled",
+            "prev_hes_missing",
+        ),
+        cond=None,
+        minimum=("n", 100),
+    ),
+    "N3b_loss": dict(
+        source="B",
+        subset=("prev_win", 0),
+        window="iti",
+        kind="reg",
+        target="prev_contrast_level",
+        covs=(
+            "prior",
+            "prev_choice",
+            "prev_stim_side",
+            "stay",
+            "prev_wheel_hes_filled",
+            "prev_hes_missing",
+        ),
+        cond=None,
+        minimum=("n", 100),
+    ),
+    "N3c": dict(
+        source="C",
+        window="iti",
+        kind="reg",
+        target="prev_wheel_hes",
+        covs=("prev_contrast_level", "prev_stim_side", "prev_choice", "prev_win", "prior", "stay"),
+        cond=None,
+        minimum=("n", 100),
+    ),
 }
 PRIMARY = ["N1", "N2", "N3a_win", "N3a_loss", "N3b_win", "N3b_loss"]
 SECONDARY_DECODING = ["N2b", "N3c"]
 CONTROLS = ["P1", "P2"]
-CATEGORICAL = {"contrast_level", "stimulus", "prior", "prev_contrast_level", "rt_decile", "prev_outcome",
-               "history_consistency"}
+CATEGORICAL = {
+    "contrast_level",
+    "stimulus",
+    "prior",
+    "prev_contrast_level",
+    "rt_decile",
+    "prev_outcome",
+    "history_consistency",
+}
 
 # Encoding models (secondary). 'design' terms: names of columns, 'a:b' for a product.
 ENCODING = {
-    "N1_enc": dict(source="A", window="premove",
-                   terms=["wheel_hes", "C:rt_decile", "C:stimulus", "choice", "error", "C:prior",
-                          "C:prev_outcome"],
-                   tested="wheel_hes", rule="p", minimum=dict(n=100)),
-    "N2_enc": dict(source="A", window="premove",
-                   terms=["contrast_strength", "error", "contrast_strength:error", "stim_side", "choice",
-                          "C:prior", "C:rt_decile", "C:prev_outcome"],
-                   tested="contrast_strength:error", rule="confidence", minimum=dict(n=100, ones=("error", 10))),
-    "N3_enc": dict(source="B", window="iti",
-                   terms=["prev_win", "prev_contrast_strength", "prev_win:prev_contrast_strength", "prev_choice",
-                          "C:prior"],
-                   tested="prev_win:prev_contrast_strength", rule="p",
-                   minimum=dict(n=100, ones=("prev_win", 10), zeros=("prev_win", 10))),
+    "N1_enc": dict(
+        source="A",
+        window="premove",
+        terms=[
+            "wheel_hes",
+            "C:rt_decile",
+            "C:stimulus",
+            "choice",
+            "error",
+            "C:prior",
+            "C:prev_outcome",
+        ],
+        tested="wheel_hes",
+        rule="p",
+        minimum=dict(n=100),
+    ),
+    "N2_enc": dict(
+        source="A",
+        window="premove",
+        terms=[
+            "contrast_strength",
+            "error",
+            "contrast_strength:error",
+            "stim_side",
+            "choice",
+            "C:prior",
+            "C:rt_decile",
+            "C:prev_outcome",
+        ],
+        tested="contrast_strength:error",
+        rule="confidence",
+        minimum=dict(n=100, ones=("error", 10)),
+    ),
+    "N3_enc": dict(
+        source="B",
+        window="iti",
+        terms=[
+            "prev_win",
+            "prev_contrast_strength",
+            "prev_win:prev_contrast_strength",
+            "prev_choice",
+            "C:prior",
+        ],
+        tested="prev_win:prev_contrast_strength",
+        rule="p",
+        minimum=dict(n=100, ones=("prev_win", 10), zeros=("prev_win", 10)),
+    ),
 }
 
 
@@ -277,7 +459,7 @@ def design_matrix(df, covs):
     return Z[:, keep]
 
 
-SLOW_PERIOD = 50      # trials: slower changes over the session are removed in every decoding test
+SLOW_PERIOD = 50  # trials: slower changes over the session are removed in every decoding test
 
 
 def slow_basis(n, period=None):
@@ -290,7 +472,9 @@ def slow_basis(n, period=None):
         return np.zeros((n, 0))
     K = int(2 * n // period)
     t = (np.arange(n) + 0.5) / n
-    return np.column_stack([np.cos(np.pi * k * t) for k in range(1, K + 1)]) if K else np.zeros((n, 0))
+    return (
+        np.column_stack([np.cos(np.pi * k * t) for k in range(1, K + 1)]) if K else np.zeros((n, 0))
+    )
 
 
 def residualize(Y, Z):
@@ -329,7 +513,9 @@ class ImposterPool:
             need = {c for t in need for c in t.split(":")}
             need |= {m[0] for k, m in self.spec["minimum"].items() if k in ("ones", "zeros")}
         else:
-            need = {self.spec["target"], *self.spec["covs"]} | ({self.spec["cond"]} if self.spec["cond"] else set())
+            need = {self.spec["target"], *self.spec["covs"]} | (
+                {self.spec["cond"]} if self.spec["cond"] else set()
+            )
             need |= {"wheel_hes", "contrast_level"}
         keep = [c for c in ["eid", "subject", "trial", *sorted(need)] if c in table.columns]
         table = table[keep]
@@ -357,8 +543,11 @@ class ImposterPool:
         return meets_minimum(self.spec["minimum"], s["y"][:n], cond)
 
     def candidates(self, eid, subject, n):
-        return [e for e, s in self.sessions.items()
-                if e != eid and s["subject"] != subject and s["n"] >= n and self._meets(s, n)]
+        return [
+            e
+            for e, s in self.sessions.items()
+            if e != eid and s["subject"] != subject and s["n"] >= n and self._meets(s, n)
+        ]
 
     def draw(self, eid, subject, n, M, rng, min_imposters=50):
         cand = self.candidates(eid, subject, n)
@@ -422,7 +611,9 @@ def fold_ids(n, k, seed, y=None):
     if y is None:
         splitter = KFold(n_splits=k, shuffle=True, random_state=seed).split(np.zeros(n))
     else:
-        splitter = StratifiedKFold(n_splits=k, shuffle=True, random_state=seed).split(np.zeros(n), y)
+        splitter = StratifiedKFold(n_splits=k, shuffle=True, random_state=seed).split(
+            np.zeros(n), y
+        )
     for f, (_, te) in enumerate(splitter):
         ids[te] = f
     return ids
@@ -443,7 +634,7 @@ def _ridge_predict_all(Xtr, Ytr, Xte, alphas):
     BV = Bm @ Vt.T
     out = np.empty((len(alphas), Xte.shape[0], Ytr.shape[1]))
     for i, a in enumerate(alphas):
-        out[i] = BV @ ((s / (s ** 2 + a))[:, None] * UtY) + ym
+        out[i] = BV @ ((s / (s**2 + a))[:, None] * UtY) + ym
     return out
 
 
@@ -476,7 +667,7 @@ def ridge_cv(X, Y, outer, inner, alphas=ALPHAS):
 # --------------------------------------------------------------------------------------------
 def _logit_obj(Xa, Y, W, pen, B):
     eta = Xa @ B.T
-    return (W * (np.logaddexp(0, eta) - Y * eta)).sum(axis=0) + 0.5 * (pen * B ** 2).sum(axis=1)
+    return (W * (np.logaddexp(0, eta) - Y * eta)).sum(axis=0) + 0.5 * (pen * B**2).sum(axis=1)
 
 
 def logit_batch(X, Y, W, lam, B0=None, max_iter=100, tol=1e-6, chunk=256):
@@ -546,8 +737,8 @@ def masked_sd(X, M):
     Mf = M.astype(float)
     nk = Mf.sum(axis=0)[:, None]
     m1 = (Mf.T @ X) / nk
-    m2 = (Mf.T @ X ** 2) / nk
-    sd = np.sqrt(np.clip(m2 - m1 ** 2, 0, None))
+    m2 = (Mf.T @ X**2) / nk
+    sd = np.sqrt(np.clip(m2 - m1**2, 0, None))
     sd[sd == 0] = 1.0
     return sd
 
@@ -568,18 +759,24 @@ def logit_fit_select(X, Y, T, inner, Cs=CS, max_iter=100):
         sd = masked_sd(X, tr)
         B = None
         for i, C in enumerate(Cs):
-            B, conv = logit_batch(X, Y, W, sd ** 2 / C, B0=B, max_iter=max_iter)
+            B, conv = logit_batch(X, Y, W, sd**2 / C, B0=B, max_iter=max_iter)
             n_nonconv += ~conv
             eta = Xa @ B.T
             loss[i] += (Wv * (np.logaddexp(0, eta) - Y * eta)).sum(axis=0)
     best = np.argmin(loss, axis=0)
     W = balanced_weights(Y, T)
     sd = masked_sd(X, T)
-    B, conv = logit_batch(X, Y, W, sd ** 2 / Cs[best][:, None], max_iter=max_iter)
-    if not conv.all():          # contingency: raise the iteration limit tenfold for those columns
+    B, conv = logit_batch(X, Y, W, sd**2 / Cs[best][:, None], max_iter=max_iter)
+    if not conv.all():  # contingency: raise the iteration limit tenfold for those columns
         bad = np.flatnonzero(~conv)
-        B2, conv2 = logit_batch(X, Y[:, bad], W[:, bad], (sd ** 2 / Cs[best][:, None])[bad],
-                                B0=B[bad], max_iter=10 * max_iter)
+        B2, conv2 = logit_batch(
+            X,
+            Y[:, bad],
+            W[:, bad],
+            (sd**2 / Cs[best][:, None])[bad],
+            B0=B[bad],
+            max_iter=10 * max_iter,
+        )
         B[bad] = B2
         conv[bad] = conv2
     return B, conv, Cs[best]
@@ -612,7 +809,7 @@ def poisson_residuals(counts, Za, train, lam=1e-3, max_iter=50, tol=1e-6):
 
     def obj(Bc, cols):
         eta = np.clip(Zt @ Bc.T, -20, 10)
-        return (np.exp(eta) - Yt[:, cols] * eta).sum(axis=0) + 0.5 * (pen * Bc ** 2).sum(axis=1)
+        return (np.exp(eta) - Yt[:, cols] * eta).sum(axis=0) + 0.5 * (pen * Bc**2).sum(axis=1)
 
     allc = np.arange(U)
     f = obj(B, allc)
@@ -703,6 +900,7 @@ LASSO_ALPHAS = np.logspace(-4, 0, 7)
 
 def sklearn_version():
     import sklearn
+
     return tuple(int(x) for x in sklearn.__version__.split(".")[:2])
 
 
@@ -710,10 +908,12 @@ def _l1_logistic(C):
     """L1 logistic regression with inverse penalty C, in the form each scikit-learn version expects:
     1.10 replaced C by alpha = 1 / C and liblinear by newton-cd; 1.8 replaced penalty='l1' by l1_ratio=1."""
     from sklearn.linear_model import LogisticRegression
+
     v = sklearn_version()
     if v >= (1, 10):
-        return LogisticRegression(alpha=1.0 / C, l1_ratio=1.0, solver="newton-cd", class_weight="balanced",
-                                  max_iter=5000)
+        return LogisticRegression(
+            alpha=1.0 / C, l1_ratio=1.0, solver="newton-cd", class_weight="balanced", max_iter=5000
+        )
     if v >= (1, 8):
         return LogisticRegression(l1_ratio=1.0, C=C, solver="liblinear", class_weight="balanced")
     return LogisticRegression(penalty="l1", C=C, solver="liblinear", class_weight="balanced")
@@ -725,6 +925,7 @@ def l1_scores(kind, X, Y, Cond, outer, inner, cross, Z=None):
     from sklearn.pipeline import make_pipeline
     import warnings
     from sklearn.exceptions import ConvergenceWarning
+
     K = Y.shape[1]
     out = np.zeros(K)
     with warnings.catch_warnings():
@@ -739,12 +940,19 @@ def l1_scores(kind, X, Y, Cond, outer, inner, cross, Z=None):
                     for g in np.unique(inner):
                         itr, iva = tr & (inner != g), tr & (inner == g)
                         for i, a in enumerate(LASSO_ALPHAS):
-                            m = make_pipeline(StandardScaler(), Lasso(alpha=a, max_iter=5000)).fit(X[itr], y[itr])
+                            m = make_pipeline(StandardScaler(), Lasso(alpha=a, max_iter=5000)).fit(
+                                X[itr], y[itr]
+                            )
                             err[i] += ((m.predict(X[iva]) - y[iva]) ** 2).sum()
                     a = LASSO_ALPHAS[len(err) - 1 - np.argmin(err[::-1])]
-                    pred[te] = make_pipeline(StandardScaler(), Lasso(alpha=a, max_iter=5000)).fit(X[tr], y[tr]).predict(X[te])
+                    pred[te] = (
+                        make_pipeline(StandardScaler(), Lasso(alpha=a, max_iter=5000))
+                        .fit(X[tr], y[tr])
+                        .predict(X[te])
+                    )
                 out[k] = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()
             else:
+
                 def fit_pred(tr_mask, te_mask):
                     loss = np.zeros(len(CS))
                     for g in np.unique(inner):
@@ -754,15 +962,24 @@ def l1_scores(kind, X, Y, Cond, outer, inner, cross, Z=None):
                         for i, C in enumerate(CS):
                             m = make_pipeline(StandardScaler(), _l1_logistic(C)).fit(X[itr], y[itr])
                             pr = np.clip(m.predict_proba(X[iva])[:, 1], 1e-9, 1 - 1e-9)
-                            wv = balanced_weights(y[iva][:, None], np.ones((iva.sum(), 1), bool))[:, 0]
-                            loss[i] += -(wv * (y[iva] * np.log(pr) + (1 - y[iva]) * np.log(1 - pr))).sum()
+                            wv = balanced_weights(y[iva][:, None], np.ones((iva.sum(), 1), bool))[
+                                :, 0
+                            ]
+                            loss[i] += -(
+                                wv * (y[iva] * np.log(pr) + (1 - y[iva]) * np.log(1 - pr))
+                            ).sum()
                     C = CS[np.argmin(loss)]
                     m = make_pipeline(StandardScaler(), _l1_logistic(C)).fit(X[tr_mask], y[tr_mask])
                     return m.predict(X[te_mask])
+
                 if cross:
                     c = Cond[:, k]
                     yh = np.zeros(len(y))
-                    Za = np.column_stack([np.ones(len(y)), Z]) if Z is not None and Z.size else np.ones((len(y), 1))
+                    Za = (
+                        np.column_stack([np.ones(len(y)), Z])
+                        if Z is not None and Z.size
+                        else np.ones((len(y), 1))
+                    )
                     X0 = X
                     for f in np.unique(outer):
                         trf, tef = outer != f, outer == f
@@ -772,14 +989,25 @@ def l1_scores(kind, X, Y, Cond, outer, inner, cross, Z=None):
                             if te.sum():
                                 yh[te] = fit_pred(tr, te)
                     X = X0
-                    out[k] = sum(balanced_accuracy(y[c == a][:, None], yh[c == a][:, None], np.ones(((c == a).sum(), 1), bool))[0]
-                                 for a in (-1.0, 1.0)) / 2
+                    out[k] = (
+                        sum(
+                            balanced_accuracy(
+                                y[c == a][:, None],
+                                yh[c == a][:, None],
+                                np.ones(((c == a).sum(), 1), bool),
+                            )[0]
+                            for a in (-1.0, 1.0)
+                        )
+                        / 2
+                    )
                 else:
                     yh = np.zeros(len(y))
                     for f in np.unique(outer):
                         tr, te = outer != f, outer == f
                         yh[te] = fit_pred(tr, te)
-                    out[k] = balanced_accuracy(y[:, None], yh[:, None], np.ones((len(y), 1), bool))[0]
+                    out[k] = balanced_accuracy(y[:, None], yh[:, None], np.ones((len(y), 1), bool))[
+                        0
+                    ]
     return out
 
 
@@ -794,7 +1022,7 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
     N2b correlation and its null."""
     spec = TESTS[test]
     Zreal = np.column_stack([design_matrix(real_df, spec["covs"]), slow_basis(len(real_df))])
-    if extra_Z is not None:                       # SN-b: video movement covariates of the real session
+    if extra_Z is not None:  # SN-b: video movement covariates of the real session
         Zreal = np.column_stack([Zreal, extra_Z])
     cross = spec["kind"] == "clf" and spec["cond"] is not None
     X, keep = preprocess(counts, Zreal, resid=False)
@@ -809,7 +1037,7 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
     if X is None:
         out["status"] = "no active units"
         return out
-    Y, C = stacked_targets(test, real_df, imp_dfs, Zreal)     # Zreal includes SN-b's video covariates
+    Y, C = stacked_targets(test, real_df, imp_dfs, Zreal)  # Zreal includes SN-b's video covariates
     n = len(real_df)
     inner = fold_ids(n, N_INNER, seed + 1)
     conv = np.ones(Y.shape[1], bool)
@@ -820,7 +1048,9 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
         elif spec["cond"]:
             scores = l1_scores("clf", X, Y, C, fold_ids(n, N_OUTER, seed), inner, True, Z=Zreal)
         else:
-            scores = l1_scores("clf", X, Y, None, fold_ids(n, N_OUTER, seed, y=Y[:, 0]), inner, False)
+            scores = l1_scores(
+                "clf", X, Y, None, fold_ids(n, N_OUTER, seed, y=Y[:, 0]), inner, False
+            )
     elif spec["kind"] == "reg":
         scores, _ = ridge_cv(X, Y, fold_ids(n, N_OUTER, seed), inner)
     elif spec["cond"]:
@@ -831,10 +1061,15 @@ def decode(test, counts, real_df, imp_dfs, seed=1, l1=False, extra_Z=None):
         out["status"] = "decoder did not converge"
         return out
     null = scores[1:][conv[1:]]
-    out.update(status="ok", score=float(scores[0]), null_median=float(np.median(null)), M=int(len(null)),
-               null_nonconverged=int((~conv[1:]).sum()),
-               corrected=float(scores[0] - np.median(null)),
-               p=float((1 + (null >= scores[0]).sum()) / (len(null) + 1)))
+    out.update(
+        status="ok",
+        score=float(scores[0]),
+        null_median=float(np.median(null)),
+        M=int(len(null)),
+        null_nonconverged=int((~conv[1:]).sum()),
+        corrected=float(scores[0] - np.median(null)),
+        p=float((1 + (null >= scores[0]).sum()) / (len(null) + 1)),
+    )
     if test == "N2" and eta is not None:
         out.update(n2b(eta[:, 0], real_df, imp_dfs))
     return out
@@ -849,15 +1084,19 @@ def n2b(eta_real, real_df, imp_dfs):
     def resid_rank(v, d):
         r = residualize(v[:, None], design_matrix(d, TESTS["N2"]["covs"]))
         return stats.rankdata(residualize(r, Zr)[:, 0])
+
     e = resid_rank(eta_real, real_df)
     rho = [np.corrcoef(e, resid_rank(real_df["wheel_hes"].to_numpy(float), real_df))[0, 1]]
     for d in imp_dfs:
         rho.append(np.corrcoef(e, resid_rank(d["wheel_hes"].to_numpy(float), d))[0, 1])
     rho = np.array(rho)
     null = rho[1:]
-    return {"n2b_rho": float(rho[0]), "n2b_null_median": float(np.median(null)),
-            "n2b_corrected": float(rho[0] - np.median(null)),
-            "n2b_p": float((1 + (null >= rho[0]).sum()) / (len(null) + 1))}
+    return {
+        "n2b_rho": float(rho[0]),
+        "n2b_null_median": float(np.median(null)),
+        "n2b_corrected": float(rho[0] - np.median(null)),
+        "n2b_p": float((1 + (null >= rho[0]).sum()) / (len(null) + 1)),
+    }
 
 
 # --------------------------------------------------------------------------------------------
@@ -890,7 +1129,7 @@ def ols_units(Xd, Y):
     R = Y - Xd @ B
     rank = np.linalg.matrix_rank(Xd)
     df = max(len(Y) - rank, 1)
-    s2 = (R ** 2).sum(axis=0) / df
+    s2 = (R**2).sum(axis=0) / df
     se = np.sqrt(np.outer(np.clip(np.diag(XtX_inv), 0, None), s2))
     with np.errstate(divide="ignore", invalid="ignore"):
         t = B / se
@@ -942,8 +1181,12 @@ def encode(test, counts, real_df, imp_dfs):
     null = np.array([encoding_fraction(test, Yp, d) for d in imp_dfs]) if imp_dfs else np.array([])
     out.update(status="ok", fraction=real)
     if null.size:
-        out.update(null_median=float(np.median(null)), corrected=float(real - np.median(null)), M=int(null.size),
-                   p=float((1 + (null >= real).sum()) / (null.size + 1)))
+        out.update(
+            null_median=float(np.median(null)),
+            corrected=float(real - np.median(null)),
+            M=int(null.size),
+            p=float((1 + (null >= real).sum()) / (null.size + 1)),
+        )
     return out
 
 
@@ -991,7 +1234,15 @@ def bh(p):
     return out
 
 
-REGION_COLUMNS = ["test", "region", "sessions", "units", "fisher_p", "median_corrected", "share_sessions_p05"]
+REGION_COLUMNS = [
+    "test",
+    "region",
+    "sessions",
+    "units",
+    "fisher_p",
+    "median_corrected",
+    "share_sessions_p05",
+]
 
 
 def region_summary(sess, score_col="corrected", p_col="p"):
@@ -1001,11 +1252,17 @@ def region_summary(sess, score_col="corrected", p_col="p"):
     rows = []
     for (test, region), g in sess.groupby(["test", "region"]):
         g = g[g[p_col].notna()]
-        rows.append({"test": test, "region": region, "sessions": int(len(g)),
-                     "units": int(g["units_used"].sum()) if "units_used" in g else np.nan,
-                     "fisher_p": fisher(g[p_col]) if len(g) >= MIN_SESSIONS_REGION else np.nan,
-                     "median_corrected": float(g[score_col].median()) if len(g) else np.nan,
-                     "share_sessions_p05": float((g[p_col] < 0.05).mean()) if len(g) else np.nan})
+        rows.append(
+            {
+                "test": test,
+                "region": region,
+                "sessions": int(len(g)),
+                "units": int(g["units_used"].sum()) if "units_used" in g else np.nan,
+                "fisher_p": fisher(g[p_col]) if len(g) >= MIN_SESSIONS_REGION else np.nan,
+                "median_corrected": float(g[score_col].median()) if len(g) else np.nan,
+                "share_sessions_p05": float((g[p_col] < 0.05).mean()) if len(g) else np.nan,
+            }
+        )
     return pd.DataFrame(rows, columns=REGION_COLUMNS)
 
 
@@ -1025,7 +1282,7 @@ def simulate_behaviour(n_mice=40, seed=1):
             t, cur = 90, int(rng.integers(0, 2))
             while t < n:
                 length = int(rng.integers(20, 100))
-                pl[t:t + length] = (0.2, 0.8)[cur]
+                pl[t : t + length] = (0.2, 0.8)[cur]
                 t, cur = t + length, 1 - cur
             side = np.where(rng.random(n) < pl, -1, 1)
             c = rng.choice(CONTRASTS, n)
@@ -1043,8 +1300,16 @@ def simulate_behaviour(n_mice=40, seed=1):
                     choice[i] = -1 if rng.random() < 1 / (1 + np.exp(-drive)) else 1
                     err = int(choice[i] != -side[i])
                     fb[i] = -1 if err else 1
-                    incongruent = float(side[i] * (0.5 - pl[i]) < 0)      # stimulus against the block prior
-                    hes[i] = -1.2 * c[i] + 0.8 * err + 0.8 * incongruent - 1.5 * err * c[i] + rng.normal(0, 1)
+                    incongruent = float(
+                        side[i] * (0.5 - pl[i]) < 0
+                    )  # stimulus against the block prior
+                    hes[i] = (
+                        -1.2 * c[i]
+                        + 0.8 * err
+                        + 0.8 * incongruent
+                        - 1.5 * err * c[i]
+                        + rng.normal(0, 1)
+                    )
             rt = np.exp(np.log(0.28) + speed_m + 0.35 * hes + rng.normal(0, 0.7, n))
             rev = rng.poisson(0.6 * np.exp(0.3 * hes)).astype(float)
             exc = np.log1p(rng.gamma(1.0, 0.25 * np.exp(0.25 * hes)))
@@ -1065,15 +1330,32 @@ def simulate_behaviour(n_mice=40, seed=1):
                     fbt[i] = tcur + 60
                 off = fbt[i] + (1.0 if fb[i] == 1 else 2.0)
                 tcur = off + 0.5 + rng.uniform(0.2, 0.5) + rng.exponential(0.3)
-            rows.append(pd.DataFrame({
-                "eid": f"sim{m:03d}s{s}", "subject": f"simmouse{m:03d}", "trial": np.arange(n),
-                "choice": choice, "feedbackType": fb, "stim_side": side, "contrast": c,
-                "signed_contrast": side * c, "probabilityLeft": pl, "RT": rt,
-                "stimOn_times": stim_on, "firstMovement_times": fmove, "feedback_times": fbt,
-                "wheel_reversals": rev, "wheel_excess_path": exc}))
+            rows.append(
+                pd.DataFrame(
+                    {
+                        "eid": f"sim{m:03d}s{s}",
+                        "subject": f"simmouse{m:03d}",
+                        "trial": np.arange(n),
+                        "choice": choice,
+                        "feedbackType": fb,
+                        "stim_side": side,
+                        "contrast": c,
+                        "signed_contrast": side * c,
+                        "probabilityLeft": pl,
+                        "RT": rt,
+                        "stimOn_times": stim_on,
+                        "firstMovement_times": fmove,
+                        "feedback_times": fbt,
+                        "wheel_reversals": rev,
+                        "wheel_excess_path": exc,
+                    }
+                )
+            )
     d = pd.concat(rows, ignore_index=True)
     trials = d.drop(columns=["wheel_reversals", "wheel_excess_path"])
-    features = d[d["choice"] != 0].drop(columns=["stimOn_times", "firstMovement_times", "feedback_times"])
+    features = d[d["choice"] != 0].drop(
+        columns=["stimOn_times", "firstMovement_times", "feedback_times"]
+    )
     return trials, features
 
 
@@ -1088,7 +1370,7 @@ def approx_stim_off(trials):
 # Simulated spike counts
 # --------------------------------------------------------------------------------------------
 def _ar1(rng, n, phi, sd, size):
-    e = rng.normal(0, sd * np.sqrt(1 - phi ** 2), (size, n))
+    e = rng.normal(0, sd * np.sqrt(1 - phi**2), (size, n))
     x = np.empty((size, n))
     x[:, 0] = rng.normal(0, sd, size)
     for i in range(1, n):
@@ -1104,12 +1386,16 @@ def session_variables(t):
     side = t["stim_side"].to_numpy(float)
     c = t["contrast"].fillna(0).to_numpy(float)
     pl = t["probabilityLeft"].fillna(0.5).to_numpy(float)
-    rt = t["RT"].to_numpy(float) if "RT" in t else (t["firstMovement_times"] - t["stimOn_times"]).to_numpy(float)
+    rt = (
+        t["RT"].to_numpy(float)
+        if "RT" in t
+        else (t["firstMovement_times"] - t["stimOn_times"]).to_numpy(float)
+    )
     fb = t["feedbackType"].to_numpy(float)
     prev_choice = np.r_[0, choice[:-1]]
     prev_fb = np.r_[0, fb[:-1]]
-    subj = np.zeros(n)                     # subjective prior: decaying average of past choices
-    subj_slow = np.zeros(n)                # the same with a ten-trial time constant
+    subj = np.zeros(n)  # subjective prior: decaying average of past choices
+    subj_slow = np.zeros(n)  # the same with a ten-trial time constant
     v = vs = 0.0
     for i in range(n):
         subj[i], subj_slow[i] = v, vs
@@ -1117,15 +1403,34 @@ def session_variables(t):
             v = v + SUBJ_ALPHA * (-choice[i] - v)
             vs = vs + 0.1 * (-choice[i] - vs)
     logrt = np.log(np.clip(np.nan_to_num(rt, nan=np.nanmedian(rt)), 0.05, 10))
-    return {"n": n, "trial": t["trial"].to_numpy(int), "choice": choice, "side": side, "contrast": c,
-            "prior": (0.5 - pl) * 2, "subj": subj, "subj_slow": subj_slow, "logrt": logrt - logrt.mean(), "prev_choice": prev_choice,
-            "prev_fb": prev_fb, "go": choice != 0}
+    return {
+        "n": n,
+        "trial": t["trial"].to_numpy(int),
+        "choice": choice,
+        "side": side,
+        "contrast": c,
+        "prior": (0.5 - pl) * 2,
+        "subj": subj,
+        "subj_slow": subj_slow,
+        "logrt": logrt - logrt.mean(),
+        "prev_choice": prev_choice,
+        "prev_fb": prev_fb,
+        "go": choice != 0,
+    }
 
 
 CODES = ("realistic", "choice_only", "prior_only", "prior_only_slow", "prevchoice_only")
-SUBJ_ALPHA = 0.3     # learning rate of the simulated subjective prior
+SUBJ_ALPHA = 0.3  # learning rate of the simulated subjective prior
 # SD of the encoding weights (log firing rate per unit of each variable) in the realistic code
-SIM_SD = {"side": 0.25, "choice": 0.25, "prior": 0.3, "subj": 0.2, "rt": 0.2, "prev_choice": 0.2, "prev_fb": 0.2}
+SIM_SD = {
+    "side": 0.25,
+    "choice": 0.25,
+    "prior": 0.3,
+    "subj": 0.2,
+    "rt": 0.2,
+    "prev_choice": 0.2,
+    "prev_fb": 0.2,
+}
 
 
 def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=None):
@@ -1137,13 +1442,17 @@ def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=Non
     the units with random sign. Returns (mov bins, stim bins, realised shift per planted target)."""
     n = v["n"]
     U = n_units
-    base = rng.normal(np.log(6.0), 0.8, U)                      # log firing rate (Hz)
+    base = rng.normal(np.log(6.0), 0.8, U)  # log firing rate (Hz)
     L_iti = np.repeat(base[:, None], n, axis=1)
     if code == "realistic":
         s_side = 0.8 if region in ("VISp", "MIXED") else 0.25
         s_choice = {"GRN": 0.6, "MRN": 0.45, "MIXED": 0.6}.get(region, 0.25)
-        sds = dict(SIM_SD, side=s_side, choice=s_choice) if region in ("VISp", "GRN", "MRN", "MIXED") else dict(SIM_SD)
-        if region == "MIXED":           # strong mixed coding, also of the previous choice in the ITI
+        sds = (
+            dict(SIM_SD, side=s_side, choice=s_choice)
+            if region in ("VISp", "GRN", "MRN", "MIXED")
+            else dict(SIM_SD)
+        )
+        if region == "MIXED":  # strong mixed coding, also of the previous choice in the ITI
             sds["prev_choice"] = 0.6
         w = {k: rng.normal(0, s, U) for k, s in sds.items()}
         drift = _ar1(rng, n, 0.98, 0.25, U)
@@ -1152,12 +1461,22 @@ def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=Non
         fast = rng.normal(0, 1.0, (2, n))
         load_f = rng.normal(0, 0.1, (U, 2))
         common = drift + load @ shared + load_f @ fast
-        L_iti = L_iti + common + np.outer(w["prior"], v["prior"]) + np.outer(w["subj"], v["subj"]) \
-            + np.outer(w["prev_choice"], v["prev_choice"]) + np.outer(w["prev_fb"], v["prev_fb"])
+        L_iti = (
+            L_iti
+            + common
+            + np.outer(w["prior"], v["prior"])
+            + np.outer(w["subj"], v["subj"])
+            + np.outer(w["prev_choice"], v["prev_choice"])
+            + np.outer(w["prev_fb"], v["prev_fb"])
+        )
         stim_drive = v["side"] * np.sqrt(v["contrast"])
         L_stim = L_iti + np.outer(w["side"], stim_drive)
-        L_mov = L_iti + np.outer(w["side"], stim_drive) + np.outer(w["choice"], v["choice"]) \
+        L_mov = (
+            L_iti
+            + np.outer(w["side"], stim_drive)
+            + np.outer(w["choice"], v["choice"])
             + np.outer(w["rt"], v["logrt"])
+        )
     else:
         drift = _ar1(rng, n, 0.98, 0.1, U)
         L_iti = L_iti + drift
@@ -1166,7 +1485,9 @@ def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=Non
             L_stim = L_iti.copy()
         elif code in ("prior_only", "prior_only_slow"):
             wp = rng.normal(0, 0.5, U)
-            L_iti = L_iti + np.outer(wp, v["prior"] + v["subj" if code == "prior_only" else "subj_slow"])
+            L_iti = L_iti + np.outer(
+                wp, v["prior"] + v["subj" if code == "prior_only" else "subj_slow"]
+            )
             L_stim, L_mov = L_iti.copy(), L_iti.copy()
         elif code == "prevchoice_only":
             L_iti = L_iti + np.outer(rng.normal(0, 0.5, U), v["prev_choice"])
@@ -1189,7 +1510,7 @@ def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=Non
             s_u = pilot.std(axis=1) + 1e-6
             m_u = lam.mean(axis=1)
             shift = np.clip(2 * delta * s_u / np.sqrt(m_u + 0.25), 0, 3.0)
-            for _ in range(2):            # one correction from the realised shift
+            for _ in range(2):  # one correction from the realised shift
                 Lp = L.copy()
                 Lp[units] += (sign * shift)[:, None] * target[None, :]
                 cnt = rng.poisson(np.exp(Lp[units]) * dur)
@@ -1203,14 +1524,22 @@ def simulate_region(rng, v, n_units, region="SIM", code="realistic", planted=Non
             cnt = rng.poisson(np.exp(L[units] + (sign * shift)[:, None] * target[None, :]) * dur)
             xs = np.sqrt(cnt)
             xs = (xs - xs.mean(axis=1, keepdims=True)) / (xs.std(axis=1, keepdims=True) + 1e-9)
-            r = float(np.mean(sign * ((xs[:, on] - xs[:, on].mean(axis=1, keepdims=True)) @ tc / (tc @ tc + 1e-12))))
+            r = float(
+                np.mean(
+                    sign
+                    * ((xs[:, on] - xs[:, on].mean(axis=1, keepdims=True)) @ tc / (tc @ tc + 1e-12))
+                )
+            )
             L[units] += (sign * shift)[:, None] * target[None, :]
             realised.append(r)
         L_mov, L_iti = comps["mov"], comps["iti"]
     # bins: stimulus-aligned bins before onset follow the ITI rate, from onset the stimulus rate;
     # movement-aligned bins follow the movement rate
     stim_t = STIM_EDGES[:-1]
-    rate_stim = np.where(stim_t[None, None, :] < 0, np.exp(L_iti)[:, :, None], np.exp(L_stim)[:, :, None]) * BIN
+    rate_stim = (
+        np.where(stim_t[None, None, :] < 0, np.exp(L_iti)[:, :, None], np.exp(L_stim)[:, :, None])
+        * BIN
+    )
     stim = rng.poisson(rate_stim).clip(0, 255).astype(np.uint8)
     rate_mov = np.repeat((np.exp(L_mov) * BIN)[:, :, None], len(MOV_EDGES) - 1, axis=2)
     mov = rng.poisson(rate_mov).clip(0, 255).astype(np.uint8)
@@ -1231,7 +1560,9 @@ def load_session(path):
 
 def included_regions(sess, min_units=MIN_UNITS_SESSION):
     regs, counts = np.unique(sess["region"], return_counts=True)
-    return {r: int(c) for r, c in zip(regs, counts) if c >= min_units and r not in ("void", "root", "")}
+    return {
+        r: int(c) for r, c in zip(regs, counts) if c >= min_units and r not in ("void", "root", "")
+    }
 
 
 # --------------------------------------------------------------------------------------------
@@ -1249,8 +1580,14 @@ def region_inclusion(paths, min_units=MIN_UNITS_SESSION):
     u = pd.DataFrame(rows, columns=["eid", "region", "units"])
     u = u[~u["region"].isin(["void", "root", ""])]
     u["session_included"] = u["units"] >= min_units
-    inc = u[u["session_included"]].groupby("region").agg(sessions=("eid", "size"), units=("units", "sum"))
-    regions = sorted(inc[(inc["sessions"] >= MIN_SESSIONS_REGION) & (inc["units"] >= MIN_UNITS_REGION)].index)
+    inc = (
+        u[u["session_included"]]
+        .groupby("region")
+        .agg(sessions=("eid", "size"), units=("units", "sum"))
+    )
+    regions = sorted(
+        inc[(inc["sessions"] >= MIN_SESSIONS_REGION) & (inc["units"] >= MIN_UNITS_REGION)].index
+    )
     return u, regions
 
 
@@ -1267,7 +1604,9 @@ def align_rows(test, sess, d, window=None):
         if off is None or not np.isfinite(off).any():
             return None, None, -1
         start = WINDOWS[window if isinstance(window, str) else spec["window"]][1]
-        prow = np.clip(np.searchsorted(sess["trial"], d["trial"].to_numpy() - 1), 0, len(sess["trial"]) - 1)
+        prow = np.clip(
+            np.searchsorted(sess["trial"], d["trial"].to_numpy() - 1), 0, len(sess["trial"]) - 1
+        )
         prev_off = np.where(sess["trial"][prow] == d["trial"].to_numpy() - 1, off[prow], np.nan)
         win_start = sess["stimOn_times"][rows] + start
         good = np.isfinite(prev_off) & np.isfinite(win_start) & (win_start > prev_off)
@@ -1276,9 +1615,27 @@ def align_rows(test, sess, d, window=None):
     return d[ok].reset_index(drop=True), rows[ok], n_excl
 
 
-def run_session(test, eid, path, d, pool, M_big, M_small, big_regions, regions, seed=1, window=None,
-                min_units=MIN_UNITS_SESSION, l1=False, fold_seed=1, video=False, test_index=0, session_index=0,
-                encoding=False, M_enc=50):
+def run_session(
+    test,
+    eid,
+    path,
+    d,
+    pool,
+    M_big,
+    M_small,
+    big_regions,
+    regions,
+    seed=1,
+    window=None,
+    min_units=MIN_UNITS_SESSION,
+    l1=False,
+    fold_seed=1,
+    video=False,
+    test_index=0,
+    session_index=0,
+    encoding=False,
+    M_enc=50,
+):
     """All included regions of one session for one test. d: the session's eligible rows."""
     sess = load_session(path)
     base = {"test": test, "eid": eid, "subject": d["subject"].iloc[0] if len(d) else ""}
@@ -1331,9 +1688,22 @@ def run_session(test, eid, path, d, pool, M_big, M_small, big_regions, regions, 
     return out or [{**base, "status": "no included region"}]
 
 
-def run_test(test, paths, table, pool, regions, big_regions, M_big=200, M_small=100, seed=1, n_jobs=1,
-             encoding=False, **kw):
+def run_test(
+    test,
+    paths,
+    table,
+    pool,
+    regions,
+    big_regions,
+    M_big=200,
+    M_small=100,
+    seed=1,
+    n_jobs=1,
+    encoding=False,
+    **kw,
+):
     from joblib import Parallel, delayed
+
     groups = {e: g.sort_values("trial").reset_index(drop=True) for e, g in table.groupby("eid")}
     eids = [e for e in paths if e in groups]
     names = list(ENCODING) if encoding else list(TESTS)
@@ -1341,20 +1711,52 @@ def run_test(test, paths, table, pool, regions, big_regions, M_big=200, M_small=
     items = [(i, e) for i, e in enumerate(eids)]
     n_chunks = max(1, min(len(items), 4 * (os.cpu_count() or 1)))
     chunks = [items[c::n_chunks] for c in range(n_chunks)]
-    jobs = (delayed(_run_chunk)(test, [(i, e, paths[e], groups[e]) for i, e in ch], pool, M_big, M_small,
-                                big_regions, regions, seed, ti, encoding, kw) for ch in chunks if ch)
+    jobs = (
+        delayed(_run_chunk)(
+            test,
+            [(i, e, paths[e], groups[e]) for i, e in ch],
+            pool,
+            M_big,
+            M_small,
+            big_regions,
+            regions,
+            seed,
+            ti,
+            encoding,
+            kw,
+        )
+        for ch in chunks
+        if ch
+    )
     res = Parallel(n_jobs=n_jobs)(jobs)
-    missing = [{"test": test, "eid": e, "status": "not in the trial set"} for e in paths if e not in groups]
+    missing = [
+        {"test": test, "eid": e, "status": "not in the trial set"} for e in paths if e not in groups
+    ]
     return pd.DataFrame([r for rr in res for r in rr] + missing)
 
 
 def _run_chunk(test, items, pool, M_big, M_small, big_regions, regions, seed, ti, encoding, kw):
     from threadpoolctl import threadpool_limits
+
     out = []
     with threadpool_limits(limits=1):
         for i, e, path, d in items:
-            out += run_session(test, e, path, d, pool, M_big, M_small, big_regions, regions, seed=seed,
-                               test_index=ti, session_index=i, encoding=encoding, **kw)
+            out += run_session(
+                test,
+                e,
+                path,
+                d,
+                pool,
+                M_big,
+                M_small,
+                big_regions,
+                regions,
+                seed=seed,
+                test_index=ti,
+                session_index=i,
+                encoding=encoding,
+                **kw,
+            )
     return out
 
 
@@ -1391,19 +1793,29 @@ def simulate_session_file(eid, t_session, layout, planted, A, B, seed):
     ts = t_session.sort_values("trial")
     movs, stims, regs, real = [], [], [], {}
     for region, nu in layout.items():
-        pl = [(component_of(tst), *planted_target(tst, eid, A, B, v), dl) for tst, dl in planted.get(region, [])]
-        mov, stim, r = simulate_region(rng, v, nu, region=region, code="realistic", planted=pl or None)
+        pl = [
+            (component_of(tst), *planted_target(tst, eid, A, B, v), dl)
+            for tst, dl in planted.get(region, [])
+        ]
+        mov, stim, r = simulate_region(
+            rng, v, nu, region=region, code="realistic", planted=pl or None
+        )
         movs.append(mov)
         stims.append(stim)
         regs += [region] * nu
         for (tst, _), rr in zip(planted.get(region, []), r):
             real[f"{region}:{tst}"] = rr
-    return {"trial": v["trial"], "stimOn_times": ts["stimOn_times"].to_numpy(float),
-            "firstMovement_times": ts["firstMovement_times"].to_numpy(float),
-            "stimOff_times": approx_stim_off(ts),
-            "mov": np.concatenate(movs), "stim": np.concatenate(stims),
-            "unit_region": np.array(regs), "unit_id": np.arange(len(regs)),
-            "meta_source": np.array("simulated")}, real
+    return {
+        "trial": v["trial"],
+        "stimOn_times": ts["stimOn_times"].to_numpy(float),
+        "firstMovement_times": ts["firstMovement_times"].to_numpy(float),
+        "stimOff_times": approx_stim_off(ts),
+        "mov": np.concatenate(movs),
+        "stim": np.concatenate(stims),
+        "unit_region": np.array(regs),
+        "unit_id": np.arange(len(regs)),
+        "meta_source": np.array("simulated"),
+    }, real
 
 
 def planted_from_rows(test, d, v):
@@ -1420,10 +1832,12 @@ def planted_from_rows(test, d, v):
     return target, on
 
 
-def simulated_check_session(test, eid, pool, t_session, n_units, delta, code, M, seed, region="SIM"):
-    if code.startswith("mixed:"):       # realistic code with strong mixed side and choice coding
+def simulated_check_session(
+    test, eid, pool, t_session, n_units, delta, code, M, seed, region="SIM"
+):
+    if code.startswith("mixed:"):  # realistic code with strong mixed side and choice coding
         code, region = "realistic", "MIXED"
-    elif "@" in code:                   # realistic code of a named region, e.g. "realistic@VISp"
+    elif "@" in code:  # realistic code of a named region, e.g. "realistic@VISp"
         code, region = code.split("@")
     """One simulated region in one real (or simulated) session: decode the test with its imposter null."""
     rng = np.random.default_rng(seed)
@@ -1439,12 +1853,21 @@ def simulated_check_session(test, eid, pool, t_session, n_units, delta, code, M,
     rows = np.searchsorted(v["trial"], d["trial"].to_numpy())
     cnt = window_counts({"mov": mov, "stim": stim}, TESTS[test]["window"], np.arange(n_units), rows)
     r = decode(test, cnt, d, imp_dfs, seed=1)
-    return {"test": test, "eid": eid, "units": n_units, "delta": delta, "code": code, "seed": seed,
-            "realised_delta": real[0] if real else 0.0, **r}
+    return {
+        "test": test,
+        "eid": eid,
+        "units": n_units,
+        "delta": delta,
+        "code": code,
+        "seed": seed,
+        "realised_delta": real[0] if real else 0.0,
+        **r,
+    }
 
 
 def _check_chunk(test, items, pool, t_by):
     from threadpoolctl import threadpool_limits
+
     with threadpool_limits(limits=1):
         return [simulated_check_session(test, e, pool, t_by[e], *rest) for e, *rest in items]
 
@@ -1452,12 +1875,16 @@ def _check_chunk(test, items, pool, t_by):
 def simulated_checks(test, items, pool, trials, n_jobs=-1):
     """items: list of (eid, n_units, delta, code, M, seed). Runs simulated_check_session in parallel chunks."""
     from joblib import Parallel, delayed
+
     eids = sorted({it[0] for it in items})
     t_by = {e: g for e, g in trials[trials["eid"].isin(eids)].groupby("eid")}
     n_chunks = max(1, min(len(items), 4 * (os.cpu_count() or 1)))
     chunks = [items[c::n_chunks] for c in range(n_chunks)]
-    res = Parallel(n_jobs=n_jobs)(delayed(_check_chunk)(test, ch, pool, {e: t_by[e] for e in {i[0] for i in ch}})
-                                  for ch in chunks if ch)
+    res = Parallel(n_jobs=n_jobs)(
+        delayed(_check_chunk)(test, ch, pool, {e: t_by[e] for e in {i[0] for i in ch}})
+        for ch in chunks
+        if ch
+    )
     return pd.DataFrame([r for rr in res for r in rr])
 
 
