@@ -1,6 +1,6 @@
 # Contingencies and deviations
 
-## If something goes wrong
+## Rules for problems during the run
 
 | Situation | Rule |
 |---|---|

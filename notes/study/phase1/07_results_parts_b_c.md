@@ -1,6 +1,6 @@
 # Results: Parts B and C, outcome history
 
-Real run of 13 December 2026. The numbers are copied from `results/analysis/real/facts_04.json`, `part_bc_table.csv` and `parts_b_c_summary.md` (notebooks 04 and 05); where this page and those files differ, the files are correct. Odds ratios (OR) are per 1 SD of the predictor, or per unit of the 0/1 partner for interactions, with 95 % mouse-clustered intervals. "Reliable" means that the interval excludes 1 and the Holm-corrected p-value is below 0.05 ([Analysis](05_analysis.md)).
+Real run of 13 December 2026. The numbers are those of `results/analysis/real/facts_04.json`, `part_bc_table.csv` and `parts_b_c_summary.md` (notebooks 04 and 05). Odds ratios (OR) are per 1 SD of the predictor, or per unit of the 0/1 partner for interactions, with 95 % mouse-clustered intervals. "Reliable" means that the interval excludes 1 and the Holm-corrected p-value is below 0.05 ([Analysis](05_analysis.md)).
 
 ![Win-stay against lose-shift per mouse, and odds ratios of Parts B and C](../../../results/analysis/real/figures_05/F4_parts_b_c.png)
 

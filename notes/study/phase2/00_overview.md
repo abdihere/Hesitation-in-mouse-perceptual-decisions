@@ -18,7 +18,7 @@ Every question is tested in six a priori regions (MOs, ACAd, PL, ORB, CP, MRN) a
 
 *Figure P1. (a) The spike-count windows. (b, c) Cross-condition decoding: a decoder of the outcome trained on stimulus-left trials is tested on stimulus-right trials. A signal that marks errors whatever the side generalises (b). A decoder that only reads out the choice scores below chance on the other side, because there the same choice is correct where it was an error before (c).*
 
-## Why the designs look like this
+## Confounds addressed by the design
 
 Three confounds shape every test:
 

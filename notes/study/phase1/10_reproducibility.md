@@ -14,7 +14,7 @@ Notebook 01 writes `datasets/MANIFEST.sha256` with the SHA-256 of the trial tabl
 sha256sum -c datasets/MANIFEST.sha256
 ```
 
-The IBL database can release new revisions of a session's files; a checksum mismatch after a rerun means the downloaded data changed, and the run should not be compared with the earlier one without saying so.
+The IBL database can release new revisions of a session's files; a checksum mismatch after a rerun means that the downloaded data changed, which has to be stated when the two runs are compared.
 
 ## Software environment
 
@@ -51,7 +51,7 @@ The IBL database can release new revisions of a session's files; a checksum mism
 
 ## The pages
 
-The pages are Markdown files with figures linked by relative paths, so they render on GitHub as they are. The schematic figures are redrawn with `python notes/study/figures/make_figures.py`.
+The pages are Markdown files with figures linked by relative paths. The schematic figures are redrawn with `python notes/study/figures/make_figures.py`.
 
 ## References
 

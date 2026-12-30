@@ -51,7 +51,7 @@ These repeat known results and check the pipeline; they are not hypotheses.
 - **P1.** Stimulus side is decoded from VISp in the 100 ms after stimulus onset (International Brain Laboratory et al., 2025).
 - **P2.** Choice is decoded from GRN in the 100 ms before the first movement (International Brain Laboratory et al., 2025); from MRN if GRN does not meet the inclusion criteria.
 
-## What phase 2 does not claim
+## Scope of phase 2
 
 A decodable signal shows that the information is present in a region's activity, not that the region computes or uses it. Signals before the wheel moves can still reflect other movements, such as of the paws, face or body; a sensitivity analysis controls for video-measured movement where the video passes quality control.
 

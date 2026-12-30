@@ -2,7 +2,7 @@
 
 ## Existing data
 
-The study uses public data recorded by the IBL before the study began (International Brain Laboratory et al., 2025). Nothing in this repository collects new data. The table lists every run of the analysis code, in order.
+The study uses public data recorded by the IBL before the study began (International Brain Laboratory et al., 2025). The table lists every run of the analysis code, in order.
 
 | What has been run | Where | Relation to the outcomes |
 |---|---|---|
@@ -13,7 +13,7 @@ The study uses public data recorded by the IBL before the study began (Internati
 | Real runs of notebooks 04–05 after deviations 1 and 2 (2026-12-13) | `results/analysis/real/` | Parts B and C results |
 | Notebook 05 after deviation 3 (2026-12-13) | `results/analysis/real/` | reporting only |
 
-## If something goes wrong
+## Rules for problems during the run
 
 | Situation | Rule |
 |---|---|
@@ -34,7 +34,7 @@ None of these situations arose in the real run, apart from 17 sessions that the 
 | 2026-12-13 | 2. In notebook 04 the clustered covariance is computed with a pseudo-inverse of the Hessian (otherwise as statsmodels' `cov_type="cluster"`, same small-sample correction), and mouse × side groups in which the outcome never varies are dropped before fitting (reported as `n_dropped_no_variation`). | The run still stopped in Part C after deviation 1. For full-rank designs the covariance is identical to statsmodels' (on test data the standard errors and Wald statistics agreed to 10⁻¹³); dropped groups carry no information about the other terms, as in a conditional logit. Every Part B model of the real run (B1–B7, SB-a, SB-b) dropped 0 rows, so the Part B estimates are the same as in the stopped runs. In Part C, the models after losses dropped 10 of 31,158 pairs; the models after wins dropped none. |
 | 2026-12-13 | 3. Notebook 05 reports the adjusted B1 odds ratio with its interval and p-value, and states for C1 whether the hesitation and previous-contrast terms have opposite signs. | The first real-mode text said a win "raised" the odds by a factor of 0.95, which misreports a ratio below 1 whose interval covers 1; the C1 sign comparison is part of the planned test ([Analysis](05_analysis.md), C1) but was not in the text. Reporting only; no estimate changes. |
 
-Restructuring these pages after the real run (December 2026) changed how the plan and results are presented, not what was planned or found.
+The pages were reorganised after the real run (December 2026); the plan and the results are unchanged.
 
 ## Known limits
 

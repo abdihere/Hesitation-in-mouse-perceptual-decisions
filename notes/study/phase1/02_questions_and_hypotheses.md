@@ -31,7 +31,7 @@ B2–B7 form one family for multiple-comparison correction (Holm). B1 is descrip
 **C1 — Hesitation and the next choice.** With previous contrast and reward history held constant, does the hesitation score of the previous trial change win-staying and lose-shifting?
 *If hesitation reflects uncertainty*, its effect should have the opposite sign to the previous-contrast effect in the same model: a hesitant trial should act like a low-contrast one. C1 after wins and after losses form one Holm family.
 
-## What phase 1 does not claim
+## Scope of phase 1
 
 A link between hesitation and errors or between hesitation and the use of outcomes would show that hesitation carries uncertainty-related information in behaviour; it would not show that mice compute or represent confidence. The absence of such links would show that this score is not a usable proxy here, not that mice lack confidence-related computations.
 

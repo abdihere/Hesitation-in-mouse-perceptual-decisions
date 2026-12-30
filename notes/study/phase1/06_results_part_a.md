@@ -1,6 +1,6 @@
 # Results: Part A, hesitation and errors
 
-Real run of 13 December 2026. The numbers are copied from `results/analysis/real/facts_03.json`, `forest_table.csv` and `abstract_numbers.md` (notebooks 03 and 05); where this page and those files differ, the files are correct. Odds ratios (OR) are per 1 SD of the predictor, with 95 % mouse-clustered intervals.
+Real run of 13 December 2026. The numbers are those of `results/analysis/real/facts_03.json`, `forest_table.csv` and `abstract_numbers.md` (notebooks 03 and 05). Odds ratios (OR) are per 1 SD of the predictor, with 95 % mouse-clustered intervals.
 
 ## Analysis set
 
