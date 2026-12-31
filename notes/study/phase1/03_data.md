@@ -2,7 +2,7 @@
 
 ## The task
 
-Head-fixed mice reported the side of a visual grating (left or right of the screen) by turning a wheel with their front paws, which moved the grating to the centre; a correct choice was rewarded with water and an error was followed by a noise burst and a time-out (International Brain Laboratory et al., 2021). Contrast was drawn on each trial from 0, 6.25, 12.5, 25 and 100 %. After an initial block in which both sides were equally likely, the probability of a left stimulus alternated between 0.2 and 0.8 in blocks of variable length (International Brain Laboratory et al., 2021; Findling et al., 2025). The sessions used here are recording sessions of trained mice from the Brain-Wide Map (International Brain Laboratory et al., 2025).
+Head-fixed mice reported the side of a visual grating (left or right of the screen) by turning a wheel with their front paws, which moved the grating to the centre; a correct choice was rewarded with water and an error was followed by a noise burst and a time-out (International Brain Laboratory et al., 2021). Contrast was drawn on each trial from 0, 6.25, 12.5, 25 and 100%. After an initial block in which both sides were equally likely, the probability of a left stimulus alternated between 0.2 and 0.8 in blocks of variable length (International Brain Laboratory et al., 2021; Findling et al., 2025). The sessions used here are recording sessions of trained mice from the Brain-Wide Map (International Brain Laboratory et al., 2025).
 
 ## Source
 
@@ -34,7 +34,7 @@ Notebook 01 builds one row per trial from the `alf` objects of each session. Eve
 
 | Column | Definition |
 |---|---|
-| `stim_side` | +1 if only `contrastRight` is filled, −1 if only `contrastLeft` is filled (also on 0 % trials); 0 if undecidable |
+| `stim_side` | +1 if only `contrastRight` is filled, −1 if only `contrastLeft` is filled (also on 0% trials); 0 if undecidable |
 | `contrast` | the contrast on the stimulus side |
 | `RT` (latency) | `firstMovement_times − stimOn_times`; the first-movement time is detected from the wheel trace by the IBL pipeline (International Brain Laboratory et al., 2021) |
 | `sex` | M, F, or U (unknown) |
@@ -47,14 +47,14 @@ A failed critical check stops notebook 01; the results are written to `results/d
 | Check | Rule | Critical | Result |
 |---|---|---|---|
 | One row per (session, trial) | no duplicates | yes | 0 duplicates |
-| Stimulus side defined | ≥ 99.9 % of trials | yes | 100 % |
+| Stimulus side defined | ≥ 99.9% of trials | yes | 100% |
 | Block priors | only 0.2, 0.5, 0.8 | yes | 0.2, 0.5, 0.8 |
-| Feedback agrees with choice and stimulus side | ≥ 99 % of go trials | yes | 100 % |
-| Wheel turns the way the choice says | ≥ 90 % agreement in ≥ 99 % of sessions, either sign, per session | yes | all 463 sessions; all with the same sign |
+| Feedback agrees with choice and stimulus side | ≥ 99% of go trials | yes | 100% |
+| Wheel turns the way the choice says | ≥ 90% agreement in ≥ 99% of sessions, either sign, per session | yes | all 463 sessions; all with the same sign |
 | All sessions extracted | all sessions in `sessions.csv` | no | 463 of 463 |
-| Latency longer at 0 % than at 100 % contrast | median comparison | no | 0.192 s vs 0.131 s |
+| Latency longer at 0% than at 100% contrast | median comparison | no | 0.192 s vs 0.131 s |
 
-The feedback and wheel-direction checks confirm that each trial's labels and wheel trace belong together: if they came from different trials, both would fall to about 50 %. The wheel direction is checked session by session in either sign because the release notes report that the wheel polarity of some sessions was corrected in 2025; the hesitation features do not depend on the sign.
+The feedback and wheel-direction checks confirm that each trial's labels and wheel trace belong together: if they came from different trials, both would fall to about 50%. The wheel direction is checked session by session in either sign because the release notes report that the wheel polarity of some sessions was corrected in 2025; the hesitation features do not depend on the sign.
 
 ## Exclusions
 

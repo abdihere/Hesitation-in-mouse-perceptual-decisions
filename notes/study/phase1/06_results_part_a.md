@@ -1,20 +1,20 @@
 # Results: Part A, hesitation and errors
 
-Real run of 13 December 2026. The numbers are those of `results/analysis/real/facts_03.json`, `forest_table.csv` and `abstract_numbers.md` (notebooks 03 and 05). Odds ratios (OR) are per 1 SD of the predictor, with 95 % mouse-clustered intervals.
+Real run of 13 December 2026. The numbers are those of `results/analysis/real/facts_03.json`, `forest_table.csv` and `abstract_numbers.md` (notebooks 03 and 05). Odds ratios (OR) are per 1 SD of the predictor, with 95% mouse-clustered intervals.
 
 ## Analysis set
 
-213,361 trials from 463 sessions and 139 mice (exclusions in [Data](03_data.md)); the error rate was 14.67 %. The mean hesitation score was 0.488 on correct trials and 0.576 on error trials.
+213,361 trials from 463 sessions and 139 mice (exclusions in [Data](03_data.md)); the error rate was 14.67%. The mean hesitation score was 0.488 on correct trials and 0.576 on error trials.
 
 ![Hesitation score by outcome and error rate by score quintile](../../../results/analysis/real/figures_05/F1_score_by_outcome.png)
 
-*Figure A1. Left: distribution of the hesitation score (within-session rank) on correct and error trials; dashed lines are quartiles. Right: error rate in within-session quintiles of the score, mean over mice with 95 % intervals.*
+*Figure A1. Left: distribution of the hesitation score (within-session rank) on correct and error trials; dashed lines are quartiles. Right: error rate in within-session quintiles of the score, mean over mice with 95% intervals.*
 
 Error rates rose steeply over the upper quintiles of the score. The relation was not monotonic at the low end: the least hesitant fifth of trials had a higher error rate than the second fifth (Figure A1, right).
 
 ## A1 · Association (supported)
 
-With contrast strength, prior strength and prior–stimulus incongruence held constant and within mice, 1 SD more hesitation was associated with higher odds of an error: **OR 1.276, 95 % CI 1.219–1.337, p < 0.001**. The likelihood-ratio test against the model without the score agreed (p < 0.001).
+With contrast strength, prior strength and prior–stimulus incongruence held constant and within mice, 1 SD more hesitation was associated with higher odds of an error: **OR 1.276, 95% CI 1.219–1.337, p < 0.001**. The likelihood-ratio test against the model without the score agreed (p < 0.001).
 
 ## Sensitivity
 
@@ -22,9 +22,9 @@ Every variant kept the interval above 1.
 
 ![Primary and sensitivity odds ratios](../../../results/analysis/real/figures_05/F3_forest.png)
 
-*Figure A2. Odds ratio of an error per 1 SD of the score (or of one component) with 95 % mouse-clustered intervals.*
+*Figure A2. Odds ratio of an error per 1 SD of the score (or of one component) with 95% mouse-clustered intervals.*
 
-| Model | OR | 95 % CI |
+| Model | OR | 95% CI |
 |---|---|---|
 | Primary | 1.276 | 1.219–1.337 |
 | S1 contrast as categories, incongruence by contrast | 1.245 | 1.194–1.298 |
@@ -42,7 +42,7 @@ With the three component ranks in one model (S2d), excess path carried most of t
 
 *Figure A3. ROC curves of the classifier with the task variables alone and with the hesitation score added, from pooled out-of-fold predictions; mice were held out from fitting.*
 
-The task variables alone gave an AUC of 0.782 in held-out mice. Adding the score raised it to **0.790**; the difference was **+0.0079, 95 % CI +0.0046 to +0.0111** (resampling mice). With contrast coded as categories (S1), the AUC rose from 0.798 to 0.806 (difference +0.0082, 95 % CI +0.0064 to +0.0100).
+The task variables alone gave an AUC of 0.782 in held-out mice. Adding the score raised it to **0.790**; the difference was **+0.0079, 95% CI +0.0046 to +0.0111** (resampling mice). With contrast coded as categories (S1), the AUC rose from 0.798 to 0.806 (difference +0.0082, 95% CI +0.0064 to +0.0100).
 
 ## Summary
 

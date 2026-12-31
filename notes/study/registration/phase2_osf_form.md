@@ -1,10 +1,10 @@
 # Phase 2 registration: answers for the OSF Secondary Data Preregistration form
 
-Create the registration directly in OSF Registries (osf.io/registries/osf/new), answering "No" to "Do you have content for registration in an existing OSF project?", and paste each answer into the field of the same name (template: *Secondary Data Preregistration*, based on van den Akker et al., 2021). Fields marked * are required. Where an answer says "see", the linked page is part of the registration; the links point to the tag `phase2-registration`, which is created just before the registration is submitted ([Work plan](../phase2/07_work_plan.md), step 3).
+The text of the phase 2 registration, in the order of the OSF form *Secondary Data Preregistration* (based on van den Akker et al., 2021). It will be registered in OSF Registries, without an OSF project. Fields marked * are required. Where an answer refers to a page, that page is part of the registration, in its version at the tag `phase2-registration`, which is set just before the registration is submitted ([Work plan](../phase2/07_work_plan.md), step 3).
 
 Base URL of the pages: `https://github.com/abdihere/Hesitation-in-mouse-perceptual-decisions/blob/phase2-registration/notes/study/phase2/`
 
-In the registration, cite the tag `phase2-registration` and its full commit hash (`git rev-parse phase2-registration^{commit}`).
+The registration cites the tag `phase2-registration` and its full commit hash.
 
 ---
 
@@ -20,7 +20,7 @@ Phase 1 of this project found, in 463 sessions of the International Brain Labora
 
 **License\*** CC-By Attribution 4.0 International.
 
-**Subject\*** Life Sciences › Neuroscience and Neurobiology (choose the systems, behavioural and computational neuroscience subjects offered).
+**Subject\*** Life Sciences › Neuroscience and Neurobiology (systems, behavioural and computational neuroscience).
 
 **Tags** decision-making; confidence; hesitation; mouse; Neuropixels; International Brain Laboratory; decoding; secondary data; preregistration
 
@@ -77,7 +77,7 @@ ALF dataset definitions in the IBL documentation; variable definitions of this s
 ## Variables
 
 **Manipulated variables**
-Set by the task, not by this study: stimulus side, contrast (0, 6.25, 12.5, 25, 100 %) and block prior (P(left) = 0.2, 0.5, 0.8). They enter as covariates or conditions, as listed in `04_measures.md`.
+Set by the task, not by this study: stimulus side, contrast (0, 6.25, 12.5, 25, 100%) and block prior (P(left) = 0.2, 0.5, 0.8). They enter as covariates or conditions, as listed in `04_measures.md`.
 
 **Manipulated variables documentation** International Brain Laboratory et al. (2021).
 
@@ -85,12 +85,12 @@ Set by the task, not by this study: stimulus side, contrast (0, 6.25, 12.5, 25, 
 Neural: spike counts per unit in three windows (pre-movement [−100, 0] ms from first movement; ITI [−600, −100] ms before stimulus onset; stimulus [0, 100] ms), with the covariates of each test removed per unit by a Poisson regression (log link; decoder input: Pearson residuals; in N2 and N3a fitted on the training folds); every decoding test also removes slow changes over the session (cosines of trial order with periods down to 50 trials) from the activity and the targets. Behavioural targets: wheel-hesitation rank (mean within-session rank of reversals and excess path), outcome (error/correct), stay/shift, previous contrast (levels 0–4). Covariates and conditions per test: see the table in `04_measures.md`.
 
 **Missing data**
-Sessions whose spike sorting or histology cannot be loaded are left out and listed. Trials without a first-movement time or wheel features are excluded as in phase 1. In N3, pairs whose ITI window starts before the previous stimulus was turned off are excluded, and sessions without `stimOff_times` are left out of N3. Units with no spike in a window on more than 95 % of trials are dropped from that test.
+Sessions whose spike sorting or histology cannot be loaded are left out and listed. Trials without a first-movement time or wheel features are excluded as in phase 1. In N3, pairs whose ITI window starts before the previous stimulus was turned off are excluded, and sessions without `stimOff_times` are left out of N3. Units with no spike in a window on more than 95% of trials are dropped from that test.
 
 **Unit of analysis**
 Decoding is per region and session; sessions are combined per region. Units: IBL quality-control label = 1. Region in a session: ≥ 5 units; region: ≥ 2 sessions and ≥ 20 units. Per-test minimums: N1 ≥ 100 trials; N2 ≥ 10 errors and ≥ 10 correct trials per stimulus side; N3a ≥ 10 stay and ≥ 10 shift pairs per previous-choice side; N3b, N3c ≥ 100 pairs. Expected: up to 463 sessions; the release reports 75,708 quality-controlled units and 201 regions meeting these criteria across its sessions.
 
-**Statistical outliers** No trial or unit is removed as an outlier; the square-root transform limits the influence of high counts.
+**Statistical outliers** No trial or unit is removed as an outlier. High counts have limited influence, because the decoders use Pearson residuals of a Poisson regression and the encoding models use square-root-transformed counts.
 
 **Sampling weights** Not applicable.
 
@@ -114,7 +114,7 @@ No effect size is predicted. Effect sizes (null-corrected R² or balanced accura
 Estimated before registration by simulation, using the real trial structure of the 463 sessions and simulated units with confounds and planted signals of 0.1–0.3 SD, over 2–20 sessions and 5–50 units per session (a region counts as detected if its Fisher p < 0.05/6 and its median null-corrected score > 0); the power curves and the validation results are in the repository at the registered tag (`results/analysis/synthetic/phase2/`, `power.csv`, `validation.json`, figures in `figures/`).
 
 **Inference criteria**
-One-sided tests against the imposter null. Confirmatory: Holm across the six a priori regions, separately for N1, N2, N3a-wins, N3a-losses, N3b-wins, N3b-losses; supported if adjusted p < 0.05 and median null-corrected score > 0. A region tested with fewer sessions than the test needs for 80 % power (from the simulations; recorded in `validation.json`) is reported as underpowered, and a null result there is not taken as absence of the signal. Secondary tests: same rule, labelled secondary. Exploratory: Benjamini–Hochberg FDR q = 0.01 across all included regions per test. Positive controls (P1, P2) must reach Fisher p < 0.05 before any hypothesis test is run.
+One-sided tests against the imposter null. Confirmatory: Holm across the six a priori regions, separately for N1, N2, N3a-wins, N3a-losses, N3b-wins, N3b-losses; supported if adjusted p < 0.05 and median null-corrected score > 0. A region tested with fewer sessions than the test needs for 80% power (from the simulations; recorded in `validation.json`) is reported as underpowered, and a null result there is not taken as absence of the signal. Secondary tests: same rule, labelled secondary. Exploratory: Benjamini–Hochberg FDR q = 0.01 across all included regions per test. Positive controls (P1, P2) must reach Fisher p < 0.05 before any hypothesis test is run.
 
 **Assumption violation/Model non-convergence**
 Non-converging decoders: iteration limit raised tenfold, then the session is left out of that test and counted. Too few imposters: use all eligible if ≥ 50, else leave the session out. Untestable a priori regions: Holm over the tested regions. See `06_contingencies.md`.

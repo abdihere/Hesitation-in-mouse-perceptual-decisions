@@ -20,7 +20,7 @@
 
 **Go trial.** A trial with a choice of −1 or +1.
 
-**Hesitation score.** Mean of the within-session latency rank and the mean of the two wheel-feature ranks.
+**Hesitation score.** Mean of the within-session latency rank and the mean of the two wheel-feature ranks (`doubt_score` in the code; `score_z` in the model formulas is `doubt_score_z`).
 
 **Holm correction.** A step-down adjustment of p-values that controls the family-wise error rate over a set of tests.
 
@@ -40,7 +40,7 @@
 
 **Probe insertion.** One Neuropixels probe in one session; a session can have more than one.
 
-**Reliable.** Used on these pages for an effect whose 95 % interval excludes the null value and, within a Holm family, whose corrected p-value is below 0.05.
+**Reliable.** Used on these pages for an effect whose 95% interval excludes the null value and, within a Holm family, whose corrected p-value is below 0.05.
 
 **Reward history.** A running, exponentially weighted average of past rewards in the session; here taken before the outcome of the previous trial.
 

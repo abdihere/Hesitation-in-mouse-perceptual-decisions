@@ -1,18 +1,18 @@
 # Results: Parts B and C, outcome history
 
-Real run of 13 December 2026. The numbers are those of `results/analysis/real/facts_04.json`, `part_bc_table.csv` and `parts_b_c_summary.md` (notebooks 04 and 05). Odds ratios (OR) are per 1 SD of the predictor, or per unit of the 0/1 partner for interactions, with 95 % mouse-clustered intervals. "Reliable" means that the interval excludes 1 and the Holm-corrected p-value is below 0.05 ([Analysis](05_analysis.md)).
+Real run of 13 December 2026. The numbers are those of `results/analysis/real/facts_04.json`, `part_bc_table.csv` and `parts_b_c_summary.md` (notebooks 04 and 05). Odds ratios (OR) are per 1 SD of the predictor, or per unit of the 0/1 partner for interactions, with 95% mouse-clustered intervals. "Reliable" means that the interval excludes 1 and the Holm-corrected p-value is below 0.05 ([Analysis](05_analysis.md)).
 
 ![Win-stay against lose-shift per mouse, and odds ratios of Parts B and C](../../../results/analysis/real/figures_05/F4_parts_b_c.png)
 
-*Figure B1. Left: win-stay against lose-shift for each of the 139 mice; the dashed line is equality. Right: odds ratios of the Part B and C tests with 95 % mouse-clustered intervals.*
+*Figure B1. Left: win-stay against lose-shift for each of the 139 mice; the dashed line is equality. Right: odds ratios of the Part B and C tests with 95% mouse-clustered intervals.*
 
 ## Part B · Outcome history
 
 **Analysis set.** 296,055 pairs of consecutive go trials from 463 sessions and 139 mice: 243,728 after wins and 52,327 after losses. No mouse × side group was dropped for lack of outcome variation in any Part B model.
 
-**B1 (descriptive).** Across 139 mice, win-stay averaged 0.698 and lose-shift 0.424. WS exceeded LS: paired t(138) = 40.31, p < 0.001; Wilcoxon p < 0.001; d_z = 3.42. This matches the expected direction (Kalhan et al., 2026). WS − LS equals P(stay | win) + P(stay | loss) − 1, so it is positive whenever mice stay more often than not on average. The adjusted model compares staying after wins with staying after losses, holding the current stimulus, current prior and each mouse's side bias constant; it found no reliable difference: OR 0.947, 95 % CI 0.891–1.006, p = 0.079.
+**B1 (descriptive).** Across 139 mice, win-stay averaged 0.698 and lose-shift 0.424. WS exceeded LS: paired t(138) = 40.31, p < 0.001; Wilcoxon p < 0.001; d_z = 3.42. This matches the expected direction (Kalhan et al., 2026). WS − LS equals P(stay | win) + P(stay | loss) − 1, so it is positive whenever mice stay more often than not on average. The adjusted model compares staying after wins with staying after losses, holding the current stimulus, current prior and each mouse's side bias constant; it found no reliable difference: OR 0.947, 95% CI 0.891–1.006, p = 0.079.
 
-| Test | Term | OR | 95 % CI | Holm p | Expected ([Questions](02_questions_and_hypotheses.md)) | Result |
+| Test | Term | OR | 95% CI | Holm p | Expected ([Questions](02_questions_and_hypotheses.md)) | Result |
 |---|---|---|---|---|---|---|
 | B2 | previous contrast → staying after a win | 0.906 | 0.892–0.919 | < 0.001 | more WS (Kalhan) or less WS (Lak) | less WS: the direction of Lak et al. (2020) |
 | B3 | previous contrast → shifting after a loss | 0.672 | 0.635–0.711 | < 0.001 | less LS after certain losses | as expected |
@@ -29,7 +29,7 @@ In the B4 models the previous-contrast effects were OR 0.907 (wins) and 0.687 (l
 
 **Sensitivity.** Neither the previous-contrast effects nor the reward-history effects depend on these analysis choices.
 
-| Model | Change | OR | 95 % CI |
+| Model | Change | OR | 95% CI |
 |---|---|---|---|
 | SB-a, B2 | previous contrast → staying after a win; mouse intercepts only, no current-trial controls | 0.933 | 0.923–0.943 |
 | SB-a, B3 | previous contrast → shifting after a loss; same | 0.784 | 0.752–0.817 |
@@ -44,7 +44,7 @@ Without the current-trial controls the B2 and B3 effects keep their direction an
 
 **Analysis set.** 212,836 pairs whose previous trial has a hesitation score: 181,678 after wins and 31,158 after losses. In the models after losses, 10 pairs in mouse × side groups without outcome variation were dropped (31,148 analysed); none were dropped after wins.
 
-| Test | OR of previous hesitation | 95 % CI | Holm p | OR of previous contrast, same model | Signs opposite, as the confidence account predicts? |
+| Test | OR of previous hesitation | 95% CI | Holm p | OR of previous contrast, same model | Signs opposite, as the confidence account predicts? |
 |---|---|---|---|---|---|
 | C1 after wins (staying) | 0.817 | 0.795–0.839 | < 0.001 | 0.853 (0.838–0.869) | no |
 | C1 after losses (shifting) | 1.071 | 1.035–1.109 | < 0.001 | 0.596 (0.541–0.657) | yes |
@@ -53,7 +53,7 @@ After a loss, a hesitant previous trial was followed by more shifting, as a low-
 
 **C-components.** The three component ranks of the previous trial entered together, in place of the score:
 
-| Previous-trial component | After wins (staying): OR | 95 % CI | After losses (shifting): OR | 95 % CI |
+| Previous-trial component | After wins (staying): OR | 95% CI | After losses (shifting): OR | 95% CI |
 |---|---|---|---|---|
 | latency rank | 0.898 | 0.876–0.920 | 1.018 | 0.984–1.053 |
 | reversal rank | 0.964 | 0.931–0.997 | 1.014 | 0.955–1.076 |

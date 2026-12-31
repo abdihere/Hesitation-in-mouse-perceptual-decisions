@@ -6,7 +6,7 @@ In 463 sessions from 139 mice, a hesitation score built from latency, wheel reve
 
 ## The Brain-Wide Map
 
-The same sessions were recorded with Neuropixels probes, covering 279 brain areas, with 75,708 well-isolated neurons after quality control (International Brain Laboratory et al., 2025). In these data, the visual stimulus is decodable transiently in visual areas, the choice in the 100 ms before the first wheel movement in many regions, with the strongest effects in hindbrain, thalamic and midbrain regions, and wheel speed in a wealth of areas (International Brain Laboratory et al., 2025). The block prior is decodable from activity before stimulus onset in 20–30 % of regions, from sensory to high-level cortical areas (Findling et al., 2025). Recordings and single-unit metrics were reproducible across laboratories, although electrode targeting varied (International Brain Laboratory et al., 2024).
+The same sessions were recorded with Neuropixels probes, covering 279 brain areas, with 75,708 well-isolated neurons after quality control (International Brain Laboratory et al., 2025). In these data, the visual stimulus is decodable transiently in visual areas, the choice in the 100 ms before the first wheel movement in many regions, with the strongest effects in hindbrain, thalamic and midbrain regions, and wheel speed in a wealth of areas (International Brain Laboratory et al., 2025). The block prior is decodable from activity before stimulus onset in 20–30% of regions, from sensory to high-level cortical areas (Findling et al., 2025). Recordings and single-unit metrics were reproducible across laboratories, although electrode targeting varied (International Brain Laboratory et al., 2024).
 
 ## Movement is everywhere
 

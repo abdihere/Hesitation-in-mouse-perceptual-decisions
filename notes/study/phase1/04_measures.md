@@ -24,7 +24,7 @@ In Part A the ranks are computed on each analysis set after exclusions; in Part 
 
 ### Description
 
-On go trials with latency 0.05–2 s (213,361 trials), median latency was 0.16 s. Most trials had no wheel reversal and no excess path (both medians 0). All three features rose as contrast fell (Spearman correlation with contrast: latency −0.20, reversals −0.17, excess path −0.17): the share of trials with at least one reversal fell from 39 % at 0 % contrast to 18 % at 100 %, and the share with any excess path from 33 % to 13 %.
+On go trials with latency 0.05–2 s (213,361 trials), median latency was 0.16 s. Most trials had no wheel reversal and no excess path (both medians 0). All three features rose as contrast fell (Spearman correlation with contrast: latency −0.20, reversals −0.17, excess path −0.17): the share of trials with at least one reversal fell from 39% at 0% contrast to 18% at 100%, and the share with any excess path from 33% to 13%.
 
 ![Hesitation features against contrast](../../../results/features/figures/A_features_by_contrast.png)
 

@@ -24,7 +24,7 @@ The study uses public data recorded by the IBL before the study began (Internati
 | Fewer than 10 mice of one sex | B7 is not tested; the counts are reported |
 | A Part A result depends on S1–S4, or a Part B result on SB-a or SB-b | the primary answer stands; the dependence is reported next to it |
 
-None of these situations arose in the real run, apart from 17 sessions that the public database did not serve ([Data](03_data.md)).
+None of these situations arose in the real run, apart from 17 sessions that the public database did not serve ([Data](03_data.md)). They were left out before the session list was written, so they are not in `sessions.csv` and `extraction_failures.csv` is empty.
 
 ## Deviations from the plan
 
@@ -40,6 +40,7 @@ The pages were reorganised after the real run (December 2026); the plan and the 
 
 The limits are discussed in the [Discussion](08_discussion.md); in short:
 
+- The wheel features include the movement that makes the choice, so the hesitation score separates errors from correct choices and does not forecast them.
 - Engagement states are not modelled; disengagement can produce slow, irregular movements, errors and history effects together (Ashwood et al., 2022).
 - The unbiased block occurs only at the start of each session, so block comparisons (B5, B6) are confounded with time in session.
 - The composite weights (0.5 latency, 0.25 each wheel feature) and the reward-history learning rate (0.3) were set by design, not fitted.

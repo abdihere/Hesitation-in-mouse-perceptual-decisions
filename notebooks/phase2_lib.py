@@ -588,7 +588,7 @@ def stacked_targets(test, real_df, imp_dfs, Zreal=None):
 # Neural preprocessing
 # --------------------------------------------------------------------------------------------
 def preprocess(counts, Z, resid=True):
-    """sqrt, z-score per unit, drop units silent on > 95 % of trials (or constant), regress out the
+    """sqrt, z-score per unit, drop units silent on > 95% of trials (or constant), regress out the
     covariates Z (unless resid is False). Returns the decoder input and the mask of units kept."""
     counts = np.asarray(counts, float)
     silent = (counts == 0).mean(axis=0) > SILENT_SHARE

@@ -24,7 +24,7 @@ If the hesitation score reflects uncertainty, it should do two things: predict e
 
 ## Why the IBL task and data
 
-In the IBL task, contrast varies from trial to trial (0, 6.25, 12.5, 25 and 100 %), and after an initial unbiased block the probability that the stimulus appears on the left alternates between 0.2 and 0.8 in blocks (International Brain Laboratory et al., 2021). Sensory difficulty and the block prior can therefore enter the models as separate covariates; mice use the block prior to improve their choices (Findling et al., 2025). The task was run with the same hardware, training and software in every laboratory (International Brain Laboratory et al., 2021), and the Brain-Wide Map sessions add Neuropixels recordings from the same trials (International Brain Laboratory et al., 2025), which phase 2 will use.
+In the IBL task, contrast varies from trial to trial (0, 6.25, 12.5, 25 and 100%), and after an initial unbiased block the probability that the stimulus appears on the left alternates between 0.2 and 0.8 in blocks (International Brain Laboratory et al., 2021). Sensory difficulty and the block prior can therefore enter the models as separate covariates; mice use the block prior to improve their choices (Findling et al., 2025). The task was run with the same hardware, training and software in every laboratory (International Brain Laboratory et al., 2021), and the Brain-Wide Map sessions add Neuropixels recordings from the same trials (International Brain Laboratory et al., 2025), which phase 2 will use.
 
 ## References
 

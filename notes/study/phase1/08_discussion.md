@@ -8,7 +8,7 @@ In 463 sessions from 139 trained mice, movements that look like hesitation (a la
 
 The association between hesitation and errors (Part A) fits the view that the time and the course of a decision carry information about how well it is supported: decision time informs certainty in humans (Kiani et al., 2014), and hand movements reveal competition between options and changes of mind (Resulaj et al., 2009; Song & Nakayama, 2009). It held for each component alone, under categorical coding of contrast, and without the upper latency limit.
 
-Three points limit its interpretation. First, the effect was modest: per SD of the score the odds of an error rose by about a quarter, and prediction in held-out mice improved by less than one AUC point. Hesitation adds information to the task variables but is a weak trial-by-trial signal. Second, the relation was not monotonic: the least hesitant fifth of trials had more errors than the second fifth. Fast errors are a known feature of choice reaction times (Ratcliff & McKoon, 2008), and in this task 12 % of go trials started before stimulus onset and were excluded; the fastest retained trials may still include responses made before the stimulus was processed. Third, the strongest association came from the wheel features, mostly excess path, but reversals and excess path are so correlated that their separate contributions are not well determined.
+Three points limit its interpretation. First, the effect was modest: per SD of the score the odds of an error rose by about a quarter, and prediction in held-out mice improved by less than one AUC point. Hesitation adds information to the task variables but is a weak trial-by-trial signal. Second, the relation was not monotonic: the least hesitant fifth of trials had more errors than the second fifth. Fast errors are a known feature of choice reaction times (Ratcliff & McKoon, 2008), and in this task 12% of go trials started before stimulus onset and were excluded; the fastest retained trials may still include responses made before the stimulus was processed. Third, the strongest association came from the wheel features, mostly excess path, but reversals and excess path are so correlated that their separate contributions are not well determined.
 
 Removing the upper latency limit strengthened the association. Very slow responses may reflect lapses of engagement: mice alternate within a session between an engaged state and states in which their choices depend less on the stimulus (Ashwood et al., 2022). Part of the link between hesitation and errors may therefore reflect engagement rather than uncertainty about the stimulus; the score cannot separate the two.
 
@@ -29,15 +29,16 @@ The test after wins is the larger one (181,678 pairs against 31,148), and all th
 ## Limitations
 
 - The score is a behavioural proxy, not a measure of confidence (Kepecs & Mainen, 2012; Pouget et al., 2016). The analysis shows which information hesitation carries; it does not show that mice compute confidence.
+- The wheel features are measured from stimulus onset to the response, so they include the movement that makes the choice. The score separates errors from correct choices by that movement; it does not forecast an error before the choice is made.
 - Engagement states were not modelled. Disengagement can produce slow and irregular movements, errors and history effects together (Ashwood et al., 2022).
 - The composite weights and the reward-history learning rate were set by design. The components were also tested separately, and the learning rate was varied.
 - The analysis plan was written before the real data were analysed but was not registered; changes after real data were seen are listed under [Existing data, deviations and limits](09_deviations_and_limits.md).
 - The sample is trained mice in recording sessions with implanted probes (International Brain Laboratory et al., 2025); training sessions were not used.
-- Latency depends on the IBL's detection of the first movement; 28 % of go trials fell outside the 0.05–2 s window of Part A, and the Part A results apply to the remaining trials.
+- Latency depends on the IBL's detection of the first movement; 28% of go trials fell outside the 0.05–2 s window of Part A, and the Part A results apply to the remaining trials.
 
 ## Next: phase 2
 
-The same sessions contain Neuropixels recordings across the brain (International Brain Laboratory et al., 2025), and the block prior is represented widely in them (Findling et al., 2025). Phase 2 will ask how the behavioural signals of phase 1 relate to neural activity. Its questions and analyses are registered before the neural data are accessed ([Phase 2 overview](../phase2/00_overview.md)).
+The same sessions contain Neuropixels recordings across the brain (International Brain Laboratory et al., 2025), and the block prior is represented widely in them (Findling et al., 2025). Phase 2 will ask how the behavioural signals of phase 1 relate to neural activity. Its questions and analyses will be registered before the neural data are accessed ([Phase 2 overview](../phase2/00_overview.md)).
 
 ## References
 

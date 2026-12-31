@@ -4,11 +4,11 @@ The questions, expected directions and decision rules below were written before 
 
 ## Part A · Hesitation and errors (notebook 03)
 
-**A1 — Association.** On trials with the same contrast strength, prior strength and prior–stimulus incongruence, and within mice, is a higher hesitation score associated with higher odds of an error?
-*Reported as* the odds ratio per 1 SD of the score with its 95 % mouse-clustered interval. *Supported if* the interval lies above 1. An interval including 1 is reported as no detectable association, with the range of odds ratios the interval excludes.
+**A1 · Association.** On trials with the same contrast strength, prior strength and prior–stimulus incongruence, and within mice, is a higher hesitation score associated with higher odds of an error?
+*Reported as* the odds ratio per 1 SD of the score with its 95% mouse-clustered interval. *Supported if* the interval lies above 1. An interval including 1 is reported as no detectable association, with the range of odds ratios the interval excludes.
 
-**A2 — Prediction in new mice.** Does adding the score to the task variables improve the discrimination of errors from correct choices in mice held out from fitting?
-*Reported as* the pooled out-of-fold AUC of both classifiers, their difference and a 95 % interval from resampling mice. *Supported if* the interval of the difference lies above 0.
+**A2 · Prediction in new mice.** Does adding the score to the task variables improve the discrimination of errors from correct choices in mice held out from fitting?
+*Reported as* the pooled out-of-fold AUC of both classifiers, their difference and a 95% interval from resampling mice. *Supported if* the interval of the difference lies above 0.
 
 ## Part B · Outcome history (notebook 04)
 
@@ -28,7 +28,7 @@ B2–B7 form one family for multiple-comparison correction (Holm). B1 is descrip
 
 ## Part C · The link (notebook 04)
 
-**C1 — Hesitation and the next choice.** With previous contrast and reward history held constant, does the hesitation score of the previous trial change win-staying and lose-shifting?
+**C1 · Hesitation and the next choice.** With previous contrast and reward history held constant, does the hesitation score of the previous trial change win-staying and lose-shifting?
 *If hesitation reflects uncertainty*, its effect should have the opposite sign to the previous-contrast effect in the same model: a hesitant trial should act like a low-contrast one. C1 after wins and after losses form one Holm family.
 
 ## Scope of phase 1

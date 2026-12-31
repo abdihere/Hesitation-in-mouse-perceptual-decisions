@@ -4,7 +4,7 @@ The analysis plan below was written, together with the code, before the real dat
 
 ## Models
 
-All association models are binomial generalised linear models with a logit link (McCullagh & Nelder, 1989), fitted with statsmodels (Seabold & Perktold, 2010). Trials of the same mouse are not independent, so standard errors are clustered by mouse (Liang & Zeger, 1986; Cameron & Miller, 2015), with the usual small-sample correction G/(G − 1) × (N − 1)/(N − K) for G mice, N trials and K parameters. Odds ratios are per 1 SD of a continuous predictor, or per unit of the 0/1 partner for interactions, with Wald 95 % intervals. Continuous predictors are z-scored on the data each model is fitted to.
+All association models are binomial generalised linear models with a logit link (McCullagh & Nelder, 1989), fitted with statsmodels (Seabold & Perktold, 2010). Trials of the same mouse are not independent, so standard errors are clustered by mouse (Liang & Zeger, 1986; Cameron & Miller, 2015), with the usual small-sample correction G/(G − 1) × (N − 1)/(N − K) for G mice, N trials and K parameters. Odds ratios are per 1 SD of a continuous predictor, or per unit of the 0/1 partner for interactions, with Wald 95% intervals. Continuous predictors are z-scored on the data each model is fitted to.
 
 Mouse fixed effects (one intercept per mouse, or per mouse and previous side) absorb stable differences between mice. With many trials per mouse, the incidental-parameter bias of fixed-effects logit is small; groups whose outcome never varies carry no information about the other effects, as in conditional logit (Chamberlain, 1980), and are dropped before fitting (Parts B and C).
 
@@ -32,7 +32,7 @@ A likelihood-ratio test against the model without the score (Wilks, 1938) is rep
 - Predictors: baseline = contrast strength, prior strength, incongruence; full = baseline + score. Mouse identity is not a predictor.
 - Classifier: standardisation then logistic regression (`max_iter` = 1000, balanced class weights) in one scikit-learn pipeline (Pedregosa et al., 2011).
 - Validation: `GroupKFold`, 5 folds, mice as groups; out-of-fold probabilities pooled over folds.
-- Outcome: the area under the ROC curve (AUC; Hanley & McNeil, 1982) of each classifier and their difference. The 95 % interval of the difference comes from 1,000 draws resampling mice with replacement (seed 1), which keeps each mouse's trials together (Field & Welsh, 2007).
+- Outcome: the area under the ROC curve (AUC; Hanley & McNeil, 1982) of each classifier and their difference. The 95% interval of the difference comes from 1,000 draws resampling mice with replacement (seed 1), which keeps each mouse's trials together (Field & Welsh, 2007).
 
 **Sensitivity.**
 
@@ -82,7 +82,7 @@ B7 follows the recommendation to consider sex as a biological variable (Clayton 
 
 ## Multiple comparisons
 
-Holm's step-down correction (Holm, 1979) is applied within Part B (B2–B7, ten tests) and within Part C (the two C1 tests). B1 is descriptive. A result is called *reliable* when its 95 % interval excludes the null value and, for tests in a Holm family, its corrected p-value is below 0.05. Part A has two primary tests with separate decision rules (A1: interval of the odds ratio above 1; A2: interval of the AUC difference above 0).
+Holm's step-down correction (Holm, 1979) is applied within Part B (B2–B7, ten tests) and within Part C (the two C1 tests). B1 is descriptive. A result is called *reliable* when its 95% interval excludes the null value and, for tests in a Holm family, its corrected p-value is below 0.05. Part A has two primary tests with separate decision rules (A1: interval of the odds ratio above 1; A2: interval of the AUC difference above 0).
 
 ## Validation on simulated data
 

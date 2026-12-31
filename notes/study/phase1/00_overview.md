@@ -10,17 +10,17 @@ Phase 1 asks whether movements that look like hesitation carry information about
 
 | Part | Question | Main result |
 |---|---|---|
-| **A · Hesitation and errors** | Does a hesitation score built from latency, wheel reversals and excess path predict errors beyond contrast and the block prior, also in mice the model has not seen? | Yes. 1 SD more hesitation: OR 1.28 (95 % CI 1.22–1.34) for an error. Prediction in held-out mice improved slightly: AUC 0.782 → 0.790 (difference +0.008, 95 % CI +0.005 to +0.011). |
-| **B · Outcome history** | How do the previous trial's outcome and contrast, the recent reward rate, the block and sex shape repeating (win-stay) and changing (lose-shift) the choice? | A reward after a high-contrast trial was followed by less staying, the direction reported by Lak et al. (2020). A loss after a high-contrast trial was followed by less shifting. A high reward rate raised both staying after wins and shifting after losses. |
+| **A · Hesitation and errors** | Does a hesitation score built from latency, wheel reversals and excess path predict errors beyond contrast and the block prior, also in mice the model has not seen? | Yes. 1 SD more hesitation: OR 1.28 (95% CI 1.22–1.34) for an error. Prediction in held-out mice improved slightly: AUC 0.782 → 0.790 (difference +0.008, 95% CI +0.005 to +0.011). |
+| **B · Outcome history** | How do the previous trial's outcome and contrast, the recent reward rate, the block and sex shape repeating (win-stay) and changing (lose-shift) the choice? | Mice stayed after wins (0.70) more often than they shifted after losses (0.42), but not once the current trial and each mouse's side bias were held constant (OR 0.95, 95% CI 0.89–1.01). A reward after a high-contrast trial was followed by less staying, the direction reported by Lak et al. (2020). A loss after a high-contrast trial was followed by less shifting. A high reward rate raised both staying after wins and shifting after losses. |
 | **C · The link** | Does hesitation on the previous trial act on the next choice as low contrast does? | After losses, yes: more shifting. After wins, no: less staying, as after a high-contrast trial. |
 
 ![Hesitation score by outcome and error rate by score quintile](../../../results/analysis/real/figures_05/F1_score_by_outcome.png)
 
-*Figure O2. Left: the hesitation score (a within-session rank) on correct and error trials. Right: error rate in within-session quintiles of the score, mean over mice with 95 % intervals. Details in [Results: Part A](06_results_part_a.md).*
+*Figure O2. Left: the hesitation score (a within-session rank) on correct and error trials. Right: error rate in within-session quintiles of the score, mean over mice with 95% intervals. Details in [Results: Part A](06_results_part_a.md).*
 
 ![Win-stay against lose-shift per mouse, and odds ratios of Parts B and C](../../../results/analysis/real/figures_05/F4_parts_b_c.png)
 
-*Figure O3. Left: win-stay against lose-shift for each mouse. Right: odds ratios of the Part B and C tests with 95 % mouse-clustered intervals. Details in [Results: Parts B and C](07_results_parts_b_c.md).*
+*Figure O3. Left: win-stay against lose-shift for each mouse. Right: odds ratios of the Part B and C tests with 95% mouse-clustered intervals. Details in [Results: Parts B and C](07_results_parts_b_c.md).*
 
 ## How the study was run
 
