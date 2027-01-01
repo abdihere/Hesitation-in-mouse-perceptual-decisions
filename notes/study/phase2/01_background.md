@@ -6,7 +6,7 @@ In 463 sessions from 139 mice, a hesitation score built from latency, wheel reve
 
 ## The Brain-Wide Map
 
-The same sessions were recorded with Neuropixels probes, covering 279 brain areas, with 75,708 well-isolated neurons after quality control (International Brain Laboratory et al., 2025). In these data, the visual stimulus is decodable transiently in visual areas, the choice in the 100 ms before the first wheel movement in many regions, with the strongest effects in hindbrain, thalamic and midbrain regions, and wheel speed in a wealth of areas (International Brain Laboratory et al., 2025). The block prior is decodable from activity before stimulus onset in 20–30% of regions, from sensory to high-level cortical areas (Findling et al., 2025). Recordings and single-unit metrics were reproducible across laboratories, although electrode targeting varied (International Brain Laboratory et al., 2024).
+The same sessions were recorded with Neuropixels probes, covering 279 brain areas, with 75,708 well-isolated neurons after quality control (International Brain Laboratory et al., 2025a). In these data, the visual stimulus is decodable transiently in visual areas, the choice in the 100 ms before the first wheel movement in many regions, with the strongest effects in hindbrain, thalamic and midbrain regions, and wheel speed in a wealth of areas (International Brain Laboratory et al., 2025a). The block prior is decodable from activity before stimulus onset in 20–30% of regions, from sensory to high-level cortical areas (Findling et al., 2025). Recordings and single-unit metrics were reproducible across laboratories, although electrode targeting varied (International Brain Laboratory et al., 2025b).
 
 ## Movement is everywhere
 
@@ -29,7 +29,7 @@ Posterior parietal cortex represents the history of past stimuli and mediates it
 | **PL**, prelimbic (medial prefrontal) | medial prefrontal activity combines sensory confidence and value and shapes learning from outcomes (Lak et al., 2020) |
 | **ORB**, orbitofrontal (ORBl, ORBm, ORBvl together) | orbitofrontal neurons encode decision confidence (Kepecs et al., 2008; Masset et al., 2020); the ventrolateral orbitofrontal cortex represents the prior (Findling et al., 2025) |
 | **CP**, caudoputamen | the dorsal striatum receives dopaminergic teaching signals that are scaled by confidence (Lak et al., 2020) |
-| **MRN**, midbrain reticular nucleus | among the regions with the strongest choice signal before the first wheel movement (International Brain Laboratory et al., 2025) |
+| **MRN**, midbrain reticular nucleus | among the regions with the strongest choice signal before the first wheel movement (International Brain Laboratory et al., 2025a) |
 
 ## References
 
@@ -41,9 +41,9 @@ Findling, C., Hubert, F., International Brain Laboratory, Acerbi, L., Benson, B.
 
 Hangya, B., Sanders, J. I., & Kepecs, A. (2016). A mathematical framework for statistical decision confidence. _Neural Computation, 28_(9), 1840–1858. https://doi.org/10.1162/NECO_a_00864
 
-International Brain Laboratory, Angelaki, D., Benson, B., Benson, J., Birman, D., Bonacchi, N., et al. (2025). A brain-wide map of neural activity during complex behaviour. _Nature, 645_(8079), 177–191. https://doi.org/10.1038/s41586-025-09235-0
+International Brain Laboratory, Angelaki, D., Benson, B., Benson, J., Birman, D., Bonacchi, N., et al. (2025a). A brain-wide map of neural activity during complex behaviour. _Nature, 645_(8079), 177–191. https://doi.org/10.1038/s41586-025-09235-0
 
-International Brain Laboratory, Banga, K., Benson, J., Bhagat, J., Biderman, D., Birman, D., et al. (2024). Reproducibility of in vivo electrophysiological measurements in mice. _eLife, 13_, RP100840. https://doi.org/10.7554/eLife.100840
+International Brain Laboratory, Banga, K., Benson, J., Bhagat, J., Biderman, D., Birman, D., et al. (2025b). Reproducibility of in vivo electrophysiological measurements in mice. _eLife, 13_, RP100840. https://doi.org/10.7554/eLife.100840
 
 Kaufman, M. T., Churchland, M. M., Ryu, S. I., & Shenoy, K. V. (2015). Vacillation, indecision and hesitation in moment-by-moment decoding of monkey motor cortex. _eLife, 4_, e04677. https://doi.org/10.7554/eLife.04677
 

@@ -27,10 +27,10 @@ Every change after registration is added here with its date and reason, and whet
 
 - Decoding shows that information is present, not that a region uses it.
 - Activity before the wheel moves can still reflect other movements; SN-b controls video-measured movement only where the video passes quality control.
-- Units are assigned to regions through histology alignment; targeting and alignment errors move some units to neighbouring regions (International Brain Laboratory et al., 2024).
+- Units are assigned to regions through histology alignment; targeting and alignment errors move some units to neighbouring regions (International Brain Laboratory et al., 2025).
 - Probe coverage differs between regions, so the power to find a signal differs too; a region without a significant result is not evidence of absence.
 - Fisher's method treats sessions as independent, but several sessions come from the same mouse.
 
 ## References
 
-International Brain Laboratory, Banga, K., Benson, J., Bhagat, J., Biderman, D., Birman, D., et al. (2024). Reproducibility of in vivo electrophysiological measurements in mice. _eLife, 13_, RP100840. https://doi.org/10.7554/eLife.100840
+International Brain Laboratory, Banga, K., Benson, J., Bhagat, J., Biderman, D., Birman, D., et al. (2025). Reproducibility of in vivo electrophysiological measurements in mice. _eLife, 13_, RP100840. https://doi.org/10.7554/eLife.100840
